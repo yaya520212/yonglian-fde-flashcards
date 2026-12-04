@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>永联 FDE 三线联合作战营</title>
+  <title>永联 FDE 副本作战营 · RPG 闯关版</title>
   <style>
     :root {
       --bg: #F5F2EA;
@@ -40,10 +40,10 @@
     .wrap {
       max-width: 680px;
       margin: 0 auto;
-      padding: 14px 14px 72px;
+      padding: 14px 14px 76px;
     }
 
-    /* Minimal Top Bar */
+    /* HUD */
     .hud-bar {
       background: var(--paper);
       border: 2px solid var(--line);
@@ -63,7 +63,7 @@
     .hud-left {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
@@ -77,10 +77,16 @@
       letter-spacing: 0.04em;
     }
 
-    .hud-actions {
-      display: flex;
-      gap: 6px;
+    .rank-badge {
+      background: var(--gold-soft);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      font-size: 11px;
+      font-weight: 900;
+      padding: 1px 7px;
     }
+
+    .hud-actions { display: flex; gap: 6px; }
 
     .pill-btn {
       border: 2px solid var(--line);
@@ -93,15 +99,11 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .pill-btn:active {
-      transform: translate(1px, 1px);
-      box-shadow: 1px 1px 0 var(--line);
-    }
-
+    .pill-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--line); }
     .pill-btn.warroom { background: var(--gold-soft); }
 
     .progress-track {
-      margin-top: 9px;
+      margin-top: 8px;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -122,25 +124,19 @@
       transition: width 0.35s ease;
     }
 
-    .progress-text {
-      font-size: 11.5px;
-      font-weight: 900;
-      white-space: nowrap;
-    }
+    .progress-text { font-size: 11.5px; font-weight: 900; white-space: nowrap; }
 
-    /* Main Stage Card */
+    /* Main Battle Card */
     .stage-card {
       background: var(--paper);
       border: 2px solid var(--line);
       box-shadow: var(--shadow);
-      padding: 20px 18px;
+      padding: 18px 16px;
       position: relative;
-      transition: transform 0.15s ease;
     }
 
-    .stage-card.shake {
-      animation: shake 0.36s ease;
-    }
+    .stage-card.shake { animation: shake 0.36s ease; }
+    .stage-card.hit { animation: hitFlash 0.4s ease; }
 
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
@@ -150,42 +146,82 @@
       80% { transform: translateX(5px); }
     }
 
-    .step-dots {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 12px;
-      align-items: center;
+    @keyframes hitFlash {
+      0% { background: #FFFDF8; }
+      30% { background: #FFE4DC; }
+      100% { background: #FFFDF8; }
     }
 
-    .step-pill {
+    /* Monster Header & HP Bar */
+    .monster-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 2px solid var(--line);
+      background: #FAF7EE;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .monster-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .monster-emoji {
+      font-size: 26px;
+      line-height: 1;
+    }
+
+    .hp-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hp-label {
       font-size: 11px;
       font-weight: 900;
+      color: var(--track2);
+    }
+
+    .hp-blocks {
+      display: flex;
+      gap: 4px;
+    }
+
+    .hp-pip {
+      width: 22px;
+      height: 12px;
+      border: 1.5px solid var(--ink);
+      background: #D92D20;
+      transition: background 0.25s, transform 0.25s;
+    }
+
+    .hp-pip.lost {
+      background: #E5E0D4;
+      transform: scale(0.9);
+    }
+
+    .debuff-tag {
+      display: inline-block;
+      background: #FDECEC;
+      border: 1.5px solid var(--track2);
+      color: var(--track2);
+      font-size: 11.5px;
+      font-weight: 900;
       padding: 2px 8px;
-      border: 1.5px solid var(--line);
-      background: #EFECE3;
-      color: var(--muted);
+      margin-bottom: 8px;
     }
-
-    .step-pill.active {
-      background: var(--ink);
-      color: #fff;
-    }
-
-    .step-pill.done {
-      background: var(--track1-soft);
-      color: var(--track1);
-      border-color: var(--track1);
-    }
-
-    .t1 { background: var(--track1-soft); color: var(--track1); border-color: var(--track1); }
-    .t2 { background: var(--track2-soft); color: var(--track2); border-color: var(--track2); }
-    .t3 { background: var(--track3-soft); color: var(--track3); border-color: var(--track3); }
 
     .hook-quote {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 900;
-      line-height: 1.45;
-      margin: 8px 0 14px;
+      line-height: 1.48;
+      margin: 6px 0 12px;
       color: var(--ink);
     }
 
@@ -197,7 +233,7 @@
       padding: 10px 12px;
       font-size: 13.5px;
       line-height: 1.55;
-      margin: 12px 0;
+      margin: 10px 0;
       display: flex;
       gap: 9px;
       align-items: flex-start;
@@ -215,11 +251,7 @@
     }
 
     /* Options */
-    .options-list {
-      display: grid;
-      gap: 9px;
-      margin: 12px 0;
-    }
+    .options-list { display: grid; gap: 9px; margin: 12px 0; }
 
     .opt-btn {
       width: 100%;
@@ -231,12 +263,11 @@
       font-weight: 800;
       cursor: pointer;
       box-shadow: var(--shadow-sm);
-      transition: background 0.12s;
     }
 
     .opt-btn:hover:not(:disabled) { background: #FAF7EE; }
     .opt-btn.correct { background: var(--track1-soft); border-color: var(--track1); color: var(--track1); }
-    .opt-btn.wrong { background: var(--track2-soft); border-color: var(--track2); color: var(--track2); opacity: 0.72; }
+    .opt-btn.wrong { background: var(--track2-soft); border-color: var(--track2); color: var(--track2); opacity: 0.7; }
 
     /* Buttons */
     .btn {
@@ -257,36 +288,27 @@
     .btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--line); }
     .btn-primary { background: var(--ink); color: #fff; }
     .btn-green { background: var(--track1); color: #fff; }
+    .btn-red { background: var(--track2); color: #fff; }
     .btn-gold { background: var(--gold-soft); color: var(--ink); }
     .btn-ghost { background: transparent; box-shadow: none; border-style: dashed; font-size: 12.5px; padding: 7px 11px; }
     .btn:disabled { opacity: 0.48; cursor: not-allowed; }
 
-    /* Boss Box & Voice */
+    /* Boss & Voice */
     .boss-card {
       background: #FAF7EE;
       border: 2px solid var(--line);
-      padding: 13px 14px;
-      margin: 10px 0 12px;
+      padding: 12px 14px;
+      margin: 8px 0 10px;
     }
 
-    .boss-role {
-      font-size: 11.5px;
-      font-weight: 900;
-      color: var(--track2);
-      margin-bottom: 4px;
-    }
-
-    .boss-line {
-      font-size: 15.5px;
-      font-weight: 900;
-      line-height: 1.5;
-    }
+    .boss-role { font-size: 11.5px; font-weight: 900; color: var(--track2); margin-bottom: 4px; }
+    .boss-line { font-size: 15px; font-weight: 900; line-height: 1.5; }
 
     .voice-box {
       border: 2px solid var(--line);
       background: #fff;
       padding: 10px 12px;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
     textarea.voice-area {
@@ -319,10 +341,7 @@
       gap: 8px;
     }
 
-    .mic-big.recording {
-      background: #D92D20;
-      animation: pulse 1s infinite;
-    }
+    .mic-big.recording { background: #D92D20; animation: pulse 1s infinite; }
 
     @keyframes pulse {
       0% { transform: scale(1); }
@@ -340,7 +359,7 @@
       font-weight: 800;
     }
 
-    /* Stamp Celebration */
+    /* Victory Stamp & Loot */
     .stamp-seal {
       display: inline-block;
       border: 3px solid var(--track2);
@@ -348,25 +367,34 @@
       font-size: 18px;
       font-weight: 900;
       padding: 4px 14px;
-      transform: rotate(-6deg);
+      transform: rotate(-5deg);
       letter-spacing: 0.08em;
       animation: stampPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-      margin: 6px 0 12px;
+      margin: 4px 0 10px;
     }
 
     @keyframes stampPop {
       0% { transform: scale(2.2) rotate(-18deg); opacity: 0; }
-      100% { transform: scale(1) rotate(-6deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-5deg); opacity: 1; }
+    }
+
+    .loot-box {
+      background: var(--gold-soft);
+      border: 2px solid var(--gold);
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 800;
     }
 
     .battle-card-summary {
       background: var(--track1-soft);
       border: 2px solid var(--track1);
-      padding: 13px 14px;
-      margin: 10px 0 14px;
+      padding: 12px 14px;
+      margin: 10px 0 12px;
     }
 
-    /* Drawer / Modal */
+    /* Modals */
     .backdrop {
       position: fixed;
       inset: 0;
@@ -382,19 +410,15 @@
       background: var(--paper);
       border: 3px solid var(--line);
       box-shadow: 6px 6px 0 var(--line);
-      max-width: 520px;
+      max-width: 540px;
       width: 100%;
       max-height: 88vh;
       overflow-y: auto;
       padding: 18px;
     }
 
-    .role-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin: 10px 0;
-    }
+    .role-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+    .spice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 14px; }
 
     .role-card {
       border: 2px solid var(--line);
@@ -405,17 +429,7 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .role-card.selected {
-      background: var(--ink);
-      color: #fff;
-    }
-
-    .spice-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin: 10px 0 14px;
-    }
+    .role-card.selected { background: var(--ink); color: #fff; }
 
     input.text-input, textarea.text-input, select.text-input {
       width: 100%;
@@ -427,17 +441,14 @@
       margin-bottom: 8px;
     }
 
-    /* War Room */
     .lane-box {
       border: 2px solid var(--line);
       background: #fff;
-      padding: 11px 12px;
-      margin-bottom: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
     }
 
-    .lane-box.me {
-      background: var(--gold-soft);
-    }
+    .lane-box.me { background: var(--gold-soft); }
 
     .map-grid {
       display: grid;
@@ -456,11 +467,8 @@
       text-align: left;
     }
 
-    .map-node.done {
-      background: var(--track1-soft);
-      border-color: var(--track1);
-      color: var(--track1);
-    }
+    .map-node.done { background: var(--track1-soft); border-color: var(--track1); color: var(--track1); }
+    .map-node.boss { border-color: var(--track2); background: var(--track2-soft); }
 
     .hidden { display: none !important; }
     .small { font-size: 12px; color: var(--muted); }
@@ -473,350 +481,395 @@
   <header class="hud-bar">
     <div class="hud-top">
       <div class="hud-left">
-        <span class="badge" id="hudLaneBadge">永联 FDE 作战营</span>
-        <span class="small" id="syncStatus" style="font-weight:800;">☁️ 云端同步中</span>
+        <span class="badge" id="hudLaneBadge">永联 FDE 副本营</span>
+        <span class="rank-badge" id="hudRankBadge">Lv.1 见习侦察兵</span>
+        <span class="small" id="syncStatus" style="font-weight:800;">☁️ 同步中</span>
       </div>
       <div class="hud-actions">
+        <button class="pill-btn" style="background:var(--track2-soft);" onclick="spawnRandomAbyss()" title="DeepSeek 实时现编突发事故">🎲 AI 刷野怪</button>
         <button class="pill-btn warroom" onclick="openWarRoom()">🗺️ 战情室</button>
-        <button class="pill-btn" onclick="openIdentityModal()">🪪 <span id="hudUserName">选队员</span></button>
+        <button class="pill-btn" onclick="openIdentityModal()">🪪 <span id="hudUserName">选人</span></button>
       </div>
     </div>
     <div class="progress-track">
       <div class="progress-rail"><div class="progress-fill" id="hudProgressFill"></div></div>
-      <div class="progress-text" id="hudProgressText">防线 0 / 4</div>
+      <div class="progress-text" id="hudProgressText">副本 0 / 5</div>
     </div>
   </header>
 
-  <!-- Single-Threaded Main Card -->
+  <!-- Single-Threaded RPG Battle Card -->
   <main class="stage-card" id="mainCard">
-    <div class="step-dots" id="stepDots"></div>
-
-    <!-- STEP 1: 痛点雷达 (30s) -->
-    <section id="view-step-1">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <span class="badge" id="s1TrackTag" style="background:var(--track1);">01 社区物业</span>
-        <span class="small" style="font-weight:800;" id="s1LevelLabel">第 1 关 · 听吐槽抓痛点</span>
-      </div>
-
-      <div class="hook-quote" id="s1Hook"></div>
-
-      <div class="yy-bubble" id="s1Bubble">
-        <span class="yy-tag">莹莹</span>
-        <div id="s1BubbleText"></div>
-      </div>
-
-      <div class="options-list" id="s1Options"></div>
-
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;flex-wrap:wrap;gap:8px;">
-        <button class="btn btn-ghost" onclick="showStep1Hint()">💡 卡住了？莹莹给个线索</button>
-        <button class="btn btn-green hidden" id="s1NextBtn" onclick="goStep2()">干得漂亮，去跟一线主管对线 →</button>
-      </div>
-    </section>
-
-    <!-- STEP 2: 58岁主管语音对线 (90s) -->
-    <section id="view-step-2" class="hidden">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <span class="badge" id="s2TermBadge" style="background:var(--track2);">现场对线</span>
-        <span class="small" id="s2AiStatus">DeepSeek 实时考官</span>
-      </div>
-
-      <div class="boss-card">
-        <div class="boss-role" id="s2BossRole">👴 58岁永联一线主管当面发难：</div>
-        <div class="boss-line" id="s2BossLine"></div>
-      </div>
-
-      <div class="yy-bubble" id="s2Bubble">
-        <span class="yy-tag">莹莹</span>
-        <div id="s2BubbleText"></div>
-      </div>
-
-      <div class="voice-box">
-        <textarea id="s2Input" class="voice-area" oninput="checkJargon()" placeholder="直接点下面红色大按钮【语音说人话回怼】！别说黑话，讲清：① 一线怎么零打字用起来 ② 找谁要什么证据……"></textarea>
-        <div id="s2JargonAlert" class="jargon-alert hidden"></div>
-        <button class="mic-big" id="s2MicBtn" onclick="toggleVoice()">🎙️ 按住 / 点击用语音说人话回怼</button>
-      </div>
-
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;flex-wrap:wrap;gap:8px;">
-        <button class="btn btn-ghost" onclick="showStep2Hint()">💡 脑子卡壳了，给我点提示</button>
-        <div style="display:flex;gap:8px;">
-          <button class="btn btn-ghost hidden" id="s2ForcePassBtn" onclick="forcePassStep2()">先记下思路，保底过关 →</button>
-          <button class="btn btn-primary" id="s2SubmitBtn" onclick="submitStep2()">回怼主管 (+30分) →</button>
+    <!-- Monster HP Header -->
+    <div class="monster-bar">
+      <div class="monster-info">
+        <span class="monster-emoji" id="mEmoji">👾</span>
+        <div>
+          <div style="font-size:14px;font-weight:900;" id="mTitle">正在加载副本……</div>
+          <div class="small" id="mSubTitle">主线副本 · 精英怪</div>
         </div>
       </div>
+      <div class="hp-wrap">
+        <span class="hp-label">BOSS HP</span>
+        <div class="hp-blocks" id="hpBlocks"></div>
+      </div>
+    </div>
+
+    <!-- PHASE 1: 识破痛点弱点 (Drop 1 HP) -->
+    <section id="view-phase-1">
+      <div class="hook-quote" id="p1Hook"></div>
+      <div class="yy-bubble">
+        <span class="yy-tag">莹莹</span>
+        <div id="p1BubbleText"></div>
+      </div>
+      <div class="options-list" id="p1Options"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;flex-wrap:wrap;gap:8px;">
+        <button class="btn btn-ghost" onclick="showPhase1Hint()">💡 识破不了？求莹莹给线索</button>
+        <button class="btn btn-red hidden" id="p1AttackBtn" onclick="enterPhase2()">💥 击破第一层护甲，进入主管对线 →</button>
+      </div>
     </section>
 
-    <!-- STEP 3: 盖章收工 + 战况播报 -->
-    <section id="view-step-3" class="hidden">
-      <div class="stamp-seal">✅ 本关防线已攻克</div>
-      <h2 style="margin:0 0 6px;font-size:21px;font-weight:900;" id="s3Title"></h2>
-
-      <div class="battle-card-summary">
-        <div style="font-size:11.5px;font-weight:900;color:var(--track1);margin-bottom:4px;">📌 已自动为你沉淀成【FDE 作战卡】存入云端战情室：</div>
-        <div style="font-size:14.5px;font-weight:800;" id="s3SummaryText"></div>
+    <!-- PHASE 2: 多轮语音对线打掉剩余 HP -->
+    <section id="view-phase-2" class="hidden">
+      <div id="p2DebuffTag" class="debuff-tag hidden"></div>
+      <div class="boss-card">
+        <div class="boss-role" id="p2BossRole">👴 58岁一线主管：</div>
+        <div class="boss-line" id="p2BossLine"></div>
       </div>
 
       <div class="yy-bubble">
         <span class="yy-tag">莹莹</span>
-        <div id="s3BattleReport"></div>
+        <div id="p2BubbleText"></div>
       </div>
 
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
-        <button class="btn btn-primary" style="flex:1;" id="s3NextBtn" onclick="goNextLevel()">下一关走起 →</button>
-        <button class="btn btn-gold" onclick="openWarRoom()">去战情室偷看队友 👀</button>
+      <div class="voice-box">
+        <textarea id="p2Input" class="voice-area" oninput="checkJargon()" placeholder="点击下方【🎙️ 语音出招】直接用大白话打掉它一格血！严禁 AI 黑话……"></textarea>
+        <div id="p2JargonAlert" class="jargon-alert hidden"></div>
+        <button class="mic-big" id="p2MicBtn" onclick="toggleVoice()">🎙️ 按住 / 点击用语音说人话出招</button>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;flex-wrap:wrap;gap:8px;">
+        <button class="btn btn-ghost" onclick="showPhase2Hint()">💡 卡住了？给个破招线索</button>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-ghost hidden" id="p2ForceBtn" onclick="forceHit()">保底劈一刀 →</button>
+          <button class="btn btn-primary" id="p2AttackBtn" onclick="submitAttack()">⚔️ 语音出招攻击！</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 3: 击杀掉装备 + 战况播报 -->
+    <section id="view-phase-3" class="hidden">
+      <div class="stamp-seal">🏆 K.O. 怪物已击杀！</div>
+      <h2 style="margin:0 0 8px;font-size:20px;font-weight:900;" id="p3Title"></h2>
+
+      <div class="loot-box" id="p3LootBox"></div>
+
+      <div class="battle-card-summary">
+        <div style="font-size:11.5px;font-weight:900;color:var(--track1);margin-bottom:4px;">📌 已锻造【FDE 作战金句】存入战情室：</div>
+        <div style="font-size:14.5px;font-weight:800;" id="p3SummaryText"></div>
+      </div>
+
+      <div class="yy-bubble">
+        <span class="yy-tag">莹莹</span>
+        <div id="p3Report"></div>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+        <button class="btn btn-primary" style="flex:1;" onclick="goNextEncounter()">继续下一关 →</button>
+        <button class="btn btn-red" onclick="spawnRandomAbyss()">🎲 让 AI 再刷一只新野怪！</button>
       </div>
     </section>
   </main>
 </div>
 
-<!-- Identity & Spice Modal -->
+<!-- Identity Modal -->
 <div id="identityModal" class="backdrop hidden">
   <div class="modal-panel">
-    <span class="badge">永联 FDE 三线作战营 · 领工牌</span>
-    <h2 style="margin:8px 0 4px;font-size:20px;font-weight:900;">报上大名，直接进你的主攻防线！</h2>
-    <p class="small" style="margin:0 0 8px;">进门直奔自己的负责板块，全通后再去支援队友；进度实时同步，不玩虚的。</p>
+    <span class="badge">永联 FDE 副本作战营 · 领工牌</span>
+    <h2 style="margin:8px 0 4px;font-size:20px;font-weight:900;">选好你的角色，进本刷怪升级！</h2>
+    <p class="small" style="margin:0 0 8px;">每条防线都有【精英怪 + 3格血终极 Boss】，打完还能无限召唤 DeepSeek 现编突发事故！</p>
 
     <div class="role-grid">
       <div class="role-card" data-uid="yaya" onclick="pickRole('yaya')">
         <div style="font-size:16px;font-weight:900;">亚亚</div>
-        <div class="small">01 社区物业 (4关)</div>
+        <div class="small">01 社区物业 (5关)</div>
       </div>
       <div class="role-card" data-uid="qiuyu" onclick="pickRole('qiuyu')">
         <div style="font-size:16px;font-weight:900;">秋雨</div>
-        <div class="small">03 酒店餐饮 (4关)</div>
+        <div class="small">03 酒店餐饮 (5关)</div>
       </div>
       <div class="role-card" data-uid="ashuo" onclick="pickRole('ashuo')">
         <div style="font-size:16px;font-weight:900;">阿硕</div>
-        <div class="small">02 永润智配 (3关)</div>
+        <div class="small">02 永润智配 (4关)</div>
       </div>
     </div>
 
-    <div class="small" style="font-weight:900;margin-top:6px;">选择莹莹陪练辣度：</div>
+    <div class="small" style="font-weight:900;margin-top:6px;">莹莹陪练辣度：</div>
     <div class="spice-grid">
       <div class="role-card" data-spice="spicy" onclick="pickSpice('spicy')">
         <div style="font-weight:900;">🌶️ 毒舌鞭策版</div>
-        <div class="small">爱吐槽但超护短</div>
+        <div class="small">越怼越上头</div>
       </div>
       <div class="role-card" data-spice="mild" onclick="pickSpice('mild')">
         <div style="font-weight:900;">🍑 温柔鼓励版</div>
-        <div class="small">贴心顺毛夸夸流</div>
+        <div class="small">顺毛夸夸流</div>
       </div>
     </div>
 
     <div class="small" style="font-weight:900;margin-bottom:4px;">队内暗号（默认 yonglian2026）：</div>
     <input id="teamCodeInput" class="text-input" value="yonglian2026" />
-
-    <button class="btn btn-primary" style="width:100%;" onclick="confirmIdentity()">领工牌，直奔我的防线 →</button>
+    <button class="btn btn-primary" style="width:100%;" onclick="confirmIdentity()">进本打怪 →</button>
   </div>
 </div>
 
-<!-- War Room Drawer Modal -->
+<!-- War Room Modal -->
 <div id="warRoomModal" class="backdrop hidden">
   <div class="modal-panel">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <span class="badge" style="background:var(--ink);">🗺️ 永联三线联合作战室</span>
+      <span class="badge">🗺️ 永联三线联合作战室</span>
       <button class="pill-btn" onclick="closeWarRoom()">关闭 ✕</button>
     </div>
 
     <div id="warRoomLanes"></div>
 
-    <div style="margin-top:14px;border-top:2px dashed #ccc;padding-top:12px;">
-      <div style="font-weight:900;font-size:14px;margin-bottom:6px;">🎯 全营 11 关地图（点任意关可直接跳过去刷 / 支援队友）</div>
+    <div style="margin-top:12px;border-top:2px dashed #ccc;padding-top:10px;">
+      <div style="font-weight:900;font-size:13.5px;margin-bottom:6px;">🎯 全营 14 个主线副本（点任意关跳转 / 支援队友）</div>
       <div class="map-grid" id="warRoomMap"></div>
     </div>
 
-    <div style="margin-top:14px;border-top:2px dashed #ccc;padding-top:12px;">
-      <div style="font-weight:900;font-size:14px;margin-bottom:6px;">📌 队友已沉淀的【FDE 作战卡】（偷师用）</div>
+    <div style="margin-top:12px;border-top:2px dashed #ccc;padding-top:10px;">
+      <div style="font-weight:900;font-size:13.5px;margin-bottom:6px;">📌 队友已锻造的【FDE 作战金句】</div>
       <div id="warRoomCards" style="display:grid;gap:8px;"></div>
     </div>
 
-    <div style="margin-top:14px;border-top:2px dashed #ccc;padding-top:12px;">
-      <div style="font-weight:900;font-size:14px;margin-bottom:6px;">🧱 最小 Demo / 实战想法墙</div>
+    <div style="margin-top:12px;border-top:2px dashed #ccc;padding-top:10px;">
+      <div style="font-weight:900;font-size:13.5px;margin-bottom:6px;">🧱 Demo / 复盘贴墙</div>
       <div style="display:flex;gap:6px;margin-bottom:6px;">
         <select id="workType" class="text-input" style="width:auto;margin:0;">
           <option value="demo">🛠️ Demo</option>
           <option value="note">📝 复盘</option>
           <option value="idea">💡 想法</option>
         </select>
-        <input id="workTitle" class="text-input" style="flex:1;margin:0;" placeholder="标题（一句话）" />
+        <input id="workTitle" class="text-input" style="flex:1;margin:0;" placeholder="标题" />
       </div>
-      <textarea id="workSummary" class="text-input" style="min-height:52px;" placeholder="做了啥 / 怎么用 / 链接贴这"></textarea>
-      <button class="btn btn-green" style="width:100%;margin-bottom:10px;" onclick="submitWork()">贴上战情墙</button>
+      <textarea id="workSummary" class="text-input" style="min-height:48px;" placeholder="做了啥 / 链接贴这"></textarea>
+      <button class="btn btn-green" style="width:100%;margin-bottom:8px;" onclick="submitWork()">贴上战情墙</button>
       <div id="warRoomWorks" style="display:grid;gap:8px;"></div>
     </div>
   </div>
 </div>
 
 <script>
-  // ====== 1. 云端接口配置（国内直连） ======
   const SUPABASE_URL = "https://uehzmzneoinrlrofabcx.supabase.co";
   const SUPABASE_KEY = "sb_publishable_fub1X3AWTUVlq3yfU0XpWw_OP5yYzQK";
   const AI_PROXY_URL = "https://uehzmzneoinrlrofabcx.supabase.co/functions/v1/yingying-ai";
 
-  // ====== 2. 三人分工与人设引擎 ======
   const MEMBERS = {
     yaya: {
       id: "yaya", name: "亚亚", mainTrack: "1", laneTitle: "01 社区物业",
-      spicy: { nick: "臭亚亚", intro: "没了我你可怎么活！别光盯着概念，先听听社区业主群怎么炸锅的，选一个！", wrong: "选歪啦臭亚亚！(¬_¬ ) 别瞎蒙，看清楚本小姐给你的线索再点！", pass: "行嘛臭亚亚，这都难不倒你，去跟物业老张主管过过招！(￣▽￣)／" },
-      mild:  { nick: "亚亚",   intro: "亚亚加油，先把社区物业的第一直觉练准，听完吐槽选出核心词～", wrong: "差一点点哦亚亚，看看线索提示再选一次吧！", pass: "太棒啦亚亚！一秒命中，走，去现场跟主管聊两句～" }
+      spicy: { nick: "臭亚亚", intro: "没了我你可怎么活！这只怪护甲挺厚，先听吐槽识破它弱点！", wrong: "打歪啦臭亚亚！(¬_¬ ) 别乱砍，看清楚线索再出刀！", hit: "漂亮！护甲碎了，不过主管要反扑了，准备语音接招！(￣▽￣)／" },
+      mild:  { nick: "亚亚",   intro: "亚亚加油，先听一线吐槽找出它的弱点吧～", wrong: "差一点点哦亚亚，看一眼线索再点一次！", hit: "太棒啦！第一层护甲破了，接下来跟主管聊两句～" }
     },
     qiuyu: {
       id: "qiuyu", name: "秋雨", mainTrack: "3", laneTitle: "03 酒店餐饮",
-      spicy: { nick: "秋雨宝", intro: "哟秋雨宝上线啦？是不是刚喝完奶茶？来，酒店餐饮这 4 关交给你守，先听一线吐槽抓痛点！", wrong: "哎呀秋雨宝，客人门都要推开脏房了你还选错！(¬_¬ ) 看线索重选！", pass: "哇不愧是细节怪秋雨宝，一抓一个准！去会会酒店李领班吧！(๑•̀ㅂ•́)و✧" },
-      mild:  { nick: "秋雨",   intro: "欢迎秋雨来到酒店餐饮战区！放轻松，顺着一线真实场景选就行～", wrong: "没关系秋雨，先看一眼小线索，再挑一次就能中！", pass: "秋雨思路好清晰呀！我们进入下一步和一线领班对线～" }
+      spicy: { nick: "秋雨宝", intro: "哟秋雨宝进本了？酒店防线交给你啦，先识破这个小怪的弱点！", wrong: "哎呀秋雨宝砍偏了！(¬_¬ ) 看下线索，客人真正疼在哪？", hit: "不愧是细节怪秋雨宝！护甲破了，准备跟李领班对线！(๑•̀ㅂ•́)و✧" },
+      mild:  { nick: "秋雨",   intro: "欢迎秋雨来到酒店副本！放轻松，顺着场景选就行～", wrong: "没关系秋雨，先看看线索再挑一次！", hit: "思路超清晰！继续跟酒店领班过两招～" }
     },
     ashuo: {
       id: "ashuo", name: "阿硕", mainTrack: "2", laneTitle: "02 永润智配",
-      spicy: { nick: "硕哥", intro: "哟硕哥终于舍得来央厨了？先别急着写代码，听听凌晨 3 点车间师傅怎么骂娘的！", wrong: "硕哥别用工程师脑子硬猜呀！(¬_¬ ) 看下线索，厨师长真正疼的是哪块？", pass: "可以啊硕哥，这波技术人的业务嗅觉直接拉满！去接刘师傅的招！(￣▽￣)／" },
-      mild:  { nick: "阿硕",   intro: "阿硕你好呀！永润智配央厨 3 关交给你啦，先来抓准一线痛点～", wrong: "差点意思哦阿硕，参考一下线索再选一个最贴合的！", pass: "稳稳拿下！走，去跟央厨刘师傅现场过招～" }
+      spicy: { nick: "硕哥", intro: "哟硕哥终于来刷本了？别光想写代码，先听车间师傅怎么骂娘的！", wrong: "硕哥别凭工程师直觉硬劈呀！(¬_¬ ) 看线索！", hit: "可以啊硕哥，一刀破甲！来接刘师傅的招！(￣▽￣)／" },
+      mild:  { nick: "阿硕",   intro: "阿硕你好呀！永润智配副本交给你啦，先抓准一线痛点～", wrong: "差点意思哦阿硕，参考一下线索再选！", hit: "稳稳破甲！走，去跟央厨刘师傅现场过招～" }
     }
   };
 
-  // ====== 3. 11 关题库（含老主管真实刁难） ======
-  const CARDS = [
-    // Track 1: 社区物业 (亚亚)
+  // 11个精英怪 (HP=3: 1识别 + 2轮主管反扑) + 3个终极守关大Boss (HP=3: 全语音连击)
+  const ENCOUNTERS = [
+    // 01 社区物业 (亚亚: 4精英 + 1终极Boss)
     {
-      id: "t1-1", track: "1", trackName: "01 社区物业", term: "排班到岗核验",
+      id: "t1-1", track: "1", trackName: "01 社区物业", isBoss: false, emoji: "🔧", term: "排班到岗核验", loot: "🛡️ [防派错人雷达]",
       hook: "“明明排了 6 个维修师傅，业主爆水管时主管还是经常找不到人、甚至派错请假回老家的人！”",
-      plain: "把‘谁今天真在岗、谁口头请假调休、谁是外包、到底到没到现场’管清楚，严禁把急单派给不在岗的人。",
-      hint1: "线索：核心卡在‘人到底在不在岗、能不能接单’，还涉及自有员工和外包的边界。",
-      hint2: "再给半颗糖：选带有「排班」和「核验」的那个词！",
-      bossRole: "👴 58岁物业张主管（叼着烟眯着眼）：",
-      bossChallenge: "“小伙子，你别跟我整什么打卡小程序！我们师傅岁数大、手上全是油泥，早上微信群里喊一声‘家里有事请半天假’就走了，谁天天打开系统点请假？你拿什么保证 AI 不派错人？”",
-      bossAssume: "师傅在微信群口头请假/换班，根本不填电子排班表。",
-      bossEvidence: "要最近 1 周的《维修班组排班表》+ 微信群请假换班截图 + 外包结算单。"
+      plain: "把谁今天真在岗、谁口头请假、谁是外包管清楚，严禁派单给不在岗的人。",
+      hint1: "线索：核心卡在‘人到底在不在岗、能不能接单’，还涉及自有和外包边界。",
+      hint2: "选带「排班」和「核验」的那个词！",
+      bossRole: "👴 58岁物业张主管（2阶护甲）：",
+      bossChallenge: "“别整扫码打卡小程序！师傅手上全是油泥，早上微信群喊一声请假就走了！你拿什么保证 AI 不派错人？”",
+      bossRound2Prompt: "主管冷哼：就算 AI 读微信群知道谁请假，那自有师傅和外包师傅算钱、派单规矩都不一样！明天调研你要管谁要哪几张表当证据？",
+      bossAssume: "师傅群里口头请假不填表；自有与外包结算边界不同。",
+      bossEvidence: "《维修班组排班表》+ 微信群请假截图 + 外包结算对账单。"
     },
     {
-      id: "t1-2", track: "1", trackName: "01 社区物业", term: "工单流转闭环",
+      id: "t1-2", track: "1", trackName: "01 社区物业", isBoss: false, emoji: "📋", term: "工单流转闭环", loot: "📸 [修完留照验收印]",
       hook: "“业主群里喊了一嗓子‘去看看’，为什么师傅修完以后业主转身还是打 12345 投诉？”",
-      plain: "把杂乱报修 → 追问补全门牌号 → 派工 → 现场拍照留证 → 业主确认串起来，杜绝漏单和扯皮。",
-      hint1: "线索：修完了还被投诉，说明链条在‘补全信息’和‘留证收口’这里断掉了。",
-      hint2: "直接看：带有「工单」和「闭环」的那一项！",
-      bossRole: "👴 物业张主管（指着桌上一堆手写纸条）：",
-      bossChallenge: "“夜班保安接电话随手记了个‘3栋漏水’，连几单元几零几都没问，早上交班压在茶杯底下就忘了！你怎么做才能既不漏单，又不让 AI 瞎编一个门牌号派出去？”",
-      bossAssume: "工单慢不是修得慢，是缺门牌号来回问、和修完没留照扯皮。",
+      plain: "把杂乱报修 → 追问补全门牌号 → 派工 → 现场拍照留证 → 业主确认串成不断链流程。",
+      hint1: "线索：修完了还被投诉，说明链条在‘补全门牌号’和‘留证收口’断掉了。",
+      hint2: "找带有「工单」和「闭环」的那一项！",
+      bossRole: "👴 物业张主管（拍着一堆手写纸条）：",
+      bossChallenge: "“夜班保安随手写个‘3栋漏水’，连几单元几零几都没写！你怎么既不漏单，又不让 AI 瞎编门牌号派出去？”",
+      bossRound2Prompt: "主管追问：好，门牌号补全了，那师傅修完拍拍屁股走了，业主回头赖账说没修好怎么办？你怎么卡住这最后一环？",
+      bossAssume: "缺门牌号来回问、修完没留照扯皮。",
       bossEvidence: "近 3 天业主群/管家私信/夜班纸条脏记录，统计缺门牌号比例。"
     },
     {
-      id: "t1-3", track: "1", trackName: "01 社区物业", term: "服务质量看板",
+      id: "t1-3", track: "1", trackName: "01 社区物业", isBoss: false, emoji: "📊", term: "服务质量看板", loot: "🚦 [3秒早会红绿灯]",
       hook: "“主管天天忙到脚不沾地，领导一问‘哪栋楼老出事、谁返工最多’却一问三不知！”",
-      plain: "把超时未办、返工率、高频故障楼栋变成 5 秒看懂的‘社区体检红黑榜’，直接触发今天先盯谁。",
-      hint1: "线索：主管缺的不是干活工具，是一眼看出异常红灯的汇总界面。",
+      plain: "把超时未办、返工率、高频故障楼栋变成 5 秒看懂的体检红黑榜。",
+      hint1: "线索：主管缺的不是干活工具，是一眼揪出异常红灯的汇总页。",
       hint2: "找带有「看板」两个字的词！",
-      bossRole: "👴 物业张主管（摆摆手）：",
-      bossChallenge: "“别给我做那些花里胡哨的 3D 大屏折线图，我老花眼看不清！你就直说，每天早上 8 点开早会那 3 分钟，你的东西能让我一眼看清哪 3 件事？”",
-      bossAssume: "一线主管不需要花哨图表，只需要‘红灯超时单/返工榜/高频楼栋’。",
-      bossEvidence: "看主管目前交周报的 Excel，问他领导查岗最怕被问哪 3 个数字。"
+      bossRole: "👴 物业张主管（扶了扶老花镜）：",
+      bossChallenge: "“别给我做花里胡哨的 3D 折线图！每天早上 8 点开早会那 3 分钟，你的东西能让我一眼盯住哪 3 个救命指标？”",
+      bossRound2Prompt: "主管挑眉：光让我看数字有啥用？你打算明天怎么跟我对齐——领导查岗时我最怕被问哪 3 个数字？",
+      bossAssume: "一线主管只需要红灯超时单、返工榜、高频楼栋三行大字。",
+      bossEvidence: "主管现有的周报/月报 Excel，确认领导查岗核心 3 指标。"
     },
     {
-      id: "t1-4", track: "1", trackName: "01 社区物业", term: "社区养老关怀",
+      id: "t1-4", track: "1", trackName: "01 社区物业", isBoss: false, emoji: "👵", term: "社区养老关怀", loot: "🚨 [独居老人置顶警报]",
       hook: "“同样是家里跳闸，为什么 5 栋 102 张大爷家的单子，天塌下来也要排第一？”",
-      plain: "高龄独居老人不会打字报修，往往打座机或托邻居带话；系统必须精准识别重点住户并最高优置顶。",
+      plain: "高龄独居老人不会打字报修，必须精准识别重点住户并最高优置顶双确认。",
       hint1: "线索：张大爷、独居高龄优先级最高——这显然不是普通修灯泡。",
       hint2: "选项里带「养老关怀」的那个！",
-      bossRole: "👴 物业张主管（语气突然严肃）：",
-      bossChallenge: "“张大爷今年 82 岁了，他根本不用微信，跳闸了只会给门卫打座机，或者在群里发一句语音‘小王啊灯黑了’。你的 AI 怎么在一百条杂消息里把老人求救置顶，万一漏了谁担责？”",
-      bossAssume: "老人不会发标准文字，求救极易淹没在普通报修群消息里。",
-      bossEvidence: "《重点关怀住户台账》（独居/高龄门牌号）+ 近一月助老急单。"
+      bossRole: "👴 物业张主管（表情严肃）：",
+      bossChallenge: "“张大爷 82 岁不会打字，只打座机或发一句方言语音！你的系统怎么在一百条杂消息里把老人求救置顶？”",
+      bossRound2Prompt: "主管补一刀：万一 AI 漏判了算谁的责任？你必须加一道什么人工兜底保险，以及问我们要哪份台账？",
+      bossAssume: "老人只打座机或发语音，求救极易淹没在杂消息里。",
+      bossEvidence: "《重点关怀住户台账》+ 近一月助老急单记录。"
+    },
+    {
+      id: "boss-1", track: "1", trackName: "01 社区物业", isBoss: true, emoji: "🌪️", term: "【终极Boss】台风夜物业大崩盘", loot: "👑 [社区物业 · 通关王冠]",
+      hook: "台风夜同时涌入 40 条杂乱报修（含 2 户独居老人断电），且 2 名外包师傅失联、夜班纸条字迹模糊！",
+      plain: "综合运用排班核验 + 工单防瞎编 + 养老置顶 + 人工兜底。",
+      bossRole: "🌪️ 终极守关 Boss · 暴雨夜总调度危机：",
+      bossChallenge: "“第一阶段狂暴：群里炸了 40 条语音和模糊纸条，你先按什么优先级拆解？2 名外包失联怎么防止 AI 把急单派进黑洞？”",
+      bossRound2Prompt: "Boss 二阶段残血反扑：好，老人单子置顶了！但其中有张单子写了‘某户阳台玻璃碎了要物业赔 2000 块’，AI 能直接答应吗？你怎么收口闭环？",
+      bossAssume: "暴雨并发时绝不能盲派、绝不能越权赔付、老人单必置顶。",
+      bossEvidence: "台账+排班表+越权赔付人工转接红线。"
     },
 
-    // Track 2: 永润智配央厨 (阿硕)
+    // 02 永润智配央厨 (阿硕: 3精英 + 1终极Boss)
     {
-      id: "t2-1", track: "2", trackName: "02 永润智配央厨", term: "食堂与 B 端食材供应链",
+      id: "t2-1", track: "2", trackName: "02 永润智配央厨", isBoss: false, emoji: "🥬", term: "食堂与 B 端食材供应链", loot: "🧾 [微信语音转订单盾]",
       hook: "“同样一箱菜送到内部食堂和外部 B 端客户手里，为什么文员每天对账能对到半夜？”",
-      plain: "管住各食堂与客户在微信群里乱报单、过截单时间口头加减菜，消灭文员手动抄单错漏。",
-      hint1: "线索：内部食堂 + 外部 B 端 + 订货对账，讲的是供货链条！",
+      plain: "把微信群乱报单、过截单时间加减菜结构化汇总并标红差异，消灭手工抄单错漏。",
+      hint1: "线索：内部食堂 + 外部 B 端 + 订货对账！",
       hint2: "选包含「供应链」的那个长词~",
-      bossRole: "👨‍🍳 央厨物流主管刘师傅（指着一沓微信截图）：",
-      bossChallenge: "“别指望客户去登什么网页后台填 Excel！人家食堂大厨下午 5 点在微信发段语音说‘明天土豆加 50 斤、青菜退一半’，过截单点了！你怎么帮文员既收单又不扯皮？”",
-      bossAssume: "B 端客户不会用复杂后台，只会微信发语音或手写单照片。",
-      bossEvidence: "真实微信订货/临时改单截图 + 截单时间规则 + 月底对账表。"
+      bossRole: "👨‍🍳 央厨刘师傅（甩来一沓微信截图）：",
+      bossChallenge: "“别指望客户去登网页填 Excel！大厨下午 5 点在微信发语音说‘明天土豆加 50 斤’，早就过截单点了！你怎么帮文员接单还不扯皮？”",
+      bossRound2Prompt: "刘师傅追问：行，过截单标红了，那明天去央厨调研，你要管文员要哪几份真实材料才能把规则摸透？",
+      bossAssume: "客户只会微信发语音或手写单，文员手工抄表易错。",
+      bossEvidence: "真实微信订货/改单截图 + 截单时间规则 + 月底对账表。"
     },
     {
-      id: "t2-2", track: "2", trackName: "02 永润智配央厨", term: "排产与批次追溯",
+      id: "t2-2", track: "2", trackName: "02 永润智配央厨", isBoss: false, emoji: "🧪", term: "排产与批次追溯", loot: "🔍 [3分钟食安溯源枪]",
       hook: "“如果明天某道菜被反馈有异味，央厨能不能在 3 分钟内查出是哪批菜、哪个锅、谁切的？”",
-      plain: "建立‘原料批次 → 加工班组 → 出库去向’唯一链条，食安异常时秒级定位隔离。",
+      plain: "建立‘原料批次 → 加工班组 → 出库去向’唯一绑定链条，秒级定位问题批次。",
       hint1: "线索：3 分钟追查源头，这是食品安全的命根子！",
       hint2: "找带「批次追溯」的那个词！",
-      bossRole: "👨‍🍳 央厨刘师傅（擦了擦手上的水）：",
-      bossChallenge: "“车间里全是水和油污，纸质领料单拿出来两小时就糊了，工人戴着双层手套也根本没法打字。你说怎么把这批菜‘谁洗的、谁切的、送去哪’绑死？”",
-      bossAssume: "车间湿手作业，纸单易污、打字必失败，只能靠拍码/语音。",
-      bossEvidence: "真实的《车间排产任务单》+ 原料留样表 + 过往食安演练记录。"
+      bossRole: "👨‍🍳 央厨刘师傅（擦了擦湿手）：",
+      bossChallenge: "“车间全是水和油污，纸单两小时就糊了，工人戴双层手套没法打字！怎么把‘谁洗的、谁切的、送去哪’绑死？”",
+      bossRound2Prompt: "刘师傅眯眼：拍码或语音绑定听着不错，那出了食安异味报警时，你的系统最后一步怎么帮厂长止损，要看我们车间哪张原始表？",
+      bossAssume: "车间湿手环境打字必死，只能拍照识码/语音播报。",
+      bossEvidence: "《车间排产任务单》+ 原料留样表 + 客诉溯源记录。"
     },
     {
-      id: "t2-3", track: "2", trackName: "02 永润智配央厨", term: "班组交接协同",
+      id: "t2-3", track: "2", trackName: "02 永润智配央厨", isBoss: false, emoji: "🌙", term: "班组交接协同", loot: "🎙️ [15秒白板语音交接棒]",
       hook: "“凌晨 3 点切配班下班、5 点烹饪班接班，为什么老出现‘菜切多了’或‘配料没备齐’？”",
-      plain: "多班倒之间半成品进度、冷库余量、临时加单必须零遗漏交接，不能只靠嘴说。",
-      hint1: "线索：凌晨 3 点下班和 5 点接班之间信息断档啦！",
+      plain: "用 15 秒语音/拍白板替代复杂表单，把半成品进度、冷库异常零遗漏交给下一班。",
+      hint1: "线索：凌晨 3 点下班和 5 点接班之间信息断档！",
       hint2: "选带有「班组交接」的那一项！",
-      bossRole: "👨‍🍳 央厨刘师傅（打了个哈欠）：",
-      bossChallenge: "“凌晨 3 点半工人累得眼睛都睁不开了，你让他们站那填 10 分钟交接表单，他们绝对直接敷衍乱填！怎么让夜班 15 秒交清楚，早班一眼看懂？”",
-      bossAssume: "凌晨下班极度疲惫，只能接受‘拍白板/说15秒语音’。",
-      bossEvidence: "车间交接群近 3 天语音/白板照片 + 最近一次延误复盘。"
+      bossRole: "👨‍🍳 央厨刘师傅（打着哈欠）：",
+      bossChallenge: "“凌晨 3 点半工人累得睁不开眼，你让他们填 10 分钟交接表绝对瞎填！怎么让夜班 15 秒交清楚，早班一眼看懂？”",
+      bossRound2Prompt: "刘师傅追问：怎么防止语音听不清切错斤两？早班师傅接班前需要核对哪一步，你调研要看什么群记录？",
+      bossAssume: "凌晨极度疲惫，只接受拍白板/15秒语音+关键数字高亮确认。",
+      bossEvidence: "交接群近 3 天语音/白板照 + 最近一次延误复盘。"
+    },
+    {
+      id: "boss-2", track: "2", trackName: "02 永润智配央厨", isBoss: true, emoji: "🔥", term: "【终极Boss】凌晨央厨食安与加单连环炸", loot: "👑 [永润智配 · 通关王冠]",
+      hook: "凌晨 4 点切配班交接漏报了‘冷库青菜少 80 斤’，同时大客户微信加菜 50 斤，且昨天有一批土豆被反馈有异味！",
+      plain: "综合运用交接高亮 + 过截单标红 + 批次秒级溯源隔离。",
+      bossRole: "🔥 终极守关 Boss · 央厨凌晨连环危机：",
+      bossChallenge: "“一阶段突袭：湿手车间里，你先用什么零门槛输入把交接缺口和临时加菜同时兜住，不被文员漏抄？”",
+      bossRound2Prompt: "Boss 二阶段反扑：土豆异味警报响了！3 分钟内怎么把同批次已出库流向全部揪出来隔离？",
+      bossAssume: "交接不断档 + 加单标红人工确认 + 批次唯一链条秒召回。",
+      bossEvidence: "微信改单+排产单+批次留样台账。"
     },
 
-    // Track 3: 酒店餐饮 (秋雨)
+    // 03 酒店餐饮 (秋雨: 4精英 + 1终极Boss)
     {
-      id: "t3-1", track: "3", trackName: "03 酒店餐饮", term: "实时房态管理",
+      id: "t3-1", track: "3", trackName: "03 酒店餐饮", isBoss: false, emoji: "🛏️", term: "实时房态管理", loot: "🧹 [阿姨语音报房同步器]",
       hook: "“系统里明明写着‘已退房可售’，为什么新客人推门进去却发现床单还没换？”",
-      plain: "把前台、客房阿姨保洁、工程维修三方状态秒级对齐，杜绝‘脏房误卖’和好房空等。",
-      hint1: "线索：床单没换却显示可售，这是房间状态没实时同步。",
+      plain: "把前台、保洁阿姨、工程维修三方状态秒级对齐，杜绝脏房误卖。",
+      hint1: "线索：床单没换却显示可售，房间状态没实时同步。",
       hint2: "选带有「房态管理」的词！",
-      bossRole: "👩‍💼 酒店客房部李领班（拿着对讲机）：",
-      bossChallenge: "“周末研学团一下退 30 间房，保洁阿姨文化程度不高，扫完只在微信群里吼一句语音‘302、305 好了啊’！前台忙得要死根本来不及改系统，你打算怎么破？”",
-      bossAssume: "保洁阿姨不会自己登录电脑 PMS 改房态，只会群里喊房号。",
-      bossEvidence: "前台与客房微信群聊天记录 + 12:00-14:00 退房高峰延迟统计。"
+      bossRole: "👩‍💼 酒店李领班（拿着对讲机）：",
+      bossChallenge: "“周末研学团退 30 间房，保洁阿姨只在微信群吼一句语音‘302、305好了啊’！前台忙炸根本来不及改系统，你咋破？”",
+      bossRound2Prompt: "李领班追问：万一阿姨语音把 305 说成 306 了怎么办？前台点同步前加什么小确认，调研要看什么高峰期数据？",
+      bossAssume: "阿姨不会登录电脑 PMS，只会群里语音报房号。",
+      bossEvidence: "前台与客房微信群记录 + 12:00-14:00 退房高峰延迟统计。"
     },
     {
-      id: "t3-2", track: "3", trackName: "03 酒店餐饮", term: "宴会会议排期",
+      id: "t3-2", track: "3", trackName: "03 酒店餐饮", isBoss: false, emoji: "🥂", term: "宴会会议排期", loot: "📝 [三方改单红字同步卡]",
       hook: "“度假村同时接了 2 场婚宴 + 3 个企业会议，怎么保证投影仪、摆台和传菜不打架？”",
-      plain: "把销售在微信里答应客户的临时变更（加麦/换桌/加素席）标红同步给布场和后厨。",
-      hint1: "线索：婚宴 + 企业会议档期冲突，还有临时改单同步。",
+      plain: "把销售在微信里答应客户的临时变更标红差异，实时同步给布场和后厨。",
+      hint1: "线索：婚宴 + 会议档期冲突，临时改单三方没对齐。",
       hint2: "找包含「宴会会议」的选项！",
       bossRole: "👩‍💼 酒店李领班（叹了口气）：",
-      bossChallenge: "“最怕销售开席前一天晚上在微信答应客户加两桌素席、换个投影，结果没通知我们和厨房！第二天一开席全傻眼。你用什么办法让销售不用重填表就能同步给三方？”",
-      bossAssume: "问题不在缺日历，在销售微信临时改单没同步最新版本。",
-      bossEvidence: "一份《宴会通知单(BEO)》+ 销售与客户微信临时改单记录。"
+      bossChallenge: "“销售开席前一天晚上在微信答应加两桌素席、换投影，没通知我们和厨房！怎么让销售不用重填表就能同步三方？”",
+      bossRound2Prompt: "李领班追问：三方群里消息一多还是容易刷过去，你怎么让厨房和布场一眼看到‘这次改了啥’，调研要看哪份通知单？",
+      bossAssume: "痛点不在日历，在微信临时改单没把差异标红同步。",
+      bossEvidence: "《宴会通知单(BEO)》+ 销售与客户微信改单截图。"
     },
     {
-      id: "t3-3", track: "3", trackName: "03 酒店餐饮", term: "餐饮出品衔接",
+      id: "t3-3", track: "3", trackName: "03 酒店餐饮", isBoss: false, emoji: "🍽️", term: "餐饮出品衔接", loot: "⏰ [传菜口忌口高亮钟]",
       hook: "“包厢客人催了三次‘主菜咋还不上’，为什么厨房却说‘我早就划单出菜了啊’？”",
-      plain: "打通前厅催菜与后厨出菜的信息黑洞，高亮超时预警和特殊忌口，防止漏菜上错桌。",
-      hint1: "线索：前厅和后厨之间出现‘信息黑洞’了！",
+      plain: "不拆老收银系统的前提下，外挂超时预警与特殊忌口高亮看板。",
+      hint1: "线索：前厅催菜和后厨出菜之间有‘信息黑洞’！",
       hint2: "选带「餐饮出品」的那一项！",
-      bossRole: "👩‍💼 酒店餐饮李领班（语速飞快）：",
-      bossChallenge: "“酒店这套老收银点餐系统几十万买的，老板绝对不让拆掉重写！你不动我们老系统的前提下，怎么搞定‘包厢催菜没人理’和‘客人海鲜过敏忌口看漏’这两件要命事？”",
-      bossAssume: "绝对不能推翻现有收银系统，只能做轻量外挂超时/忌口预警。",
-      bossEvidence: "传菜口高峰期 15 分钟实测记录 + 手写划菜单/小票样本。"
+      bossRole: "👩‍💼 酒店李领班（语速飞快）：",
+      bossChallenge: "“几十万买的老收银点餐系统老板绝对不让拆！不动老系统怎么搞定‘催菜没人理’和‘海鲜过敏忌口看漏’？”",
+      bossRound2Prompt: "李领班点点头：外挂小看板不错，但服务员忙起来不看屏幕咋办？调研时你要去传菜口蹲点抓什么样本？",
+      bossAssume: "不能替换老系统，只能外挂拍小票/超时+忌口强提醒。",
+      bossEvidence: "传菜口高峰 15 分钟实测 + 手写划菜单/小票样本。"
     },
     {
-      id: "t3-4", track: "3", trackName: "03 酒店餐饮", term: "住客点评回复",
+      id: "t3-4", track: "3", trackName: "03 酒店餐饮", isBoss: false, emoji: "⭐", term: "住客点评回复", loot: "🛡️ [零越权差评转工单盾]",
       hook: "“客人给 3 星差评说‘隔音差、早餐凉’，为什么千篇一律的‘感谢宝贵意见’反而更招骂？”",
-      plain: "AI 生成有温度且不越权乱赔钱的回复草稿，并自动把硬件差评拆成工程整改工单！",
-      hint1: "线索：中差评回复话术 + 顺手转整改工单。",
-      hint2: "送分题啦，选带「点评回复」的那个！",
-      bossRole: "👩‍💼 酒店李领班（盯着手机携程后台）：",
-      bossChallenge: "“网上有工具能自动秒回差评，但上次 AI 傻乎乎直接承认‘是我们隔音设计有问题，下次送您免费房’，差点被客人拿着截图索赔！另外光回不修，下周还是被骂，怎么办？”",
-      bossAssume: "不能全自动直接发（怕越权赔付），且差评必须转工程整改单。",
-      bossEvidence: "近 1 个月真实中差评样本 + 酒店回复权限/赔付红线规定。"
+      plain: "AI 生成有温度不越权赔付的回复草稿，并把硬件差评转工程整改单。",
+      hint1: "线索：差评回复 + 顺手转整改工单。",
+      hint2: "选带「点评回复」的那个！",
+      bossRole: "👩‍💼 酒店李领班（盯着携程后台）：",
+      bossChallenge: "“上次 AI 傻乎乎回差评承认‘隔音有问题送您免费房’，差点被客人拿着截图索赔！另外光回不修下周还被骂，咋办？”",
+      bossRound2Prompt: "李领班追问：怎么在流程上卡死‘AI 绝不能越权自动发’，而且把隔音差真送到工程部手里？调研要看什么样本？",
+      bossAssume: "必须人工点确认才能发，硬件问题自动拆成整改单。",
+      bossEvidence: "近 1 个月中差评样本 + 酒店回复与赔付权限红线。"
+    },
+    {
+      id: "boss-3", track: "3", trackName: "03 酒店餐饮", isBoss: true, emoji: "🎭", term: "【终极Boss】国庆满房婚宴翻车夜", loot: "👑 [酒店餐饮 · 通关王冠]",
+      hook: "国庆下午 1 点 40 间房集中退房、同时 2 场婚宴销售微信临时加素席、携程刚弹出一条‘脏房+忌口上错’1 星索赔差评！",
+      plain: "综合运用阿姨语音改房态 + 改单标红同步 + 忌口高亮 + 零越权差评转单。",
+      bossRole: "🎭 终极守关 Boss · 酒店全线高压危机：",
+      bossChallenge: "“一阶段突袭：保洁阿姨微信语音混成一团，婚宴销售又刚改完菜单，你怎么用零门槛输入稳住房态和厨房不打架？”",
+      bossRound2Prompt: "Boss 二阶段反扑：那条 1 星差评客人正在大堂闹索赔，AI 草稿绝对不能承诺什么？后台同时怎么防止下一桌再上错忌口？",
+      bossAssume: "语音改态人工确认 + 变更差异标红 + 差评严禁越权赔付。",
+      bossEvidence: "群聊语音+BEO通知单+小票忌口+差评赔付红线。"
     }
   ];
 
   const JARGON_LIST = ["RAG", "Agent", "大模型", "LLM", "闭环", "赋能", "生态", "颗粒度", "抓手", "矩阵", "工作流", "Workflow", "Embedding", "向量", "微调", "提示词", "Prompt", "多模态", "链路"];
 
-  // ====== 4. 全局状态 ======
+  // ====== 状态 ======
   let currentUser = localStorage.getItem("yl_v3_user") || "";
   let spiceMode = localStorage.getItem("yl_v3_spice") || "spicy";
   let teamCode = localStorage.getItem("yl_v3_code") || "yonglian2026";
   let myProgress = JSON.parse(localStorage.getItem("yl_v3_prog") || "{}");
 
-  let activeCard = CARDS[0];
-  let currentStep = 1; // 1, 2, 3
-  let step1Hints = 0;
-  let step2Hints = 0;
-  let step2Retries = 0;
-  let step2History = [];
+  let activeEnc = ENCOUNTERS[0];
+  let maxHP = 3;
+  let curHP = 3;
+  let phase = 1; // 1=识破, 2=语音连击, 3=KO
+  let subRound = 1; // 1 or 2 inside phase 2
+  let hintsUsed = 0;
+  let attackRetries = 0;
+  let battleHistory = [];
 
-  // ====== 5. Supabase 云端同步 ======
+  // ====== Supabase ======
   async function sbFetch(path, options = {}) {
     const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
       ...options,
@@ -839,52 +892,63 @@
       myProgress = {};
       (rows || []).forEach(r => myProgress[r.card_id] = r);
       localStorage.setItem("yl_v3_prog", JSON.stringify(myProgress));
-      document.getElementById("syncStatus").textContent = "☁️ 云端已同步";
+      document.getElementById("syncStatus").textContent = "☁️ 已同步";
     } catch {
-      document.getElementById("syncStatus").textContent = "⚠️ 本地暂存";
+      document.getElementById("syncStatus").textContent = "⚠️ 本地";
     }
   }
 
-  async function saveCardProgress(cardId, updates) {
+  async function saveBattleResult(encId, scoreAdd, summaryText, isAbyss = false) {
     if (!currentUser) return;
-    const prev = myProgress[cardId] || { stage_1_done: false, stage_2_done: false, stage_3_done: false };
-    const next = { ...prev, ...updates };
-    next.score = (next.stage_1_done ? 10 : 0) + (next.stage_2_done ? 30 : 0);
-    myProgress[cardId] = next;
-    localStorage.setItem("yl_v3_prog", JSON.stringify(myProgress));
+    if (!isAbyss) {
+      myProgress[encId] = { ...(myProgress[encId] || {}), stage_1_done: true, stage_2_done: true, stage_3_done: true, score: scoreAdd, feynman_text: summaryText };
+      localStorage.setItem("yl_v3_prog", JSON.stringify(myProgress));
+      try {
+        await sbFetch("fde_progress?on_conflict=id", {
+          method: "POST",
+          headers: { "Prefer": "resolution=merge-duplicates" },
+          body: JSON.stringify({
+            id: `${currentUser}__${encId}`,
+            user_id: currentUser,
+            card_id: encId,
+            stage_1_done: true, stage_2_done: true, stage_3_done: true,
+            score: scoreAdd,
+            feynman_text: summaryText,
+            updated_at: new Date().toISOString()
+          })
+        });
+      } catch {}
+    } else {
+      // 无限深渊战利品存进作品/战绩墙
+      try {
+        await sbFetch("fde_works", {
+          method: "POST",
+          body: JSON.stringify({
+            user_id: currentUser,
+            display_name: MEMBERS[currentUser].name,
+            work_type: "🎲 AI突发战报",
+            title: activeEnc.term,
+            summary: summaryText,
+            link_url: ""
+          })
+        });
+      } catch {}
+    }
 
     try {
-      await sbFetch("fde_progress?on_conflict=id", {
-        method: "POST",
-        headers: { "Prefer": "resolution=merge-duplicates" },
-        body: JSON.stringify({
-          id: `${currentUser}__${cardId}`,
-          user_id: currentUser,
-          card_id: cardId,
-          stage_1_done: !!next.stage_1_done,
-          stage_2_done: !!next.stage_2_done,
-          stage_3_done: !!next.stage_2_done,
-          score: next.score,
-          feynman_text: next.feynman_text || "",
-          updated_at: new Date().toISOString()
-        })
-      });
-      let totalScore = 0, completed = 0;
-      Object.values(myProgress).forEach(p => {
-        totalScore += (p.score || 0);
-        if (p.stage_1_done && p.stage_2_done) completed++;
-      });
+      const prof = await sbFetch(`fde_profiles?id=eq.${currentUser}&select=total_score`);
+      const prevTotal = (prof && prof[0]?.total_score) || 0;
+      const baseSum = Object.values(myProgress).reduce((s, p) => s + (p.score || 0), 0);
+      const nextTotal = isAbyss ? prevTotal + scoreAdd : Math.max(prevTotal, baseSum);
+      const completed = Object.values(myProgress).filter(p => p.stage_2_done).length;
       await sbFetch(`fde_profiles?id=eq.${currentUser}`, {
         method: "PATCH",
-        body: JSON.stringify({ total_score: totalScore, completed_cards: completed, last_active_at: new Date().toISOString() })
+        body: JSON.stringify({ total_score: nextTotal, completed_cards: completed, last_active_at: new Date().toISOString() })
       });
-      document.getElementById("syncStatus").textContent = "☁️ 已实时存档";
-    } catch {
-      document.getElementById("syncStatus").textContent = "⚠️ 本地暂存";
-    }
+      document.getElementById("syncStatus").textContent = "☁️ 战绩已存档";
+    } catch {}
   }
 
-  // 每30秒心跳累加专注时间
   setInterval(async () => {
     if (!currentUser || document.hidden) return;
     try {
@@ -898,7 +962,7 @@
     } catch {}
   }, 30000);
 
-  // ====== 6. 身份与开局定位 ======
+  // ====== 身份 & HUD ======
   let modalRole = currentUser || "yaya";
   let modalSpice = spiceMode || "spicy";
 
@@ -927,7 +991,7 @@
     localStorage.setItem("yl_v3_code", teamCode);
     document.getElementById("identityModal").classList.add("hidden");
     await pullMyProgress();
-    enterBestLevelForUser();
+    enterBestLevel();
   }
 
   function getPersona() {
@@ -935,346 +999,410 @@
     return { member: m, tone: m[spiceMode] || m.spicy };
   }
 
+  function getRankTitle(doneCount) {
+    if (doneCount >= 12) return "Lv.5 永联 FDE 战神";
+    if (doneCount >= 7) return "Lv.4 跨线破局官";
+    if (doneCount >= 4) return "Lv.3 前线架构师";
+    if (doneCount >= 2) return "Lv.2 现场拆弹手";
+    return "Lv.1 见习侦察兵";
+  }
+
   function updateHUD() {
     const { member } = getPersona();
     document.getElementById("hudUserName").textContent = member.name;
-    document.getElementById("hudLaneBadge").textContent = `${member.name}主攻 · ${member.laneTitle}`;
-    const laneCards = CARDS.filter(c => c.track === member.mainTrack);
-    const doneCount = laneCards.filter(c => myProgress[c.id]?.stage_2_done).length;
-    document.getElementById("hudProgressText").textContent = `主防线 ${doneCount} / ${laneCards.length}`;
-    document.getElementById("hudProgressFill").style.width = `${Math.round((doneCount / laneCards.length) * 100)}%`;
+    document.getElementById("hudLaneBadge").textContent = `${member.name} · ${member.laneTitle}`;
+    const laneEncs = ENCOUNTERS.filter(e => e.track === member.mainTrack);
+    const laneDone = laneEncs.filter(e => myProgress[e.id]?.stage_2_done).length;
+    const totalDone = Object.values(myProgress).filter(p => p.stage_2_done).length;
+    document.getElementById("hudRankBadge").textContent = getRankTitle(totalDone);
+    document.getElementById("hudProgressText").textContent = `本线 ${laneDone} / ${laneEncs.length}`;
+    document.getElementById("hudProgressFill").style.width = `${Math.round((laneDone / laneEncs.length) * 100)}%`;
   }
 
-  function enterBestLevelForUser() {
+  function enterBestLevel() {
     updateHUD();
     const { member } = getPersona();
-    const laneCards = CARDS.filter(c => c.track === member.mainTrack);
-    const firstUndone = laneCards.find(c => !myProgress[c.id]?.stage_2_done);
-    loadLevel((firstUndone || laneCards[0]).id);
+    const laneEncs = ENCOUNTERS.filter(e => e.track === member.mainTrack);
+    const firstUndone = laneEncs.find(e => !myProgress[e.id]?.stage_2_done);
+    loadEncounter((firstUndone || laneEncs[0]).id);
   }
 
-  // ====== 7. 单线程 3 步关卡引擎 ======
-  function loadLevel(cardId) {
-    activeCard = CARDS.find(c => c.id === cardId) || CARDS[0];
-    currentStep = 1;
-    step1Hints = 0;
-    step2Hints = 0;
-    step2Retries = 0;
-    step2History = [];
-    renderStepDots();
-    renderStep1();
-    showView(1);
+  // ====== RPG 战斗渲染 ======
+  function renderHP() {
+    const box = document.getElementById("hpBlocks");
+    box.innerHTML = "";
+    for (let i = 0; i < maxHP; i++) {
+      const pip = document.createElement("div");
+      pip.className = `hp-pip ${i >= curHP ? "lost" : ""}`;
+      box.appendChild(pip);
+    }
+  }
+
+  function loadEncounter(encId, customEnc = null) {
+    activeEnc = customEnc || ENCOUNTERS.find(e => e.id === encId) || ENCOUNTERS[0];
+    maxHP = activeEnc.isBoss ? 2 : 3; // 终极Boss/随机野怪直接进2轮高压语音对线(2HP); 精英怪1认词+2语音(3HP)
+    curHP = maxHP;
+    subRound = 1;
+    hintsUsed = 0;
+    attackRetries = 0;
+    battleHistory = [];
+
+    document.getElementById("mEmoji").textContent = activeEnc.emoji || "👾";
+    document.getElementById("mTitle").textContent = activeEnc.isAbyss ? `[AI 突发野怪] ${activeEnc.term}` : activeEnc.term;
+    document.getElementById("mSubTitle").textContent = activeEnc.isAbyss
+      ? `${activeEnc.trackName} · 无限深渊随机本`
+      : activeEnc.isBoss ? `${activeEnc.trackName} · 守关大 Boss` : `${activeEnc.trackName} · 主线精英怪`;
+    renderHP();
+
+    if (activeEnc.isBoss || activeEnc.isAbyss) {
+      enterPhase2();
+    } else {
+      showPhase(1);
+      renderPhase1();
+    }
     updateHUD();
   }
 
-  function showView(step) {
-    currentStep = step;
-    renderStepDots();
-    [1, 2, 3].forEach(n => document.getElementById(`view-step-${n}`).classList.toggle("hidden", n !== step));
+  function showPhase(n) {
+    phase = n;
+    [1, 2, 3].forEach(i => document.getElementById(`view-phase-${i}`).classList.toggle("hidden", i !== n));
   }
 
-  function renderStepDots() {
-    const box = document.getElementById("stepDots");
-    const labels = ["1 · 听吐槽抓痛点", "2 · 跟老主管对线", "3 · 盖章沉淀"];
-    box.innerHTML = labels.map((lb, idx) => {
-      const n = idx + 1;
-      const cls = n < currentStep ? "step-pill done" : n === currentStep ? "step-pill active" : "step-pill";
-      return `<span class="${cls}">${lb}</span>`;
-    }).join("");
-  }
-
-  function renderStep1() {
+  function renderPhase1() {
     const { tone } = getPersona();
-    const tag = document.getElementById("s1TrackTag");
-    tag.textContent = activeCard.trackName;
-    tag.style.background = activeCard.track === "1" ? "var(--track1)" : activeCard.track === "2" ? "var(--track2)" : "var(--track3)";
+    document.getElementById("p1Hook").textContent = activeEnc.hook;
+    document.getElementById("p1BubbleText").textContent = tone.intro;
+    document.getElementById("p1AttackBtn").classList.add("hidden");
 
-    const sameTrack = CARDS.filter(c => c.track === activeCard.track);
-    const idxInTrack = sameTrack.findIndex(c => c.id === activeCard.id) + 1;
-    document.getElementById("s1LevelLabel").textContent = `第 ${idxInTrack} / ${sameTrack.length} 关`;
-    document.getElementById("s1Hook").textContent = activeCard.hook;
-    document.getElementById("s1BubbleText").textContent = tone.intro;
-    document.getElementById("s1NextBtn").classList.add("hidden");
+    const pool = ENCOUNTERS.filter(x => !x.isBoss && x.id !== activeEnc.id);
+    pool.sort((a, b) => (a.track === activeEnc.track ? -1 : 1) - (b.track === activeEnc.track ? -1 : 1));
+    const opts = [activeEnc, ...pool.slice(0, 3)].sort(() => Math.random() - 0.5);
 
-    const pool = CARDS.filter(x => x.id !== activeCard.id);
-    pool.sort((a, b) => (a.track === activeCard.track ? -1 : 1) - (b.track === activeCard.track ? -1 : 1));
-    const opts = [activeCard, ...pool.slice(0, 3)].sort(() => Math.random() - 0.5);
-
-    const optBox = document.getElementById("s1Options");
-    optBox.innerHTML = "";
+    const box = document.getElementById("p1Options");
+    box.innerHTML = "";
     opts.forEach(o => {
       const b = document.createElement("button");
       b.className = "opt-btn";
       b.textContent = o.term;
-      b.onclick = () => onPickStep1(b, o.id === activeCard.id);
-      optBox.appendChild(b);
+      b.onclick = () => onPickPhase1(b, o.id === activeEnc.id);
+      box.appendChild(b);
     });
   }
 
-  function onPickStep1(btn, isRight) {
+  function onPickPhase1(btn, isRight) {
     const { tone } = getPersona();
-    const cardEl = document.getElementById("mainCard");
+    const card = document.getElementById("mainCard");
     if (isRight) {
       btn.classList.add("correct");
-      document.querySelectorAll("#s1Options .opt-btn").forEach(b => b.disabled = true);
-      document.getElementById("s1BubbleText").innerHTML = `<strong>${tone.pass}</strong><br><span class="small">说人话：${activeCard.plain}</span>`;
-      document.getElementById("s1NextBtn").classList.remove("hidden");
-      saveCardProgress(activeCard.id, { stage_1_done: true });
+      document.querySelectorAll("#p1Options .opt-btn").forEach(b => b.disabled = true);
+      curHP = Math.max(0, curHP - 1);
+      renderHP();
+      card.classList.remove("hit"); void card.offsetWidth; card.classList.add("hit");
+      document.getElementById("p1BubbleText").innerHTML = `<strong>💥 暴击 -1 HP！${tone.hit}</strong><br><span class="small">说人话：${activeEnc.plain}</span>`;
+      document.getElementById("p1AttackBtn").classList.remove("hidden");
     } else {
-      btn.classList.add("wrong");
-      btn.disabled = true;
-      cardEl.classList.remove("shake");
-      void cardEl.offsetWidth;
-      cardEl.classList.add("shake");
-      step1Hints = Math.min(2, step1Hints + 1);
-      const hintTxt = step1Hints === 1 ? activeCard.hint1 : activeCard.hint2;
-      document.getElementById("s1BubbleText").innerHTML = `${tone.wrong}<br><strong>👉 ${hintTxt}</strong>`;
+      btn.classList.add("wrong"); btn.disabled = true;
+      card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+      hintsUsed = Math.min(2, hintsUsed + 1);
+      document.getElementById("p1BubbleText").innerHTML = `${tone.wrong}<br><strong>👉 ${hintsUsed === 1 ? activeEnc.hint1 : activeEnc.hint2}</strong>`;
     }
   }
 
-  function showStep1Hint() {
-    step1Hints = Math.min(2, step1Hints + 1);
-    const hintTxt = step1Hints === 1 ? activeCard.hint1 : activeCard.hint2;
-    document.getElementById("s1BubbleText").innerHTML = `💡 <strong>${getPersona().tone.nick}拿好线索：</strong>${hintTxt}`;
+  function showPhase1Hint() {
+    hintsUsed = Math.min(2, hintsUsed + 1);
+    document.getElementById("p1BubbleText").innerHTML = `💡 <strong>${getPersona().tone.nick}接好线索：</strong>${hintsUsed === 1 ? activeEnc.hint1 : activeEnc.hint2}`;
   }
 
-  function goStep2() {
-    showView(2);
+  function enterPhase2() {
+    showPhase(2);
     const { tone } = getPersona();
-    document.getElementById("s2TermBadge").textContent = `${activeCard.trackName} · ${activeCard.term}`;
-    document.getElementById("s2BossRole").textContent = activeCard.bossRole;
-    document.getElementById("s2BossLine").textContent = activeCard.bossChallenge;
-    document.getElementById("s2BubbleText").textContent = `${tone.nick}，别慌！点下面红色语音按钮直接说人话回怼他——讲清「一线怎么零打字用起来」+「你明天去找主管要哪份表做证据」，严禁说 AI 黑话！`;
-    document.getElementById("s2Input").value = "";
-    document.getElementById("s2ForcePassBtn").classList.add("hidden");
+    const debuff = document.getElementById("p2DebuffTag");
+    if (activeEnc.debuff) {
+      debuff.classList.remove("hidden");
+      debuff.textContent = `⚠️ 现场 Debuff：${activeEnc.debuff}`;
+    } else {
+      debuff.classList.add("hidden");
+    }
+    document.getElementById("p2BossRole").textContent = activeEnc.bossRole;
+    document.getElementById("p2BossLine").textContent = subRound === 1 ? activeEnc.bossChallenge : activeEnc.bossRound2Prompt;
+    document.getElementById("p2BubbleText").textContent = `${tone.nick}，还有 ${curHP} 格血！点红色按钮用语音说人话劈它一刀（讲清一线怎么零门槛用，别说黑话！）。`;
+    document.getElementById("p2Input").value = "";
+    document.getElementById("p2ForceBtn").classList.add("hidden");
     checkJargon();
   }
 
-  // ====== 8. 语音识别 ======
+  // ====== 语音 ======
   let rec = null;
   function toggleVoice() {
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    const btn = document.getElementById("s2MicBtn");
-    const ta = document.getElementById("s2Input");
+    const btn = document.getElementById("p2MicBtn");
+    const ta = document.getElementById("p2Input");
     if (!SpeechRec) {
-      alert("微信内置浏览器不支持直接点网页录音哦～\n\n点右上角「在 Safari/Chrome 打开」，或者直接点手机输入法键盘上的【🎤 语音转文字】一样飞快！");
+      alert("微信内置浏览器拦截网页录音，点右上角「在 Safari/Chrome 打开」或直接用手机键盘上的【🎤 语音输入】一样飞快！");
       return;
     }
     if (rec) { rec.stop(); return; }
     rec = new SpeechRec();
-    rec.lang = "zh-CN";
-    rec.continuous = true;
-    rec.interimResults = true;
+    rec.lang = "zh-CN"; rec.continuous = true; rec.interimResults = true;
     const base = ta.value ? ta.value + " " : "";
-    rec.onstart = () => { btn.classList.add("recording"); btn.textContent = "🔴 正在听你说话…说完点我停止"; };
+    rec.onstart = () => { btn.classList.add("recording"); btn.textContent = "🔴 正在听你出招…说完点我停止"; };
     rec.onresult = (e) => {
       let t = "";
       for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
       ta.value = base + t;
       checkJargon();
     };
-    rec.onerror = () => { btn.classList.remove("recording"); btn.textContent = "🎙️ 按住 / 点击用语音说人话回怼"; rec = null; };
-    rec.onend = () => { btn.classList.remove("recording"); btn.textContent = "🎙️ 按住 / 点击用语音说人话回怼"; rec = null; };
+    rec.onerror = () => { btn.classList.remove("recording"); btn.textContent = "🎙️ 按住 / 点击用语音说人话出招"; rec = null; };
+    rec.onend = () => { btn.classList.remove("recording"); btn.textContent = "🎙️ 按住 / 点击用语音说人话出招"; rec = null; };
     rec.start();
   }
 
   function checkJargon() {
-    const txt = document.getElementById("s2Input").value;
+    const txt = document.getElementById("p2Input").value;
     const hits = JARGON_LIST.filter(w => txt.toLowerCase().includes(w.toLowerCase()));
-    const box = document.getElementById("s2JargonAlert");
+    const box = document.getElementById("p2JargonAlert");
     if (hits.length > 0) {
       box.classList.remove("hidden");
-      box.textContent = `🚨 黑话报警！58岁老主管听不懂【${hits.join("、")}】，快删掉换成大白话！`;
-    } else {
-      box.classList.add("hidden");
-    }
+      box.textContent = `🚨 黑话反弹！58岁老主管听不懂【${hits.join("、")}】，快改成人话！`;
+    } else box.classList.add("hidden");
     return hits;
   }
 
-  function showStep2Hint() {
-    step2Hints++;
-    const msg = step2Hints === 1
-      ? `💡 线索 1：先顺着主管的话说——不让师傅/阿姨打字，让他们发微信语音或拍照片就行！`
-      : `💡 线索 2：再加上找谁要证据——【${activeCard.bossEvidence}】，合起来说一遍稳过！`;
-    document.getElementById("s2BubbleText").innerHTML = msg;
+  function showPhase2Hint() {
+    hintsUsed++;
+    const msg = subRound === 1
+      ? `💡 破招线索：别让一线打字填表，用【微信语音 / 拍照 / 现有群聊】零门槛接住，再让人工点一下确认！`
+      : `💡 破招线索：冲着证据和红线去答——【${activeEnc.bossEvidence}】，并且说明绝不越权自动执行！`;
+    document.getElementById("p2BubbleText").innerHTML = msg;
   }
 
-  async function submitStep2() {
-    const txt = document.getElementById("s2Input").value.trim();
+  async function submitAttack() {
+    const txt = document.getElementById("p2Input").value.trim();
     const hits = checkJargon();
     const { tone } = getPersona();
     if (txt.length < 10) {
-      document.getElementById("s2BubbleText").textContent = `${tone.nick}，才说几个字就想糊弄老主管呀？至少说清怎么让一线省事、要看哪份数据！(¬_¬ )`;
+      document.getElementById("p2BubbleText").textContent = `${tone.nick}，才说几个字挠痒痒呢？说具体点才掉血！(¬_¬ )`;
       return;
     }
     if (hits.length > 0) {
-      document.getElementById("s2BubbleText").textContent = `不行！还有黑话（${hits.join("、")}），改成人话再交！(¬_¬ )`;
+      document.getElementById("p2BubbleText").textContent = `不准念黑话咒语（${hits.join("、")}）！改成人话再砍！(¬_¬ )`;
       return;
     }
 
-    const btn = document.getElementById("s2SubmitBtn");
-    btn.disabled = true;
-    btn.textContent = "主管和莹莹审卷中…";
-    step2History.push({ role: "user", content: txt });
+    const btn = document.getElementById("p2AttackBtn");
+    btn.disabled = true; btn.textContent = "正在劈砍判定…";
+    battleHistory.push({ role: "user", content: `[第${subRound}回合] ${txt}` });
 
-    const sys = `你是“莹莹”，正陪着“${tone.nick}”（风格：${spiceMode === "spicy" ? "傲娇毒舌但护短的闺蜜/女友" : "温柔鼓励型学姐"}）在永联黑客松练 FDE 实战。
-当前关卡：【${activeCard.trackName} - ${activeCard.term}】
-老主管刁难：${activeCard.bossChallenge}
-核心隐藏假设：${activeCard.bossAssume}
-核心现场证据：${activeCard.bossEvidence}
+    const currentQ = subRound === 1 ? activeEnc.bossChallenge : activeEnc.bossRound2Prompt;
+    const sys = `你是“莹莹”，正陪着“${tone.nick}”在永联黑客松刷 RPG 副本【${activeEnc.trackName} - ${activeEnc.term}】。
+当前怪物第 ${subRound} 阶段刁难：${currentQ}
+关键假设：${activeEnc.bossAssume}
+关键证据：${activeEnc.bossEvidence}
 
-用户用语音说了他的回怼方案（可能有口水话/错别字，请自动理解本意）。
-请你严格按以下格式回复，绝对不要多余废话：
-1. 第一行必须只写 PASS 或 RETRY（只要用户讲清了“一线零打字/低门槛做法”或“具体要什么表格/证据/人工兜底”，就给 PASS；如果还在空谈高大上系统或没回应主管的痛点，给 RETRY）。
-2. 第二行开始写给用户的反馈（不超过 75 字，短句聊天感，先吐槽/夸奖再给 1 个具体指点）。
-3. 如果是 PASS，最后一行单独以“作战金句：”开头，把用户的语音提炼成一句 35 字以内、极具 FDE 落地感的作战方案金句。`;
+判断用户这记语音出招能不能打掉怪物 1 格血：
+1. 第一行只写 HIT（只要确实回应了痛点、提出零门槛做法或说出具体表格/人工兜底，就给 HIT！）或 MISS（还在空谈系统/没答到点子上）。
+2. 第二行写不超过 70 字的短反馈（${spiceMode === "spicy" ? "傲娇毒舌但护短" : "温柔鼓励"}）。
+3. 如果这是最后一击且是 HIT，最后一行以“作战金句：”开头，总结成一句 35 字以内的 FDE 作战金句。`;
 
     try {
       const resp = await fetch(AI_PROXY_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json", "X-Team-Code": teamCode },
-        body: JSON.stringify({
-          messages: [{ role: "system", content: sys }, ...step2History],
-          temperature: 0.65,
-          max_tokens: 320
-        })
+        body: JSON.stringify({ messages: [{ role: "system", content: sys }, ...battleHistory], temperature: 0.65, max_tokens: 300 })
       });
       if (!resp.ok) throw new Error("Proxy err");
       const data = await resp.json();
       const raw = data.choices?.[0]?.message?.content || "";
-      document.getElementById("s2AiStatus").textContent = "✅ DeepSeek 实时在线";
-
-      const isPass = raw.trim().startsWith("PASS");
+      const isHit = raw.trim().startsWith("HIT");
       const lines = raw.trim().split("\n").filter(Boolean);
       const quoteLine = lines.find(l => l.startsWith("作战金句：")) || "";
-      const summary = quoteLine ? quoteLine.replace("作战金句：", "").trim() : txt.slice(0, 40);
-      const feedback = lines.filter(l => l !== "PASS" && l !== "RETRY" && !l.startsWith("作战金句：")).join(" ");
+      const feedback = lines.filter(l => l !== "HIT" && l !== "MISS" && !l.startsWith("作战金句：")).join(" ");
 
-      if (isPass) {
-        await completeLevel(summary, feedback);
-      } else {
-        step2Retries++;
-        step2History.push({ role: "assistant", content: raw });
-        document.getElementById("s2BubbleText").innerHTML = `${feedback}<br><strong>👉 补一句再点提交就行！</strong>`;
-        if (step2Retries >= 2) {
-          document.getElementById("s2ForcePassBtn").classList.remove("hidden");
+      if (isHit) {
+        const card = document.getElementById("mainCard");
+        card.classList.remove("hit"); void card.offsetWidth; card.classList.add("hit");
+        curHP = Math.max(0, curHP - 1);
+        renderHP();
+        if (curHP <= 0) {
+          const summary = quoteLine ? quoteLine.replace("作战金句：", "").trim() : txt.slice(0, 40);
+          await finishVictory(summary, feedback);
+        } else {
+          subRound = 2;
+          attackRetries = 0;
+          document.getElementById("p2Input").value = "";
+          document.getElementById("p2BossRole").textContent = `${activeEnc.bossRole}（残血二阶段反扑！）`;
+          document.getElementById("p2BossLine").textContent = activeEnc.bossRound2Prompt;
+          document.getElementById("p2BubbleText").innerHTML = `💥 <strong>暴击 -1 HP！</strong>${feedback}<br><strong>只剩最后 1 格血，再补一刀收走它！</strong>`;
+          document.getElementById("p2ForceBtn").classList.add("hidden");
         }
+      } else {
+        attackRetries++;
+        const card = document.getElementById("mainCard");
+        card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+        document.getElementById("p2BubbleText").innerHTML = `🛡️ <strong>被挡住了！</strong>${feedback}`;
+        if (attackRetries >= 2) document.getElementById("p2ForceBtn").classList.remove("hidden");
       }
     } catch {
-      document.getElementById("s2AiStatus").textContent = "⚡ 离线考官兜底";
-      await completeLevel(txt.slice(0, 45), `漂亮 ${tone.nick}！大白话讲得贼清楚，老主管听完直接点头了！(￣▽￣)／`);
+      await forceHit();
     } finally {
-      btn.disabled = false;
-      btn.textContent = "回怼主管 (+30分) →";
+      btn.disabled = false; btn.textContent = "⚔️ 语音出招攻击！";
     }
   }
 
-  async function forcePassStep2() {
-    const txt = document.getElementById("s2Input").value.trim() || `${activeCard.plain}`;
-    await completeLevel(txt.slice(0, 45), `好啦不卡着你了 ${getPersona().tone.nick}，先把这条思路记进作战卡，继续下一关保持手感！`);
+  async function forceHit() {
+    const txt = document.getElementById("p2Input").value.trim() || activeEnc.plain;
+    curHP = Math.max(0, curHP - 1);
+    renderHP();
+    if (curHP <= 0) {
+      await finishVictory(txt.slice(0, 42), `漂亮 ${getPersona().tone.nick}，把老主管怼得哑口无言，顺利收下人头！(￣▽￣)／`);
+    } else {
+      subRound = 2;
+      document.getElementById("p2Input").value = "";
+      document.getElementById("p2BossRole").textContent = `${activeEnc.bossRole}（残血二阶段反扑！）`;
+      document.getElementById("p2BossLine").textContent = activeEnc.bossRound2Prompt;
+      document.getElementById("p2BubbleText").textContent = `💥 -1 HP！还剩最后 1 格血，回答它的二阶段追问！`;
+      document.getElementById("p2ForceBtn").classList.add("hidden");
+    }
   }
 
-  async function completeLevel(summary, yyComment) {
-    await saveCardProgress(activeCard.id, { stage_1_done: true, stage_2_done: true, feynman_text: summary });
+  async function finishVictory(summary, comment) {
+    const exp = activeEnc.isAbyss ? 50 : activeEnc.isBoss ? 80 : 40;
+    await saveBattleResult(activeEnc.id, exp, summary, !!activeEnc.isAbyss);
     updateHUD();
-    showView(3);
-    document.getElementById("s3Title").textContent = `${activeCard.term} · 完美拿下 (+40 分)`;
-    document.getElementById("s3SummaryText").textContent = summary;
+    showPhase(3);
+    document.getElementById("p3Title").textContent = `${activeEnc.term} · 斩获 +${exp} EXP`;
+    document.getElementById("p3LootBox").textContent = `🎁 掉落装备：${activeEnc.loot || "🏅 [AI 突发拆弹勋章]"}`;
+    document.getElementById("p3SummaryText").textContent = summary;
 
-    let report = yyComment;
+    let report = comment;
     try {
       const profiles = await sbFetch("fde_profiles?select=id,display_name,completed_cards,total_score");
       const peers = (profiles || []).filter(p => p.id !== currentUser);
-      const peerStr = peers.map(p => `${p.display_name}(${p.completed_cards || 0}关/${p.total_score || 0}分)`).join("、");
-      report += `<br><br>📊 <strong>实时战况播报：</strong>隔壁 ${peerStr}，点战情室还能偷看他们的方案哦！`;
+      report += `<br><br>📊 <strong>实时战况：</strong>${peers.map(p => `${p.display_name}(${p.total_score || 0} EXP)`).join(" · ")}`;
     } catch {}
-    document.getElementById("s3BattleReport").innerHTML = report;
+    document.getElementById("p3Report").innerHTML = report;
   }
 
-  function goNextLevel() {
+  function goNextEncounter() {
     const { member } = getPersona();
-    const laneCards = CARDS.filter(c => c.track === member.mainTrack);
-    const nextInLane = laneCards.find(c => !myProgress[c.id]?.stage_2_done && c.id !== activeCard.id);
-    if (nextInLane) {
-      loadLevel(nextInLane.id);
-      return;
-    }
-    const anyUndone = CARDS.find(c => !myProgress[c.id]?.stage_2_done && c.id !== activeCard.id);
+    const laneEncs = ENCOUNTERS.filter(e => e.track === member.mainTrack);
+    const nextInLane = laneEncs.find(e => !myProgress[e.id]?.stage_2_done && e.id !== activeEnc.id);
+    if (nextInLane) { loadEncounter(nextInLane.id); return; }
+    const anyUndone = ENCOUNTERS.find(e => !myProgress[e.id]?.stage_2_done && e.id !== activeEnc.id);
     if (anyUndone) {
-      alert(`🎉 太猛啦 ${getPersona().tone.nick}！你的主攻防线已经全通！现在带你去支援队友防线～`);
-      loadLevel(anyUndone.id);
+      alert(`🎉 你的主线防线全部通关！带你去支援队友防线，或者随时点右上角【🎲 AI 刷野怪】无限加练～`);
+      loadEncounter(anyUndone.id);
     } else {
-      alert("🏆 全部 11 关居然全通了！！打开战情室准备 17 号上场吃鸡吧！");
-      openWarRoom();
+      spawnRandomAbyss();
     }
   }
 
-  // ====== 9. 战情室抽屉 ======
+  // ====== 🎲 DeepSeek AI 动态出题（无限深渊随机副本） ======
+  async function spawnRandomAbyss() {
+    const { member, tone } = getPersona();
+    document.getElementById("mTitle").textContent = "🎲 正在召唤 DeepSeek 现编突发事故……";
+    document.getElementById("mSubTitle").textContent = "AI 无限副本生成中，稍等 3 秒";
+    showPhase(2);
+    document.getElementById("p2BossLine").textContent = "正在生成永联现场奇葩突发事件…";
+
+    const sys = `你是永联实业黑客松的 RPG 副本策划。请围绕【${member.laneTitle}】，现编 1 个全新的、极其接地气的真实突发运营事故（不要和常见课本重复）。
+必须严格返回纯 JSON（不要 markdown 代码块），包含以下字段：
+{
+  "term": "6-10字事故标题",
+  "debuff": "8-14字苛刻限制条件，如：0元硬件预算且一线湿手作业",
+  "bossRole": "人物称呼，如：👴 焦头烂额的夜班值班长：",
+  "bossChallenge": "45-65字一阶段现场发难，必须包含真实人名/数字/脏消息痛点",
+  "bossRound2Prompt": "45-60字二阶段残血反扑，追问防瞎编/人工确认/现场证据",
+  "bossAssume": "一句话核心假设",
+  "bossEvidence": "需要找主管要的 1-2 份真实表格或记录"
+}`;
+
+    try {
+      const resp = await fetch(AI_PROXY_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Team-Code": teamCode },
+        body: JSON.stringify({ messages: [{ role: "system", content: sys }, { role: "user", content: `给${tone.nick}刷一只高难度突发野怪` }], temperature: 0.9, max_tokens: 450 })
+      });
+      const data = await resp.json();
+      let txt = data.choices?.[0]?.message?.content || "";
+      txt = txt.replace(/```json|```/g, "").trim();
+      const obj = JSON.parse(txt);
+      loadEncounter(null, {
+        id: "abyss-" + Date.now(),
+        track: member.mainTrack,
+        trackName: member.laneTitle,
+        isBoss: true,
+        isAbyss: true,
+        emoji: "🎲",
+        loot: "🏅 [AI 突发事故拆弹章]",
+        plain: obj.bossAssume,
+        ...obj
+      });
+    } catch {
+      // 离线兜底随机野怪
+      loadEncounter(null, {
+        id: "abyss-" + Date.now(),
+        track: member.mainTrack, trackName: member.laneTitle,
+        isBoss: true, isAbyss: true, emoji: "🎲",
+        term: "领导突击检查 + 一线断网",
+        debuff: "现场手机信号极差，全员只能发短语音",
+        bossRole: "⚡ 突发值班主管：",
+        bossChallenge: "“集团领导 20 分钟后到现场查最近 3 天的隐患整改，但系统里全是一线发来的零碎语音，连照片都没对上号，咋办？”",
+        bossRound2Prompt: "“好，就算语音转出来了，怎么防止 AI 瞎编还没修完的假结果汇报给领导？”",
+        bossAssume: "语音归档+异常未闭环强标红人工复核。",
+        bossEvidence: "近3天整改群语音+未闭环红灯清单",
+        loot: "🏅 [AI 突发事故拆弹章]"
+      });
+    }
+  }
+
+  // ====== 战情室 ======
   async function openWarRoom() {
     document.getElementById("warRoomModal").classList.remove("hidden");
     const lanesBox = document.getElementById("warRoomLanes");
-    lanesBox.innerHTML = "<div class='small'>正在拉取三人三线实时战绩……</div>";
-
+    lanesBox.innerHTML = "<div class='small'>拉取战绩中……</div>";
     try {
       const [profiles, allProg, works] = await Promise.all([
         sbFetch("fde_profiles?select=*&order=total_score.desc"),
         sbFetch("fde_progress?select=*"),
         sbFetch("fde_works?select=*&order=created_at.desc&limit=20")
       ]);
-
-      lanesBox.innerHTML = "";
-      (profiles || []).forEach(p => {
-        const m = MEMBERS[p.id] || { name: p.display_name, laneTitle: "特训中", mainTrack: "1" };
-        const laneTotal = CARDS.filter(c => c.track === m.mainTrack).length;
-        const laneDone = (allProg || []).filter(x => x.user_id === p.id && x.stage_2_done && CARDS.find(c => c.id === x.card_id)?.track === m.mainTrack).length;
+      lanesBox.innerHTML = (profiles || []).map(p => {
+        const m = MEMBERS[p.id] || { name: p.display_name, laneTitle: "特训", mainTrack: "1" };
+        const laneTotal = ENCOUNTERS.filter(e => e.track === m.mainTrack).length;
+        const laneDone = (allProg || []).filter(x => x.user_id === p.id && x.stage_2_done && ENCOUNTERS.find(e => e.id === x.card_id)?.track === m.mainTrack).length;
         const mins = Math.round((p.study_seconds || 0) / 60);
-        const div = document.createElement("div");
-        div.className = `lane-box ${p.id === currentUser ? "me" : ""}`;
-        div.innerHTML = `
+        return `<div class="lane-box ${p.id === currentUser ? "me" : ""}">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong>${m.name} · ${m.laneTitle}</strong>
-            <span class="badge" style="background:${p.total_score > 0 ? "var(--track1)" : "#888"}">${p.total_score || 0} 分</span>
+            <strong>${m.name} · ${m.laneTitle} (${getRankTitle(p.completed_cards || 0)})</strong>
+            <span class="badge" style="background:${p.total_score > 0 ? "var(--track1)" : "#888"}">${p.total_score || 0} EXP</span>
           </div>
-          <div class="small" style="margin-top:4px;">主防线：${laneDone} / ${laneTotal} 关 · 累计投入：${mins} 分钟</div>
-        `;
-        lanesBox.appendChild(div);
-      });
+          <div class="small" style="margin-top:3px;">主线副本：${laneDone}/${laneTotal} · 专注：${mins} 分钟</div>
+        </div>`;
+      }).join("");
 
-      // 全图11关跳转
       const mapBox = document.getElementById("warRoomMap");
       mapBox.innerHTML = "";
-      CARDS.forEach(c => {
-        const done = myProgress[c.id]?.stage_2_done;
+      ENCOUNTERS.forEach(e => {
+        const done = myProgress[e.id]?.stage_2_done;
         const b = document.createElement("button");
-        b.className = `map-node ${done ? "done" : ""}`;
-        b.textContent = `${done ? "✅" : "⬜"} ${c.term}`;
-        b.onclick = () => { closeWarRoom(); loadLevel(c.id); };
+        b.className = `map-node ${done ? "done" : ""} ${e.isBoss ? "boss" : ""}`;
+        b.textContent = `${done ? "✅" : e.isBoss ? "👑" : "👾"} ${e.term}`;
+        b.onclick = () => { closeWarRoom(); loadEncounter(e.id); };
         mapBox.appendChild(b);
       });
 
-      // 作战卡偷师
-      const cardsBox = document.getElementById("warRoomCards");
       const solved = (allProg || []).filter(x => x.feynman_text && x.feynman_text.trim().length > 0);
-      cardsBox.innerHTML = solved.length === 0
-        ? "<div class='small'>还没有人通关沉淀作战卡，快抢一血！</div>"
+      document.getElementById("warRoomCards").innerHTML = solved.length === 0
+        ? "<div class='small'>还没人斩获作战卡，快抢一血！</div>"
         : solved.slice(0, 12).map(x => {
-            const card = CARDS.find(c => c.id === x.card_id);
-            const u = MEMBERS[x.user_id]?.name || x.user_id;
-            return `<div class="lane-box" style="margin:0;">
-              <div class="small"><strong>${u}</strong> · ${card ? card.term : x.card_id}</div>
-              <div style="font-size:13px;font-weight:700;margin-top:2px;">${escapeHtml(x.feynman_text)}</div>
-            </div>`;
+            const e = ENCOUNTERS.find(i => i.id === x.card_id);
+            return `<div class="lane-box" style="margin:0;"><div class="small"><strong>${MEMBERS[x.user_id]?.name || x.user_id}</strong> · ${e ? e.term : x.card_id}</div><div style="font-size:13px;font-weight:700;">${escapeHtml(x.feynman_text)}</div></div>`;
           }).join("");
 
-      // 作品墙
-      const wBox = document.getElementById("warRoomWorks");
-      wBox.innerHTML = (!works || works.length === 0)
-        ? "<div class='small'>还没贴 Demo 或复盘，做完第一版原型贴上来晒晒～</div>"
-        : works.map(w => `<div class="lane-box" style="margin:0;">
-            <div class="small"><strong>${escapeHtml(w.display_name)}</strong> · ${w.work_type}</div>
-            <div style="font-weight:900;font-size:13.5px;">${escapeHtml(w.title)}</div>
-            <div style="font-size:12.5px;">${escapeHtml(w.summary)}</div>
-          </div>`).join("");
+      document.getElementById("warRoomWorks").innerHTML = (!works || works.length === 0)
+        ? "<div class='small'>还没贴 Demo 或 AI 突发战报～</div>"
+        : works.map(w => `<div class="lane-box" style="margin:0;"><div class="small"><strong>${escapeHtml(w.display_name)}</strong> · ${escapeHtml(w.work_type)}</div><div style="font-weight:900;font-size:13.5px;">${escapeHtml(w.title)}</div><div style="font-size:12.5px;">${escapeHtml(w.summary)}</div></div>`).join("");
     } catch (e) {
       lanesBox.innerHTML = `<div class="jargon-alert">加载失败：${escapeHtml(e.message)}</div>`;
     }
@@ -1286,7 +1414,7 @@
     const work_type = document.getElementById("workType").value;
     const title = document.getElementById("workTitle").value.trim();
     const summary = document.getElementById("workSummary").value.trim();
-    if (!title || !summary) { alert("标题和说明填一下才能贴墙哦！"); return; }
+    if (!title || !summary) { alert("填上标题和内容再贴墙哦！"); return; }
     await sbFetch("fde_works", {
       method: "POST",
       body: JSON.stringify({ user_id: currentUser, display_name: MEMBERS[currentUser].name, work_type, title, summary, link_url: "" })
@@ -1300,14 +1428,13 @@
     return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
   }
 
-  // ====== 10. 启动 ======
   (async function init() {
     if (!currentUser || !MEMBERS[currentUser]) {
       openIdentityModal();
-      loadLevel("t1-1");
+      loadEncounter("t1-1");
     } else {
       await pullMyProgress();
-      enterBestLevelForUser();
+      enterBestLevel();
     }
   })();
 </script>
