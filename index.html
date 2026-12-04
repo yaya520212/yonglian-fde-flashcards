@@ -1324,15 +1324,18 @@
 当前主管刁难：${currentQ}
 隐藏假设：${activeEnc.bossAssume}
 现场证据：${activeEnc.bossEvidence}
+底层业务原因：${activeEnc.why}
 
-请对用户这段语音回答进行【个性化三维百分制打分】，必须严格返回纯 JSON（不要 markdown 代码块）：
+请对用户这段语音回答进行【深度个性化三维打分与原因拆解】，严禁说“思路不错/很接地气”这种宽泛万金油！必须引用用户原话里的具体词句，讲透“为什么这样有效”以及“如果不补某个点现场会怎么翻车”。
+必须严格返回纯 JSON（不要 markdown 代码块）：
 {
   "grounding": 0到35的整数（一线零打字接地气度）,
   "safety": 0到35的整数（防AI瞎编/人工确认/不越权）,
   "evidence": 0到30的整数（是否具体提到找谁要什么表/截图当证据）,
-  "praise": "25字以内，具体夸奖用户原话里最亮眼的一点",
-  "improve": "35字以内，如果没到90分，具体指出加上哪一句话就能冲高分",
-  "quote": "35字以内，把用户的意思提炼成一句干练的 FDE 作战金句"
+  "why_effective": "50-85字，必须引用用户原话里的具体做法，并讲透为什么在一线这么做才有效（底层人性或流程原因）",
+  "gap_reason": "50-85字，精准指出用户漏了哪一环，如果直接上线不补这一环，明天在现场会怎么翻车（写清具体后果与要补的证据）",
+  "upgrade_example": "50-75字，基于用户刚才的原话帮他润色一版 95 分示范回答",
+  "quote": "35字以内，提炼成一句干练的 FDE 作战金句"
 }`;
 
     let scoreObj = null;
@@ -1340,24 +1343,30 @@
       const resp = await fetch(AI_PROXY_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json", "X-Team-Code": teamCode },
-        body: JSON.stringify({ messages: [{ role: "system", content: sys }, ...battleHistory], temperature: 0.55, max_tokens: 350 })
+        body: JSON.stringify({ messages: [{ role: "system", content: sys }, ...battleHistory], temperature: 0.6, max_tokens: 750 })
       });
       if (!resp.ok) throw new Error("Proxy err");
       const data = await resp.json();
       let raw = (data.choices?.[0]?.message?.content || "").replace(/```json|```/g, "").trim();
-      scoreObj = JSON.parse(raw);
+      const jsonMatch = raw.match(/\{[\s\S]*\}/);
+      scoreObj = JSON.parse(jsonMatch ? jsonMatch[0] : raw);
     } catch {
-      // 离线智能兜底评分
+      // 结合本关真实业务的兜底解析
       const hasEvidence = /表|单|记录|截图|台账|样本|数据/.test(txt);
       const hasZeroInput = /语音|照片|拍照|群|座机|扫码|不打字/.test(txt);
       const hasSafety = /确认|核对|标红|人工|不瞎编|红线/.test(txt);
-      const g = hasZeroInput ? 28 : 21;
-      const s = hasSafety ? 28 : 20;
-      const e = hasEvidence ? 24 : 15;
+      const g = hasZeroInput ? 29 : 20;
+      const s = hasSafety ? 28 : 19;
+      const e = hasEvidence ? 25 : 14;
       scoreObj = {
         grounding: g, safety: s, evidence: e,
-        praise: "思路很接地气，确实站在了一线角度说话！",
-        improve: hasEvidence ? "再补一句人工确认红线就完美啦！" : `建议顺嘴提一句找主管要【${activeEnc.bossEvidence}】当证据！`,
+        why_effective: hasZeroInput
+          ? `你抓住了“不用一线打字”这个命门！因为在【${activeEnc.term}】里，${activeEnc.bossAssume}，顺着原习惯收数据才能真推得动。`
+          : `你试图解决【${activeEnc.term}】的流程效率问题，方向是对的，但还没贴紧一线“没手打字”的真实工作状态。`,
+        gap_reason: hasEvidence
+          ? `你提到了要真实单据，但如果没卡死“人工确认红线”，AI 一旦认错很容易酿成翻车事故（核心原因：${activeEnc.why}）。`
+          : `光有想法不够，如果明天不去找主管要【${activeEnc.bossEvidence}】先摸清脏数据长啥样，写出来的规则一上场就会水土不服！`,
+        upgrade_example: activeEnc.scaffold || `直接让一线在微信发语音/拍照，AI 整理后标红异常让主管点一下确认；明天先借【${activeEnc.bossEvidence}】对齐规则。`,
         quote: txt.slice(0, 35)
       };
     }
@@ -1379,14 +1388,14 @@
       card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
       if (attackRetries >= 2) document.getElementById("p2ForceBtn").classList.remove("hidden");
     } else {
-      pendingHitData = { total, quote: sc.quote || document.getElementById("p2Input").value.trim().slice(0, 35), praise: sc.praise };
+      pendingHitData = { total, quote: sc.quote || document.getElementById("p2Input").value.trim().slice(0, 35), praise: sc.why_effective || sc.praise };
     }
 
     box.innerHTML = `
       <div class="score-head">
         <div>
           <span class="badge" style="background:${passed ? "var(--track1)" : "var(--track2)"}">${grade}</span>
-          <div class="small" style="margin-top:2px;">${passed ? "≥60分已破防！可收下伤害，也可改完再刷 90+ 分" : "还差一点到 60 分！按下面建议补一句再交"}</div>
+          <div class="small" style="margin-top:2px;">${passed ? "≥60分已破防！先看懂原因，可收下伤害或改完冲 90+" : "还差一点到 60 分！看懂下面原因补一句再交"}</div>
         </div>
         <div class="score-big ${passed ? "" : "low"}">${total}<span style="font-size:13px;"> 分</span></div>
       </div>
@@ -1395,9 +1404,10 @@
         <div class="dim-cell"><div class="dim-label">防翻车度</div><div class="dim-val">${sc.safety}/35</div></div>
         <div class="dim-cell"><div class="dim-label">证据意识</div><div class="dim-val">${sc.evidence}/30</div></div>
       </div>
-      <div style="font-size:13px;margin-bottom:6px;">👍 <strong>亮点：</strong>${escapeHtml(sc.praise)}</div>
-      <div style="font-size:13px;color:var(--track2);margin-bottom:10px;">🚀 <strong>冲高分秘诀：</strong>${escapeHtml(sc.improve)}</div>
-      ${passed ? `<button class="btn btn-green" style="width:100%;" onclick="confirmHitAdvance()">💥 收下这 ${total} 分伤害（-1 HP）继续 →</button>` : ""}
+      <div style="font-size:13px;margin-bottom:7px;line-height:1.55;">✅ <strong>为什么这样有效：</strong>${escapeHtml(sc.why_effective || sc.praise || "")}</div>
+      <div style="font-size:13px;color:var(--track2);margin-bottom:7px;line-height:1.55;">⚠️ <strong>不补这环会怎么翻车：</strong>${escapeHtml(sc.gap_reason || sc.improve || "")}</div>
+      ${sc.upgrade_example ? `<div style="font-size:12.5px;background:#FAF7EE;border:1.5px dashed var(--ink);padding:7px 9px;margin-bottom:10px;line-height:1.5;">🌟 <strong>95分参考改法：</strong>${escapeHtml(sc.upgrade_example)}</div>` : ""}
+      ${passed ? `<button class="btn btn-green" style="width:100%;" onclick="confirmHitAdvance()">💥 懂了，收下这 ${total} 分伤害（-1 HP）继续 →</button>` : ""}
     `;
   }
 
