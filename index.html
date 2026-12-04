@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>永联 AI 黑客松 · 莹莹 FDE 特训营 V2.0</title>
+  <title>永联 FDE 三线联合作战营</title>
   <style>
     :root {
       --bg: #F5F2EA;
@@ -23,10 +23,7 @@
       --shadow-sm: 2px 2px 0px #1B1C19;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
@@ -41,27 +38,33 @@
     }
 
     .wrap {
-      max-width: 920px;
+      max-width: 680px;
       margin: 0 auto;
-      padding: 16px 14px 64px;
+      padding: 14px 14px 72px;
     }
 
-    /* Topbar */
-    .topbar {
+    /* Minimal Top Bar */
+    .hud-bar {
       background: var(--paper);
       border: 2px solid var(--line);
-      box-shadow: var(--shadow);
-      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      padding: 10px 12px;
       margin-bottom: 14px;
     }
 
-    .brand-row {
+    .hud-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 8px;
+    }
+
+    .hud-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .badge {
@@ -70,915 +73,750 @@
       color: #fff;
       font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.06em;
-      padding: 3px 8px;
-      text-transform: uppercase;
+      padding: 2px 8px;
+      letter-spacing: 0.04em;
     }
 
-    .user-pill {
-      display: inline-flex;
-      align-items: center;
+    .hud-actions {
+      display: flex;
       gap: 6px;
+    }
+
+    .pill-btn {
       border: 2px solid var(--line);
-      background: var(--gold-soft);
-      padding: 4px 10px;
+      background: #fff;
+      color: var(--ink);
       font-size: 12px;
       font-weight: 800;
+      padding: 5px 10px;
       cursor: pointer;
       box-shadow: var(--shadow-sm);
     }
 
-    .user-pill:active {
+    .pill-btn:active {
       transform: translate(1px, 1px);
       box-shadow: 1px 1px 0 var(--line);
     }
 
-    h1 {
-      margin: 4px 0 6px;
-      font-size: 21px;
-      line-height: 1.25;
-      font-weight: 900;
-    }
+    .pill-btn.warroom { background: var(--gold-soft); }
 
-    .yingying-banner {
-      background: #FFF9EC;
-      border: 2px solid var(--line);
-      border-left: 6px solid var(--track2);
-      padding: 10px 12px;
-      font-size: 13px;
-      margin-top: 8px;
+    .progress-track {
+      margin-top: 9px;
       display: flex;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .yingying-avatar {
-      background: var(--track2);
-      color: #fff;
-      font-weight: 900;
-      font-size: 12px;
-      padding: 2px 7px;
-      border: 1.5px solid var(--ink);
-      flex-shrink: 0;
-    }
-
-    /* Stage Nav */
-    .stage-nav {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .stage-btn {
-      border: 2px solid var(--line);
-      background: var(--paper);
-      padding: 10px 8px;
-      cursor: pointer;
-      text-align: left;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.1s;
-    }
-
-    .stage-btn:active {
-      transform: translate(1px, 1px);
-      box-shadow: 1px 1px 0 var(--line);
-    }
-
-    .stage-btn.active {
-      background: var(--ink);
-      color: #fff;
-    }
-
-    .stage-num {
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      opacity: 0.75;
-      display: block;
-    }
-
-    .stage-title {
-      font-size: 13px;
-      font-weight: 900;
-      display: block;
-      margin-top: 2px;
-    }
-
-    /* Track Filter */
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
       align-items: center;
-      justify-content: space-between;
+      gap: 10px;
     }
 
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+    .progress-rail {
+      flex: 1;
+      height: 10px;
+      border: 1.5px solid var(--line);
+      background: #EFECE3;
+      overflow: hidden;
     }
 
-    .tab {
-      border: 2px solid var(--line);
-      background: var(--paper);
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--track1);
+      transition: width 0.35s ease;
     }
 
-    .tab.active[data-track="all"] { background: var(--ink); color: #fff; }
-    .tab.active[data-track="1"] { background: var(--track1); color: #fff; }
-    .tab.active[data-track="2"] { background: var(--track2); color: #fff; }
-    .tab.active[data-track="3"] { background: var(--track3); color: #fff; }
+    .progress-text {
+      font-size: 11.5px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
 
-    /* Cards & Boxes */
-    .paper-box {
+    /* Main Stage Card */
+    .stage-card {
       background: var(--paper);
       border: 2px solid var(--line);
       box-shadow: var(--shadow);
-      padding: 18px;
-      margin-bottom: 14px;
+      padding: 20px 18px;
+      position: relative;
+      transition: transform 0.15s ease;
     }
 
-    .section-tag {
-      display: inline-block;
+    .stage-card.shake {
+      animation: shake 0.36s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .step-dots {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .step-pill {
       font-size: 11px;
       font-weight: 900;
       padding: 2px 8px;
       border: 1.5px solid var(--line);
-      margin-bottom: 10px;
+      background: #EFECE3;
+      color: var(--muted);
     }
 
-    .t1 { background: var(--track1-soft); color: var(--track1); }
-    .t2 { background: var(--track2-soft); color: var(--track2); }
-    .t3 { background: var(--track3-soft); color: var(--track3); }
+    .step-pill.active {
+      background: var(--ink);
+      color: #fff;
+    }
 
+    .step-pill.done {
+      background: var(--track1-soft);
+      color: var(--track1);
+      border-color: var(--track1);
+    }
+
+    .t1 { background: var(--track1-soft); color: var(--track1); border-color: var(--track1); }
+    .t2 { background: var(--track2-soft); color: var(--track2); border-color: var(--track2); }
+    .t3 { background: var(--track3-soft); color: var(--track3); border-color: var(--track3); }
+
+    .hook-quote {
+      font-size: 19px;
+      font-weight: 900;
+      line-height: 1.45;
+      margin: 8px 0 14px;
+      color: var(--ink);
+    }
+
+    /* Yingying Bubble */
+    .yy-bubble {
+      background: #FFF9EC;
+      border: 2px solid var(--line);
+      border-left: 5px solid var(--track2);
+      padding: 10px 12px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      margin: 12px 0;
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+    }
+
+    .yy-tag {
+      background: var(--track2);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 6px;
+      border: 1.5px solid var(--ink);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Options */
+    .options-list {
+      display: grid;
+      gap: 9px;
+      margin: 12px 0;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      border: 2px solid var(--line);
+      background: #fff;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: background 0.12s;
+    }
+
+    .opt-btn:hover:not(:disabled) { background: #FAF7EE; }
+    .opt-btn.correct { background: var(--track1-soft); border-color: var(--track1); color: var(--track1); }
+    .opt-btn.wrong { background: var(--track2-soft); border-color: var(--track2); color: var(--track2); opacity: 0.72; }
+
+    /* Buttons */
     .btn {
       border: 2px solid var(--line);
-      background: var(--paper);
+      background: #fff;
       color: var(--ink);
-      padding: 9px 14px;
-      font-size: 13px;
-      font-weight: 800;
+      padding: 10px 15px;
+      font-size: 13.5px;
+      font-weight: 900;
       cursor: pointer;
       box-shadow: var(--shadow-sm);
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
     }
 
-    .btn:active {
-      transform: translate(1px, 1px);
-      box-shadow: 1px 1px 0 var(--line);
-    }
-
+    .btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--line); }
     .btn-primary { background: var(--ink); color: #fff; }
     .btn-green { background: var(--track1); color: #fff; }
-    .btn-red { background: var(--track2); color: #fff; }
-    .btn-blue { background: var(--track3); color: #fff; }
     .btn-gold { background: var(--gold-soft); color: var(--ink); }
+    .btn-ghost { background: transparent; box-shadow: none; border-style: dashed; font-size: 12.5px; padding: 7px 11px; }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
 
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    /* Sub-mode switch inside Stage 1 */
-    .sub-switch {
-      display: flex;
-      gap: 6px;
-    }
-
-    /* Option buttons */
-    .options-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .opt-btn {
-      text-align: left;
+    /* Boss Box & Voice */
+    .boss-card {
+      background: #FAF7EE;
       border: 2px solid var(--line);
-      background: #fff;
-      padding: 11px 13px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      line-height: 1.45;
+      padding: 13px 14px;
+      margin: 10px 0 12px;
     }
 
-    .opt-btn:hover { background: #FAF7EE; }
-    .opt-btn.correct { background: var(--track1-soft); border-color: var(--track1); color: var(--track1); }
-    .opt-btn.wrong { background: var(--track2-soft); border-color: var(--track2); color: var(--track2); }
-    .opt-btn.selected { background: var(--gold-soft); }
-
-    /* Hint box */
-    .hint-box {
-      margin-top: 12px;
-      background: var(--gold-soft);
-      border: 2px dashed var(--gold);
-      padding: 10px 12px;
-      font-size: 13px;
-    }
-
-    /* Chat & Voice Area */
-    .chat-box {
-      border: 2px solid var(--line);
-      background: #FAF8F2;
-      padding: 12px;
-      max-height: 360px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .msg {
-      padding: 10px 12px;
-      border: 2px solid var(--line);
-      font-size: 13.5px;
-      line-height: 1.55;
-      max-width: 92%;
-    }
-
-    .msg-ai {
-      background: #fff;
-      align-self: flex-start;
-      border-left: 5px solid var(--track2);
-    }
-
-    .msg-user {
-      background: var(--track1-soft);
-      align-self: flex-end;
-      border-right: 5px solid var(--track1);
-    }
-
-    .msg-sender {
-      font-size: 11px;
+    .boss-role {
+      font-size: 11.5px;
       font-weight: 900;
+      color: var(--track2);
       margin-bottom: 4px;
-      opacity: 0.8;
     }
 
-    .voice-panel {
+    .boss-line {
+      font-size: 15.5px;
+      font-weight: 900;
+      line-height: 1.5;
+    }
+
+    .voice-box {
       border: 2px solid var(--line);
       background: #fff;
-      padding: 10px;
+      padding: 10px 12px;
+      margin-top: 10px;
     }
 
-    textarea.voice-input {
+    textarea.voice-area {
       width: 100%;
-      min-height: 78px;
+      min-height: 82px;
       border: none;
       outline: none;
       resize: vertical;
       font-family: inherit;
-      font-size: 14px;
-      line-height: 1.5;
-      background: transparent;
+      font-size: 14.5px;
+      line-height: 1.55;
       color: var(--ink);
+      background: transparent;
     }
 
-    .voice-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1.5px dashed #ccc;
-    }
-
-    .mic-btn {
+    .mic-big {
+      width: 100%;
       border: 2px solid var(--line);
       background: var(--track2);
       color: #fff;
-      padding: 8px 14px;
-      font-size: 13px;
+      padding: 11px 14px;
+      font-size: 14.5px;
       font-weight: 900;
       cursor: pointer;
       box-shadow: var(--shadow-sm);
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
-    .mic-btn.recording {
+    .mic-big.recording {
       background: #D92D20;
       animation: pulse 1s infinite;
     }
 
     @keyframes pulse {
       0% { transform: scale(1); }
-      50% { transform: scale(1.03); }
+      50% { transform: scale(1.015); }
       100% { transform: scale(1); }
     }
 
-    /* Jargon warning */
     .jargon-alert {
       margin-top: 8px;
       padding: 8px 10px;
       background: #FDECEC;
-      border: 2px solid #B94A2C;
+      border: 2px solid var(--track2);
       color: #8A2C14;
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 800;
     }
 
-    /* Leaderboard & Works */
-    .board-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .member-card {
-      border: 2px solid var(--line);
-      background: #fff;
-      padding: 12px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .member-card.me {
-      background: var(--gold-soft);
-      border-width: 3px;
-    }
-
-    .member-name {
-      font-size: 16px;
+    /* Stamp Celebration */
+    .stamp-seal {
+      display: inline-block;
+      border: 3px solid var(--track2);
+      color: var(--track2);
+      font-size: 18px;
       font-weight: 900;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      padding: 4px 14px;
+      transform: rotate(-6deg);
+      letter-spacing: 0.08em;
+      animation: stampPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      margin: 6px 0 12px;
     }
 
-    .member-score {
-      font-size: 24px;
-      font-weight: 900;
-      color: var(--track1);
-      margin: 6px 0 2px;
+    @keyframes stampPop {
+      0% { transform: scale(2.2) rotate(-18deg); opacity: 0; }
+      100% { transform: scale(1) rotate(-6deg); opacity: 1; }
     }
 
-    .member-meta {
-      font-size: 11.5px;
-      color: var(--muted);
+    .battle-card-summary {
+      background: var(--track1-soft);
+      border: 2px solid var(--track1);
+      padding: 13px 14px;
+      margin: 10px 0 14px;
     }
 
-    .heatmap-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin-top: 8px;
-    }
-
-    .heat-dot {
-      width: 14px;
-      height: 14px;
-      border: 1.5px solid var(--ink);
-      background: #eee;
-    }
-
-    .heat-dot.s1 { background: var(--gold-soft); }
-    .heat-dot.s2 { background: #A7D7C5; }
-    .heat-dot.s3 { background: var(--track1); }
-
-    /* Modal */
-    .modal-backdrop {
+    /* Drawer / Modal */
+    .backdrop {
       position: fixed;
       inset: 0;
       background: rgba(27, 28, 25, 0.72);
+      z-index: 999;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      z-index: 999;
+      padding: 14px;
     }
 
-    .modal-card {
+    .modal-panel {
       background: var(--paper);
       border: 3px solid var(--line);
       box-shadow: 6px 6px 0 var(--line);
-      max-width: 440px;
+      max-width: 520px;
       width: 100%;
-      padding: 20px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 18px;
     }
 
     .role-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin: 12px 0;
+      margin: 10px 0;
     }
 
-    .role-btn {
+    .role-card {
       border: 2px solid var(--line);
       background: #fff;
-      padding: 12px 6px;
-      font-size: 15px;
-      font-weight: 900;
+      padding: 10px 6px;
+      text-align: center;
       cursor: pointer;
       box-shadow: var(--shadow-sm);
     }
 
-    .role-btn.selected {
+    .role-card.selected {
       background: var(--ink);
       color: #fff;
     }
 
-    input.text-input {
+    .spice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+
+    input.text-input, textarea.text-input, select.text-input {
       width: 100%;
       border: 2px solid var(--line);
-      padding: 9px 10px;
-      font-size: 14px;
+      padding: 8px 10px;
+      font-size: 13.5px;
       font-family: inherit;
       background: #fff;
+      margin-bottom: 8px;
+    }
+
+    /* War Room */
+    .lane-box {
+      border: 2px solid var(--line);
+      background: #fff;
+      padding: 11px 12px;
       margin-bottom: 10px;
     }
 
-    .hidden { display: none !important; }
-
-    .small-note {
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
-    .flash-blocks {
-      display: grid;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .socratic-block {
-      border: 1.5px solid var(--line);
-      padding: 10px 12px;
-      background: #fff;
-      font-size: 13.5px;
-    }
-
-    .socratic-label {
-      font-size: 11px;
-      font-weight: 900;
-      display: inline-block;
-      padding: 1px 6px;
-      border: 1px solid var(--ink);
-      margin-bottom: 4px;
+    .lane-box.me {
       background: var(--gold-soft);
     }
 
-    @media (max-width: 680px) {
-      .stage-nav { grid-template-columns: repeat(2, 1fr); }
-      .board-grid { grid-template-columns: 1fr; }
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-top: 8px;
     }
+
+    .map-node {
+      border: 1.5px solid var(--line);
+      background: #fff;
+      padding: 7px 8px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .map-node.done {
+      background: var(--track1-soft);
+      border-color: var(--track1);
+      color: var(--track1);
+    }
+
+    .hidden { display: none !important; }
+    .small { font-size: 12px; color: var(--muted); }
   </style>
 </head>
 <body>
 
 <div class="wrap">
-  <!-- Header -->
-  <header class="topbar">
-    <div class="brand-row">
-      <div>
-        <span class="badge">永联实业 × FDE 实战特训营 V2.0</span>
-        <span class="badge" style="background:var(--track1)" id="syncBadge">云端已连</span>
+  <!-- Minimal HUD -->
+  <header class="hud-bar">
+    <div class="hud-top">
+      <div class="hud-left">
+        <span class="badge" id="hudLaneBadge">永联 FDE 作战营</span>
+        <span class="small" id="syncStatus" style="font-weight:800;">☁️ 云端同步中</span>
       </div>
-      <button class="user-pill" onclick="openIdentityModal()">
-        <span>🪪 当前队员：</span>
-        <strong id="currentUserLabel">未选人</strong>
-        <span>▾</span>
-      </button>
+      <div class="hud-actions">
+        <button class="pill-btn warroom" onclick="openWarRoom()">🗺️ 战情室</button>
+        <button class="pill-btn" onclick="openIdentityModal()">🪪 <span id="hudUserName">选队员</span></button>
+      </div>
     </div>
-    <h1>从“听懂黑话”到“FDE 上桌实战”</h1>
-    <div class="yingying-banner">
-      <span class="yingying-avatar">莹莹</span>
-      <div id="yingyingGreeting">正在加载你的专属毒舌军师……</div>
+    <div class="progress-track">
+      <div class="progress-rail"><div class="progress-fill" id="hudProgressFill"></div></div>
+      <div class="progress-text" id="hudProgressText">防线 0 / 4</div>
     </div>
   </header>
 
-  <!-- 4-Stage Navigation -->
-  <nav class="stage-nav">
-    <button class="stage-btn active" data-stage="1" onclick="switchStage(1)">
-      <span class="stage-num">01 · 感知期</span>
-      <span class="stage-title">痛点连线 & 闪卡</span>
-    </button>
-    <button class="stage-btn" data-stage="2" onclick="switchStage(2)">
-      <span class="stage-num">02 · 认知期</span>
-      <span class="stage-title">苏格拉底杠精考官</span>
-    </button>
-    <button class="stage-btn" data-stage="3" onclick="switchStage(3)">
-      <span class="stage-num">03 · 决策期</span>
-      <span class="stage-title">费曼大白话检验</span>
-    </button>
-    <button class="stage-btn" data-stage="4" onclick="switchStage(4)">
-      <span class="stage-num">04 · 行动期</span>
-      <span class="stage-title">三人战绩 & 作品墙</span>
-    </button>
-  </nav>
+  <!-- Single-Threaded Main Card -->
+  <main class="stage-card" id="mainCard">
+    <div class="step-dots" id="stepDots"></div>
 
-  <!-- STAGE 1: 感知期 -->
-  <section id="stage-1" class="stage-panel">
-    <div class="controls">
-      <div class="tabs">
-        <button class="tab active" data-track="all" onclick="filterTrack('all')">全部 (11)</button>
-        <button class="tab" data-track="1" onclick="filterTrack('1')">01 社区物业 (4)</button>
-        <button class="tab" data-track="2" onclick="filterTrack('2')">02 永润智配 (3)</button>
-        <button class="tab" data-track="3" onclick="filterTrack('3')">03 酒店餐饮 (4)</button>
+    <!-- STEP 1: 痛点雷达 (30s) -->
+    <section id="view-step-1">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="badge" id="s1TrackTag" style="background:var(--track1);">01 社区物业</span>
+        <span class="small" style="font-weight:800;" id="s1LevelLabel">第 1 关 · 听吐槽抓痛点</span>
       </div>
-      <div class="sub-switch">
-        <button class="btn btn-primary" id="btnModeQuiz" onclick="setStage1Mode('quiz')">🎯 痛点猜词挑战</button>
-        <button class="btn" id="btnModeFlash" onclick="setStage1Mode('flash')">🃏 翻面闪卡</button>
-      </div>
-    </div>
 
-    <!-- Stage 1A: 痛点猜词挑战 -->
-    <div id="s1-quiz-view" class="paper-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-        <span class="section-tag t1" id="qTrackTag">01 社区物业</span>
-        <span class="small-note" id="qProgressLabel">第 1 / 11 题 · 答对 +10 分</span>
+      <div class="hook-quote" id="s1Hook"></div>
+
+      <div class="yy-bubble" id="s1Bubble">
+        <span class="yy-tag">莹莹</span>
+        <div id="s1BubbleText"></div>
       </div>
-      <div style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:4px;">👇 听听永联一线现场的真实脏吐槽，这是在说哪个专业词？</div>
-      <div style="font-size:18px;font-weight:900;line-height:1.45;margin-bottom:10px;" id="qHookText"></div>
-      <div class="options-grid" id="qOptions"></div>
-      <div id="qHintBox" class="hint-box hidden"></div>
-      <div id="qResultBox" class="hidden" style="margin-top:12px;border-top:2px dashed #ccc;padding-top:12px;">
-        <div style="font-weight:900;margin-bottom:6px;" id="qResultTitle"></div>
-        <div style="font-size:13.5px;" id="qPlainText"></div>
-        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn btn-green" onclick="nextQuiz()">下一题 →</button>
-          <button class="btn btn-gold" onclick="jumpToSocraticWithCurrent()">直接拿这题去怼考官 →</button>
+
+      <div class="options-list" id="s1Options"></div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;flex-wrap:wrap;gap:8px;">
+        <button class="btn btn-ghost" onclick="showStep1Hint()">💡 卡住了？莹莹给个线索</button>
+        <button class="btn btn-green hidden" id="s1NextBtn" onclick="goStep2()">干得漂亮，去跟一线主管对线 →</button>
+      </div>
+    </section>
+
+    <!-- STEP 2: 58岁主管语音对线 (90s) -->
+    <section id="view-step-2" class="hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="badge" id="s2TermBadge" style="background:var(--track2);">现场对线</span>
+        <span class="small" id="s2AiStatus">DeepSeek 实时考官</span>
+      </div>
+
+      <div class="boss-card">
+        <div class="boss-role" id="s2BossRole">👴 58岁永联一线主管当面发难：</div>
+        <div class="boss-line" id="s2BossLine"></div>
+      </div>
+
+      <div class="yy-bubble" id="s2Bubble">
+        <span class="yy-tag">莹莹</span>
+        <div id="s2BubbleText"></div>
+      </div>
+
+      <div class="voice-box">
+        <textarea id="s2Input" class="voice-area" oninput="checkJargon()" placeholder="直接点下面红色大按钮【语音说人话回怼】！别说黑话，讲清：① 一线怎么零打字用起来 ② 找谁要什么证据……"></textarea>
+        <div id="s2JargonAlert" class="jargon-alert hidden"></div>
+        <button class="mic-big" id="s2MicBtn" onclick="toggleVoice()">🎙️ 按住 / 点击用语音说人话回怼</button>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;flex-wrap:wrap;gap:8px;">
+        <button class="btn btn-ghost" onclick="showStep2Hint()">💡 脑子卡壳了，给我点提示</button>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-ghost hidden" id="s2ForcePassBtn" onclick="forcePassStep2()">先记下思路，保底过关 →</button>
+          <button class="btn btn-primary" id="s2SubmitBtn" onclick="submitStep2()">回怼主管 (+30分) →</button>
         </div>
       </div>
-      <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-        <button class="btn btn-gold" onclick="showQuizHint()">💡 卡住了？求莹莹给个线索</button>
-        <button class="btn" onclick="prevQuiz()">← 上一题</button>
-      </div>
-    </div>
+    </section>
 
-    <!-- Stage 1B: 原版苏格拉底闪卡 -->
-    <div id="s1-flash-view" class="paper-box hidden">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <span class="section-tag t1" id="fTrackTag">01 社区物业</span>
-        <span class="small-note" id="fCounter">1 / 11</span>
-      </div>
-      <h2 style="margin:4px 0 8px;font-size:24px;font-weight:900;" id="fTerm"></h2>
-      <div style="background:#FAF7EE;border-left:4px solid var(--ink);padding:10px 12px;font-size:14px;font-weight:700;" id="fHook"></div>
-      <div style="margin-top:12px;">
-        <button class="btn btn-primary" onclick="toggleFlashBack()" id="fFlipBtn">翻开看人话 + 苏格拉底三问 ↻</button>
-      </div>
-      <div id="fBack" class="flash-blocks hidden">
-        <div class="socratic-block"><span class="socratic-label">说人话</span><div id="fPlain"></div></div>
-        <div class="socratic-block"><span class="socratic-label">1 · 澄清问题</span><div id="fClarify"></div></div>
-        <div class="socratic-block"><span class="socratic-label">2 · 探究假设</span><div id="fAssume"></div></div>
-        <div class="socratic-block"><span class="socratic-label">3 · 寻找证据</span><div id="fEvidence"></div></div>
-        <div class="socratic-block" style="background:var(--track1-soft);"><span class="socratic-label">FDE 为什么必懂</span><div id="fWhy"></div></div>
-      </div>
-      <div style="margin-top:14px;display:flex;justify-content:space-between;">
-        <button class="btn" onclick="stepFlash(-1)">← 上一张</button>
-        <button class="btn btn-primary" onclick="stepFlash(1)">下一张 →</button>
-      </div>
-    </div>
-  </section>
+    <!-- STEP 3: 盖章收工 + 战况播报 -->
+    <section id="view-step-3" class="hidden">
+      <div class="stamp-seal">✅ 本关防线已攻克</div>
+      <h2 style="margin:0 0 6px;font-size:21px;font-weight:900;" id="s3Title"></h2>
 
-  <!-- STAGE 2: 认知期（苏格拉底杠精考官） -->
-  <section id="stage-2" class="stage-panel hidden">
-    <div class="paper-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-        <div>
-          <span class="section-tag t2">02 · 认知压力测试</span>
-          <span class="small-note" id="aiEngineStatus">DeepSeek 莹莹考官已就绪</span>
-        </div>
-        <select id="s2CardSelect" class="text-input" style="width:auto;margin:0;padding:6px 10px;font-weight:800;" onchange="initSocraticSession()"></select>
+      <div class="battle-card-summary">
+        <div style="font-size:11.5px;font-weight:900;color:var(--track1);margin-bottom:4px;">📌 已自动为你沉淀成【FDE 作战卡】存入云端战情室：</div>
+        <div style="font-size:14.5px;font-weight:800;" id="s3SummaryText"></div>
       </div>
 
-      <div style="background:#FAF7EE;border:2px solid var(--ink);padding:12px;margin-bottom:12px;">
-        <div style="font-size:12px;font-weight:900;color:var(--track2);">📌 本关业务死局：</div>
-        <div style="font-size:15px;font-weight:800;margin-top:4px;" id="s2ScenarioText"></div>
+      <div class="yy-bubble">
+        <span class="yy-tag">莹莹</span>
+        <div id="s3BattleReport"></div>
       </div>
 
-      <div class="chat-box" id="s2ChatBox"></div>
-
-      <div id="s2QuickPicks" style="margin-bottom:10px;">
-        <div class="small-note" style="font-weight:800;margin-bottom:6px;">懒得从头想？先挑一个“看起来很美”的方案试水（或直接用下面语音开喷）：</div>
-        <div class="options-grid" id="s2StarterOpts"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+        <button class="btn btn-primary" style="flex:1;" id="s3NextBtn" onclick="goNextLevel()">下一关走起 →</button>
+        <button class="btn btn-gold" onclick="openWarRoom()">去战情室偷看队友 👀</button>
       </div>
-
-      <div class="voice-panel">
-        <textarea id="s2Input" class="voice-input" placeholder="点击下方【🎙️ 语音口述】直接说大白话反驳莹莹，多啰嗦有错别字都没关系……"></textarea>
-        <div class="voice-toolbar">
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="mic-btn" id="s2MicBtn" onclick="toggleVoice('s2Input', 's2MicBtn')">🎙️ 语音口述</button>
-            <button class="btn btn-gold" onclick="requestSocraticHint()">💡 卡住了，给个线索</button>
-          </div>
-          <div style="display:flex;gap:8px;">
-            <button class="btn btn-primary" id="s2SendBtn" onclick="sendSocraticReply()">发给莹莹拆招 →</button>
-          </div>
-        </div>
-      </div>
-      <div class="small-note" style="margin-top:6px;">提示：通过「澄清问题 → 探究假设 → 寻找证据」三关追问，即可拿到本词【认知通关 +30 分】！</div>
-    </div>
-  </section>
-
-  <!-- STAGE 3: 决策期（费曼大白话检验） -->
-  <section id="stage-3" class="stage-panel hidden">
-    <div class="paper-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-        <span class="section-tag t3">03 · 费曼大白话检验</span>
-        <select id="s3CardSelect" class="text-input" style="width:auto;margin:0;padding:6px 10px;font-weight:800;" onchange="initFeynmanChallenge()"></select>
-      </div>
-
-      <div style="background:#EEF4FA;border:2px solid var(--ink);padding:12px;margin-bottom:12px;">
-        <div style="font-size:13px;font-weight:900;color:var(--track3);">👵 对话对象：永联 58 岁一线主管 / 阿姨 / 厨师长</div>
-        <div style="font-size:14.5px;font-weight:800;margin-top:4px;" id="s3Prompt"></div>
-        <div class="small-note" style="margin-top:6px;">⚠️ <strong>禁词红线</strong>：严禁出现 <span style="color:var(--track2);font-weight:800;">RAG、Agent、大模型、闭环、赋能、生态、颗粒度、抓手、矩阵、工作流</span> 等黑话！系统会自动报警！</div>
-      </div>
-
-      <div class="voice-panel">
-        <textarea id="s3Input" class="voice-input" oninput="checkJargonLive()" placeholder="点【🎙️ 语音讲人话】用 30 秒口水话讲明白：阿姨以前怎么累、用了你的办法以后她怎么省事……"></textarea>
-        <div id="s3JargonAlert" class="jargon-alert hidden"></div>
-        <div class="voice-toolbar">
-          <button class="mic-btn" id="s3MicBtn" onclick="toggleVoice('s3Input', 's3MicBtn')">🎙️ 语音讲人话</button>
-          <button class="btn btn-green" id="s3SubmitBtn" onclick="submitFeynman()">交卷给莹莹打分 (+40 分)</button>
-        </div>
-      </div>
-
-      <div id="s3Feedback" class="paper-box hidden" style="margin-top:14px;background:#FFF9EC;box-shadow:var(--shadow-sm);"></div>
-    </div>
-  </section>
-
-  <!-- STAGE 4: 行动期（三人战绩榜 & 作品墙） -->
-  <section id="stage-4" class="stage-panel hidden">
-    <div class="paper-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-        <div>
-          <span class="section-tag" style="background:var(--ink);color:#fff;">04 · 战备透明度看板</span>
-          <span class="small-note">谁在真干、谁在摸鱼，数据自己会说话</span>
-        </div>
-        <button class="btn btn-gold" onclick="loadTeamBoard()">🔄 刷新战绩</button>
-      </div>
-
-      <div class="board-grid" id="teamBoardGrid"></div>
-
-      <div class="small-note" style="margin-bottom:14px;">
-        热力图说明（共 11 个核心词）：⬜ 未碰 ｜ 🟨 过感知(1阶) ｜ 🟩 过认知(2阶) ｜ 🌲 三阶全通关
-      </div>
-    </div>
-
-    <div class="paper-box">
-      <h3 style="margin:0 0 10px;font-size:17px;font-weight:900;">🧱 FDE 作品与实战复盘墙</h3>
-      <div style="background:#FAF7EE;border:2px solid var(--ink);padding:12px;margin-bottom:14px;">
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-          <select id="workType" class="text-input" style="width:auto;margin:0;">
-            <option value="demo">🛠️ 最小原型 Demo</option>
-            <option value="note">📝 业务拆解 / 踩坑笔记</option>
-            <option value="idea">💡 赛题切入想法</option>
-          </select>
-          <input id="workTitle" class="text-input" style="flex:1;min-width:180px;margin:0;" placeholder="标题（如：物业夜班语音派单原型 V1）" />
-        </div>
-        <textarea id="workSummary" class="text-input" style="min-height:64px;margin-bottom:8px;" placeholder="用两句话写清你做了什么、卡在哪了（也可以用手机语音输入）"></textarea>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <input id="workLink" class="text-input" style="flex:1;min-width:180px;margin:0;" placeholder="选填：Demo 网址 / 飞书 / GitHub 链接" />
-          <button class="btn btn-primary" onclick="submitWork()">贴上作品墙</button>
-        </div>
-      </div>
-      <div id="worksList" style="display:grid;gap:10px;"></div>
-    </div>
-  </section>
+    </section>
+  </main>
 </div>
 
-<!-- Identity Modal -->
-<div id="identityModal" class="modal-backdrop hidden">
-  <div class="modal-card">
-    <span class="badge">永联 FDE 特训营 · 领工牌</span>
-    <h2 style="margin:8px 0 4px;font-size:20px;font-weight:900;">先报上大名，本小姐才好伺候！</h2>
-    <p class="small-note" style="margin:0 0 10px;">选好你是谁，全站进度、分数和莹莹的专属吐槽都会实时同步到队内战绩墙。</p>
+<!-- Identity & Spice Modal -->
+<div id="identityModal" class="backdrop hidden">
+  <div class="modal-panel">
+    <span class="badge">永联 FDE 三线作战营 · 领工牌</span>
+    <h2 style="margin:8px 0 4px;font-size:20px;font-weight:900;">报上大名，直接进你的主攻防线！</h2>
+    <p class="small" style="margin:0 0 8px;">进门直奔自己的负责板块，全通后再去支援队友；进度实时同步，不玩虚的。</p>
+
     <div class="role-grid">
-      <button class="role-btn" data-uid="yaya" onclick="selectModalRole('yaya')">亚亚</button>
-      <button class="role-btn" data-uid="qiuyu" onclick="selectModalRole('qiuyu')">秋雨</button>
-      <button class="role-btn" data-uid="ashuo" onclick="selectModalRole('ashuo')">阿硕</button>
+      <div class="role-card" data-uid="yaya" onclick="pickRole('yaya')">
+        <div style="font-size:16px;font-weight:900;">亚亚</div>
+        <div class="small">01 社区物业 (4关)</div>
+      </div>
+      <div class="role-card" data-uid="qiuyu" onclick="pickRole('qiuyu')">
+        <div style="font-size:16px;font-weight:900;">秋雨</div>
+        <div class="small">03 酒店餐饮 (4关)</div>
+      </div>
+      <div class="role-card" data-uid="ashuo" onclick="pickRole('ashuo')">
+        <div style="font-size:16px;font-weight:900;">阿硕</div>
+        <div class="small">02 永润智配 (3关)</div>
+      </div>
     </div>
-    <label class="small-note" style="font-weight:800;display:block;margin-bottom:4px;">队内暗号（默认 yonglian2026）：</label>
-    <input id="teamCodeInput" class="text-input" type="text" value="yonglian2026" placeholder="输入队内暗号" />
-    <label class="small-note" style="font-weight:800;display:block;margin-bottom:4px;">AI 代理地址（可不改，默认走安全代理；如直连超时可切换）：</label>
-    <input id="proxyUrlInput" class="text-input" type="text" placeholder="https://..." />
-    <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="confirmIdentity()">领工牌进营开练 →</button>
+
+    <div class="small" style="font-weight:900;margin-top:6px;">选择莹莹陪练辣度：</div>
+    <div class="spice-grid">
+      <div class="role-card" data-spice="spicy" onclick="pickSpice('spicy')">
+        <div style="font-weight:900;">🌶️ 毒舌鞭策版</div>
+        <div class="small">爱吐槽但超护短</div>
+      </div>
+      <div class="role-card" data-spice="mild" onclick="pickSpice('mild')">
+        <div style="font-weight:900;">🍑 温柔鼓励版</div>
+        <div class="small">贴心顺毛夸夸流</div>
+      </div>
+    </div>
+
+    <div class="small" style="font-weight:900;margin-bottom:4px;">队内暗号（默认 yonglian2026）：</div>
+    <input id="teamCodeInput" class="text-input" value="yonglian2026" />
+
+    <button class="btn btn-primary" style="width:100%;" onclick="confirmIdentity()">领工牌，直奔我的防线 →</button>
+  </div>
+</div>
+
+<!-- War Room Drawer Modal -->
+<div id="warRoomModal" class="backdrop hidden">
+  <div class="modal-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <span class="badge" style="background:var(--ink);">🗺️ 永联三线联合作战室</span>
+      <button class="pill-btn" onclick="closeWarRoom()">关闭 ✕</button>
+    </div>
+
+    <div id="warRoomLanes"></div>
+
+    <div style="margin-top:14px;border-top:2px dashed #ccc;padding-top:12px;">
+      <div style="font-weight:900;font-size:14px;margin-bottom:6px;">🎯 全营 11 关地图（点任意关可直接跳过去刷 / 支援队友）</div>
+      <div class="map-grid" id="warRoomMap"></div>
+    </div>
+
+    <div style="margin-top:14px;border-top:2px dashed #ccc;padding-top:12px;">
+      <div style="font-weight:900;font-size:14px;margin-bottom:6px;">📌 队友已沉淀的【FDE 作战卡】（偷师用）</div>
+      <div id="warRoomCards" style="display:grid;gap:8px;"></div>
+    </div>
+
+    <div style="margin-top:14px;border-top:2px dashed #ccc;padding-top:12px;">
+      <div style="font-weight:900;font-size:14px;margin-bottom:6px;">🧱 最小 Demo / 实战想法墙</div>
+      <div style="display:flex;gap:6px;margin-bottom:6px;">
+        <select id="workType" class="text-input" style="width:auto;margin:0;">
+          <option value="demo">🛠️ Demo</option>
+          <option value="note">📝 复盘</option>
+          <option value="idea">💡 想法</option>
+        </select>
+        <input id="workTitle" class="text-input" style="flex:1;margin:0;" placeholder="标题（一句话）" />
+      </div>
+      <textarea id="workSummary" class="text-input" style="min-height:52px;" placeholder="做了啥 / 怎么用 / 链接贴这"></textarea>
+      <button class="btn btn-green" style="width:100%;margin-bottom:10px;" onclick="submitWork()">贴上战情墙</button>
+      <div id="warRoomWorks" style="display:grid;gap:8px;"></div>
+    </div>
   </div>
 </div>
 
 <script>
-  // ====== 1. 基础配置 ======
+  // ====== 1. 云端接口配置（国内直连） ======
   const SUPABASE_URL = "https://uehzmzneoinrlrofabcx.supabase.co";
   const SUPABASE_KEY = "sb_publishable_fub1X3AWTUVlq3yfU0XpWw_OP5yYzQK";
-  const DEFAULT_AI_PROXY = "https://uehzmzneoinrlrofabcx.supabase.co/functions/v1/yingying-ai";
+  const AI_PROXY_URL = "https://uehzmzneoinrlrofabcx.supabase.co/functions/v1/yingying-ai";
 
-  const USER_PROFILES = {
-    yaya: { id: "yaya", name: "亚亚", nick: "臭亚亚", greeting: "哟，臭亚亚终于来了？今天别光顾着当架构师，自己把这 11 关的手艺也练成条件反射！(￣▽￣)／" },
-    qiuyu: { id: "qiuyu", name: "秋雨", nick: "臭秋雨", greeting: "哈喽臭秋雨！欢迎进营～本小姐可是盯着战绩榜呢，今天看看你能一口气闯过几关？(๑•̀ㅂ•́)و✧" },
-    ashuo: { id: "ashuo", name: "阿硕", nick: "臭阿硕", greeting: "哟呵，臭阿硕上线啦？别光顾着搓代码，先把永联一线老板真正疼在哪搞明白再说！(¬_¬ )" }
+  // ====== 2. 三人分工与人设引擎 ======
+  const MEMBERS = {
+    yaya: {
+      id: "yaya", name: "亚亚", mainTrack: "1", laneTitle: "01 社区物业",
+      spicy: { nick: "臭亚亚", intro: "没了我你可怎么活！别光盯着概念，先听听社区业主群怎么炸锅的，选一个！", wrong: "选歪啦臭亚亚！(¬_¬ ) 别瞎蒙，看清楚本小姐给你的线索再点！", pass: "行嘛臭亚亚，这都难不倒你，去跟物业老张主管过过招！(￣▽￣)／" },
+      mild:  { nick: "亚亚",   intro: "亚亚加油，先把社区物业的第一直觉练准，听完吐槽选出核心词～", wrong: "差一点点哦亚亚，看看线索提示再选一次吧！", pass: "太棒啦亚亚！一秒命中，走，去现场跟主管聊两句～" }
+    },
+    qiuyu: {
+      id: "qiuyu", name: "秋雨", mainTrack: "3", laneTitle: "03 酒店餐饮",
+      spicy: { nick: "秋雨宝", intro: "哟秋雨宝上线啦？是不是刚喝完奶茶？来，酒店餐饮这 4 关交给你守，先听一线吐槽抓痛点！", wrong: "哎呀秋雨宝，客人门都要推开脏房了你还选错！(¬_¬ ) 看线索重选！", pass: "哇不愧是细节怪秋雨宝，一抓一个准！去会会酒店李领班吧！(๑•̀ㅂ•́)و✧" },
+      mild:  { nick: "秋雨",   intro: "欢迎秋雨来到酒店餐饮战区！放轻松，顺着一线真实场景选就行～", wrong: "没关系秋雨，先看一眼小线索，再挑一次就能中！", pass: "秋雨思路好清晰呀！我们进入下一步和一线领班对线～" }
+    },
+    ashuo: {
+      id: "ashuo", name: "阿硕", mainTrack: "2", laneTitle: "02 永润智配",
+      spicy: { nick: "硕哥", intro: "哟硕哥终于舍得来央厨了？先别急着写代码，听听凌晨 3 点车间师傅怎么骂娘的！", wrong: "硕哥别用工程师脑子硬猜呀！(¬_¬ ) 看下线索，厨师长真正疼的是哪块？", pass: "可以啊硕哥，这波技术人的业务嗅觉直接拉满！去接刘师傅的招！(￣▽￣)／" },
+      mild:  { nick: "阿硕",   intro: "阿硕你好呀！永润智配央厨 3 关交给你啦，先来抓准一线痛点～", wrong: "差点意思哦阿硕，参考一下线索再选一个最贴合的！", pass: "稳稳拿下！走，去跟央厨刘师傅现场过招～" }
+    }
   };
 
+  // ====== 3. 11 关题库（含老主管真实刁难） ======
   const CARDS = [
+    // Track 1: 社区物业 (亚亚)
     {
       id: "t1-1", track: "1", trackName: "01 社区物业", term: "排班到岗核验",
-      hook: "“为什么明明排了 6 个维修师傅，业主报修时主管还是经常找不到人、甚至派错请假的人？”",
-      plain: "把‘谁今天真在岗、谁请假或调休、谁是自有员工、谁是外包师傅、到底到没到现场’管清楚。避免早高峰一忙把急单派给请假回老家的人，也避免外包工时变成一笔糊涂账。",
-      clarify: "这里的‘到岗’是指早上在办公室打卡，还是必须到达故障楼栋现场拍照打卡？自有师傅和外包师傅的核验、算钱标准一样吗？",
-      assume: "我们以为只是缺一个打卡表，现场会不会其实是‘师傅在微信群口头请假/私下换班，Excel 排班表根本没同步更新’？",
-      evidence: "向物业主管要最近 1 周的《维修班组排班表》、微信群请假/换班聊天截图，以及外包人员的结算对账单。",
-      why: "不懂排班状态和内外包边界，AI 派出去的工单不仅会落空耽误抢修，还会直接算错外包结算费用。",
-      hint1: "线索 1：想想看，这句吐槽核心卡在‘人到底在不在、能不能派单’，而不是修完怎么验收。",
-      hint2: "线索 2：关键词里带着‘排班’和‘核验’哦，别选错啦！",
-      starterOptions: [
-        "我打算直接做个高大上的扫码打卡小程序，强制所有维修师傅每天早上扫码签到，不扫就扣钱！",
-        "我先不改师傅习惯，而是让 AI 每天早上自动读取物业微信群里的请假消息，同步更新排班状态后再派单。",
-        "直接用大模型给每张工单自动平均分配给 6 个师傅，谁空闲派给谁。"
-      ]
+      hook: "“明明排了 6 个维修师傅，业主爆水管时主管还是经常找不到人、甚至派错请假回老家的人！”",
+      plain: "把‘谁今天真在岗、谁口头请假调休、谁是外包、到底到没到现场’管清楚，严禁把急单派给不在岗的人。",
+      hint1: "线索：核心卡在‘人到底在不在岗、能不能接单’，还涉及自有员工和外包的边界。",
+      hint2: "再给半颗糖：选带有「排班」和「核验」的那个词！",
+      bossRole: "👴 58岁物业张主管（叼着烟眯着眼）：",
+      bossChallenge: "“小伙子，你别跟我整什么打卡小程序！我们师傅岁数大、手上全是油泥，早上微信群里喊一声‘家里有事请半天假’就走了，谁天天打开系统点请假？你拿什么保证 AI 不派错人？”",
+      bossAssume: "师傅在微信群口头请假/换班，根本不填电子排班表。",
+      bossEvidence: "要最近 1 周的《维修班组排班表》+ 微信群请假换班截图 + 外包结算单。"
     },
     {
       id: "t1-2", track: "1", trackName: "01 社区物业", term: "工单流转闭环",
-      hook: "“微信群里喊了一嗓子‘去看看’，为什么修完以后业主转身还是投诉？”",
-      plain: "把‘杂乱报修输入（群聊/电话/纸条）→ 拆解补全门牌号 → 派工处理 → 现场拍照留证 → 业主确认’串成不断链的流程，杜绝漏单和修完扯皮。",
-      clarify: "在永联物业一线眼里，一个工单做到哪一步才算真正‘闭环’？是师傅口头说修好了，还是必须上传修前修后照片+回访？",
-      assume: "我们以为工单慢是因为‘师傅修得慢’，实际会不会 60% 的时间都耗在‘缺几栋几单元反复追问’和‘修完没留照导致返工’？",
-      evidence: "收集近 3 天业主群/管家私信/夜班手写纸条的真实脏记录，统计里面‘没写门牌号’和‘重复报修’的比例。",
-      why: "这是社区物业最值钱的核心骨架：不瞎编位置、不漏单、修完有图留痕，才能真正减少返工和投诉。",
-      hint1: "线索 1：重点是‘修完以后还被投诉’——说明中间链条断了，没有留证收口！",
-      hint2: "线索 2：找带有‘工单’和‘闭环’的那个词！",
-      starterOptions: [
-        "我做一个自动抓取微信群消息的机器人，只要看到‘漏水’‘坏了’，就自动生成工单直接派给师傅。",
-        "我觉得只要让 AI 自动在群里回复业主‘已收到，马上安排’，业主情绪安抚好了就不会投诉了。",
-        "先用 AI 拆解群里脏消息，发现缺门牌号就自动反问补全；修完强制师傅拍一张现场图才算结单。"
-      ]
+      hook: "“业主群里喊了一嗓子‘去看看’，为什么师傅修完以后业主转身还是打 12345 投诉？”",
+      plain: "把杂乱报修 → 追问补全门牌号 → 派工 → 现场拍照留证 → 业主确认串起来，杜绝漏单和扯皮。",
+      hint1: "线索：修完了还被投诉，说明链条在‘补全信息’和‘留证收口’这里断掉了。",
+      hint2: "直接看：带有「工单」和「闭环」的那一项！",
+      bossRole: "👴 物业张主管（指着桌上一堆手写纸条）：",
+      bossChallenge: "“夜班保安接电话随手记了个‘3栋漏水’，连几单元几零几都没问，早上交班压在茶杯底下就忘了！你怎么做才能既不漏单，又不让 AI 瞎编一个门牌号派出去？”",
+      bossAssume: "工单慢不是修得慢，是缺门牌号来回问、和修完没留照扯皮。",
+      bossEvidence: "近 3 天业主群/管家私信/夜班纸条脏记录，统计缺门牌号比例。"
     },
     {
       id: "t1-3", track: "1", trackName: "01 社区物业", term: "服务质量看板",
-      hook: "“主管天天忙到脚不沾地，为什么领导一问‘哪栋楼老出事、谁返工最多’却一问三不知？”",
-      plain: "把零散的工单、响应耗时、超时未办、返工率和业主差评，变成 5 秒看懂的‘社区体检表’，一眼揪出问题楼栋和掉链子的环节。",
-      clarify: "这个看板主要是给 50 岁一线主管每天早会看‘今天哪单卡住了’，还是给集团领导月底看‘KPI 考核与复盘’？",
-      assume: "我们以为领导喜欢炫酷的 3D 大屏图表，一线主管会不会其实只需要‘今日未闭环红灯、超时 TOP3、高频故障楼栋’三行大字？",
-      evidence: "查看主管目前向上级汇报的周报/月报 Excel 或群接龙，问他：‘领导突然查岗时，你最怕被问哪 3 个数字？’",
-      why: "只有能直接触发‘今天先盯谁、先修哪栋楼’的看板才叫业务价值，纯展示数字的仪表盘没有落地生命力。",
-      hint1: "线索 1：主管缺的不是干活，是‘一眼看全局数据、答出领导追问’的工具。",
-      hint2: "线索 2：和‘看板’有关的只有那一个词~",
-      starterOptions: [
-        "我用炫酷深色大屏做 12 个折线图、饼图和 3D 社区模型，让领导一眼觉得特别高级。",
-        "我不做花哨图表，只汇总今天超时没修的红灯工单、返工率最高的师傅、和老出事的楼栋 TOP3。",
-        "把所有历史 Excel 导入知识库，领导想问啥直接对话提问查数据。"
-      ]
+      hook: "“主管天天忙到脚不沾地，领导一问‘哪栋楼老出事、谁返工最多’却一问三不知！”",
+      plain: "把超时未办、返工率、高频故障楼栋变成 5 秒看懂的‘社区体检红黑榜’，直接触发今天先盯谁。",
+      hint1: "线索：主管缺的不是干活工具，是一眼看出异常红灯的汇总界面。",
+      hint2: "找带有「看板」两个字的词！",
+      bossRole: "👴 物业张主管（摆摆手）：",
+      bossChallenge: "“别给我做那些花里胡哨的 3D 大屏折线图，我老花眼看不清！你就直说，每天早上 8 点开早会那 3 分钟，你的东西能让我一眼看清哪 3 件事？”",
+      bossAssume: "一线主管不需要花哨图表，只需要‘红灯超时单/返工榜/高频楼栋’。",
+      bossEvidence: "看主管目前交周报的 Excel，问他领导查岗最怕被问哪 3 个数字。"
     },
     {
       id: "t1-4", track: "1", trackName: "01 社区物业", term: "社区养老关怀",
       hook: "“同样是家里跳闸，为什么 5 栋 102 张大爷家的单子，天塌下来也要排第一？”",
-      plain: "永联社区住着大量高龄、独居老人。物业不只是修设施，更承担着‘水电异常预警 + 优先兜底抢修 + 定期巡访留痕’的安全守护职责。",
-      clarify: "‘关怀’在系统里具体要做什么？是报修时自动识别老人身份并置顶抢修，还是日常水电/门禁长期无动静时主动提醒管家敲门？",
-      assume: "我们以为老人都会自己发微信报修，现实是不是‘老人不会打字、只打座机或让邻居带话’，导致求救极易淹没在杂乱消息里？",
-      evidence: "要一份脱敏的《重点关怀住户台账》（独居/高龄/特殊情况），对照近一个月的紧急跳闸、漏水、助老工单记录。",
-      why: "在企业眼里，漏掉普通灯泡最多被骂一句；漏掉独居老人安全隐患，就是不可挽回的社会与安全事故。",
-      hint1: "线索 1：张大爷、独居高龄优先级最高——这显然不是普通修灯泡！",
-      hint2: "线索 2：看看哪个词带着‘养老’两个字？",
-      starterOptions: [
-        "按报修时间先来后到排队就行，不然别的年轻业主也会有意见。",
-        "给高龄独居老人专门开发一个手机 App，大字版一键求助。",
-        "只要报修信息或电话语音匹配到《重点关怀台账》的门牌号，立刻标红置顶派单并通知管家双确认。"
-      ]
+      plain: "高龄独居老人不会打字报修，往往打座机或托邻居带话；系统必须精准识别重点住户并最高优置顶。",
+      hint1: "线索：张大爷、独居高龄优先级最高——这显然不是普通修灯泡。",
+      hint2: "选项里带「养老关怀」的那个！",
+      bossRole: "👴 物业张主管（语气突然严肃）：",
+      bossChallenge: "“张大爷今年 82 岁了，他根本不用微信，跳闸了只会给门卫打座机，或者在群里发一句语音‘小王啊灯黑了’。你的 AI 怎么在一百条杂消息里把老人求救置顶，万一漏了谁担责？”",
+      bossAssume: "老人不会发标准文字，求救极易淹没在普通报修群消息里。",
+      bossEvidence: "《重点关怀住户台账》（独居/高龄门牌号）+ 近一月助老急单。"
     },
+
+    // Track 2: 永润智配央厨 (阿硕)
     {
       id: "t2-1", track: "2", trackName: "02 永润智配央厨", term: "食堂与 B 端食材供应链",
-      hook: "“同样是一箱菜，为什么送到内部食堂和外部 B 端客户手里，文员对账能对到半夜？”",
-      plain: "永润智配既供内部食堂又做外部 B 端团餐配送；核心是管住‘各食堂/客户微信乱报单、临时加减菜、净菜毛菜损耗、月底对账扯皮’。",
-      clarify: "内部食堂和 B 端客户每天最晚几点截单？超过截单时间的微信口头加菜/退菜，目前是怎么入账和算损耗的？",
-      assume: "我们以为痛点是‘买菜成本高’，现场会不会其实是‘下游客户微信语音/手写单发得五花八门，文员手动抄进表格天天出错’？",
-      evidence: "收集几张下游食堂或 B 端客户的真实微信订货截图、临时改单/退货聊天记录，以及采购汇总与月底对账表。",
-      why: "先帮文员消灭‘抄单对账错漏’，比一上来空谈大模型预测销量更容易让央厨立刻用起来。",
-      hint1: "线索 1：内部食堂 + 外部 B 端 + 订货对账，这明显在讲央厨的供货链条！",
-      hint2: "线索 2：找包含‘食堂’和‘供应链’的那一项。",
-      starterOptions: [
-        "我直接用 AI 预测下个月每天的菜价波动，帮公司低买高卖省采购费。",
-        "先把客户在微信群发的语音、手写单截图自动识别成标准订单表，标出超过截单时间的改单记录，方便对账。",
-        "要求所有食堂和 B 端客户以后必须登录网页后台填标准 Excel，不许发微信。"
-      ]
+      hook: "“同样一箱菜送到内部食堂和外部 B 端客户手里，为什么文员每天对账能对到半夜？”",
+      plain: "管住各食堂与客户在微信群里乱报单、过截单时间口头加减菜，消灭文员手动抄单错漏。",
+      hint1: "线索：内部食堂 + 外部 B 端 + 订货对账，讲的是供货链条！",
+      hint2: "选包含「供应链」的那个长词~",
+      bossRole: "👨‍🍳 央厨物流主管刘师傅（指着一沓微信截图）：",
+      bossChallenge: "“别指望客户去登什么网页后台填 Excel！人家食堂大厨下午 5 点在微信发段语音说‘明天土豆加 50 斤、青菜退一半’，过截单点了！你怎么帮文员既收单又不扯皮？”",
+      bossAssume: "B 端客户不会用复杂后台，只会微信发语音或手写单照片。",
+      bossEvidence: "真实微信订货/临时改单截图 + 截单时间规则 + 月底对账表。"
     },
     {
       id: "t2-2", track: "2", trackName: "02 永润智配央厨", term: "排产与批次追溯",
       hook: "“如果明天某道菜被反馈有异味，央厨能不能在 3 分钟内查出是哪批菜、哪个锅、谁切的？”",
-      plain: "排产是把每天几千份订单拆成‘洗切配炒’生产任务；批次追溯则是食安命根子——从原料入库、车间加工到冷链出库全链路可查。",
-      clarify: "目前原料批次号和成品出库箱码是怎么关联的？是工人手填纸质领料单，还是已经有扫码枪/ERP 系统？",
-      assume: "我们以为央厨想要‘高大上的排产优化算法’，一线会不会更怕‘纸质批号沾满油污看不清，出了客诉根本追不到源头’？",
-      evidence: "现场看一张真实的《车间排产任务单》、原料入库留样表，以及以往一次客诉或食安演练的溯源记录。",
-      why: "对食品企业而言，效率慢只是少赚点钱，批次断链一旦出食安问题就是停业整顿级别的灭顶之灾。",
-      hint1: "线索 1：菜有异味要 3 分钟查出哪个锅、谁切的——这就是食品安全的命门！",
-      hint2: "线索 2：重点在‘批次’和‘追溯’四个字！",
-      starterOptions: [
-        "只要用 AI 写一套最短路径排产算法，帮车间每天省 20 分钟切菜时间就够了。",
-        "工人每次领料、加工、出库都要手写填 3 份纸质表格存档，出事翻本子查。",
-        "用拍照识码或语音播报绑定‘原料批次 → 加工班组 → 出库去向’，异常时一键反向查出问题批次和流向。"
-      ]
+      plain: "建立‘原料批次 → 加工班组 → 出库去向’唯一链条，食安异常时秒级定位隔离。",
+      hint1: "线索：3 分钟追查源头，这是食品安全的命根子！",
+      hint2: "找带「批次追溯」的那个词！",
+      bossRole: "👨‍🍳 央厨刘师傅（擦了擦手上的水）：",
+      bossChallenge: "“车间里全是水和油污，纸质领料单拿出来两小时就糊了，工人戴着双层手套也根本没法打字。你说怎么把这批菜‘谁洗的、谁切的、送去哪’绑死？”",
+      bossAssume: "车间湿手作业，纸单易污、打字必失败，只能靠拍码/语音。",
+      bossEvidence: "真实的《车间排产任务单》+ 原料留样表 + 过往食安演练记录。"
     },
     {
       id: "t2-3", track: "2", trackName: "02 永润智配央厨", term: "班组交接协同",
       hook: "“凌晨 3 点切配班下班、5 点烹饪班接班，为什么老出现‘菜切多了’或‘配料没备齐’？”",
-      plain: "央厨多班倒（夜班切配 / 早班烹饪 / 冷链分拣），上一班的半成品进度、冷库状态、临时插单如果只靠嘴说，下一班必抓瞎。",
-      clarify: "现在班组交接是发微信语音、拍白板照片，还是填纸质本子？交接时最常漏掉哪 3 项关键信息？",
-      assume: "我们以为做个 App 让工人打字填表就行，但戴着湿手套的厨工是不是只能接受‘拍一张白板 / 说 10 秒语音’？",
-      evidence: "查看央厨车间交接微信群近 3 天的语音/照片记录，问班组长：‘最近一次交接失误导致整批菜延误是怎么发生的？’",
-      why: "不考虑一线车间湿手、忙乱作业环境的工具，做出来再漂亮工人也不会点开。",
-      hint1: "线索 1：凌晨 3 点下班、5 点接班，两个班之间信息断档了！",
-      hint2: "线索 2：找带有‘班组交接’的那个词！",
-      starterOptions: [
-        "给车间每人配个平板电脑，下班前必须花 10 分钟打字填完交接表单。",
-        "让下班组长直接对着手机说 15 秒语音（或拍一下白板），AI 自动转成‘已完成/待补齐/临时加单’清单置顶给下一班。",
-        "取消夜班和早班交接，全部改由主管半夜盯着微信群手动转发。"
-      ]
+      plain: "多班倒之间半成品进度、冷库余量、临时加单必须零遗漏交接，不能只靠嘴说。",
+      hint1: "线索：凌晨 3 点下班和 5 点接班之间信息断档啦！",
+      hint2: "选带有「班组交接」的那一项！",
+      bossRole: "👨‍🍳 央厨刘师傅（打了个哈欠）：",
+      bossChallenge: "“凌晨 3 点半工人累得眼睛都睁不开了，你让他们站那填 10 分钟交接表单，他们绝对直接敷衍乱填！怎么让夜班 15 秒交清楚，早班一眼看懂？”",
+      bossAssume: "凌晨下班极度疲惫，只能接受‘拍白板/说15秒语音’。",
+      bossEvidence: "车间交接群近 3 天语音/白板照片 + 最近一次延误复盘。"
     },
+
+    // Track 3: 酒店餐饮 (秋雨)
     {
       id: "t3-1", track: "3", trackName: "03 酒店餐饮", term: "实时房态管理",
       hook: "“系统里明明写着‘已退房可售’，为什么新客人推门进去却发现床单还没换？”",
-      plain: "把前台入住退房、客房阿姨保洁进度、工程维修占房三拨人的状态实时对齐，防止‘脏房误卖’或‘好房一直空着卖不出去’。",
-      clarify: "永联酒店目前用什么房态系统（PMS）？客房阿姨打扫完是用对讲机喊、微信群报房号，还是自己在手机上点？",
-      assume: "我们以为 PMS 系统本来就能管，实际痛点会不会是‘周末或研学团集中退 30 间房时，阿姨语音报房号全混在一起，前台根本来不及录’？",
-      evidence: "看前台与客房部微信群记录，统计高峰期（12:00–14:00 退房潮）因房态同步延迟导致客人大堂干等的情况。",
-      why: "酒店旺季一间房空等 2 小时就是白白丢钱，而让客人推开脏房门则会直接招来 1 星差评。",
-      hint1: "线索 1：床单没换却显示可售——这是前台、保洁阿姨和工程部状态没对齐。",
-      hint2: "线索 2：四个酒店词里和‘房间状态’直接挂钩的那个！",
-      starterOptions: [
-        "要求保洁阿姨每打扫完一间房，自己打开电脑端 PMS 系统点 5 个菜单修改房态。",
-        "直接用 AI 机器人定时每小时自动把所有退房状态改成可售，省得人工点。",
-        "阿姨在微信群发一句语音‘302、305 扫完啦’，AI 自动解析房号并生成待确认改态列表，前台点一下一键同步。"
-      ]
+      plain: "把前台、客房阿姨保洁、工程维修三方状态秒级对齐，杜绝‘脏房误卖’和好房空等。",
+      hint1: "线索：床单没换却显示可售，这是房间状态没实时同步。",
+      hint2: "选带有「房态管理」的词！",
+      bossRole: "👩‍💼 酒店客房部李领班（拿着对讲机）：",
+      bossChallenge: "“周末研学团一下退 30 间房，保洁阿姨文化程度不高，扫完只在微信群里吼一句语音‘302、305 好了啊’！前台忙得要死根本来不及改系统，你打算怎么破？”",
+      bossAssume: "保洁阿姨不会自己登录电脑 PMS 改房态，只会群里喊房号。",
+      bossEvidence: "前台与客房微信群聊天记录 + 12:00-14:00 退房高峰延迟统计。"
     },
     {
       id: "t3-2", track: "3", trackName: "03 酒店餐饮", term: "宴会会议排期",
       hook: "“度假村同时接了 2 场婚宴 + 3 个企业会议，怎么保证投影仪、摆台和传菜不打架？”",
-      plain: "宴会会议最怕撞档期和漏改单——销售在微信里答应客户‘加 2 个麦/换圆桌/加两桌素席’，如果没同步给布场和厨房，现场必翻车。",
-      clarify: "销售跟客户敲定的细节和临时改动，目前通过什么单据（如 BEO 宴会通知单）流转给工程、布场和后厨？",
-      assume: "我们以为只要做个漂亮日历表就行，现场会不会其实是‘客户开席前一天在微信改了 5 次菜单人数，厨房还在按老版本切菜’？",
-      evidence: "要一份真实的《宴会/会议通知单》和销售与客户的微信变更聊天记录，找一次‘现场设备或菜品没对齐’的复盘。",
-      why: "只要三方看的不是同一份最新版本，销售签再多单，现场一样会出大事故。",
-      hint1: "线索 1：婚宴 + 企业会议资源冲突、销售临时改单同步难。",
-      hint2: "线索 2：找包含‘宴会会议’的那一项！",
-      starterOptions: [
-        "做个漂亮的共享日历表，只写哪天哪个厅被预订了就行。",
-        "把销售和客户的微信临时变更记录丢给 AI，自动标红差异并生成新版通知单，同步推送给布场工程与后厨确认。",
-        "规定客户签完合同后绝对不允许任何临时加桌或改设备。"
-      ]
+      plain: "把销售在微信里答应客户的临时变更（加麦/换桌/加素席）标红同步给布场和后厨。",
+      hint1: "线索：婚宴 + 企业会议档期冲突，还有临时改单同步。",
+      hint2: "找包含「宴会会议」的选项！",
+      bossRole: "👩‍💼 酒店李领班（叹了口气）：",
+      bossChallenge: "“最怕销售开席前一天晚上在微信答应客户加两桌素席、换个投影，结果没通知我们和厨房！第二天一开席全傻眼。你用什么办法让销售不用重填表就能同步给三方？”",
+      bossAssume: "问题不在缺日历，在销售微信临时改单没同步最新版本。",
+      bossEvidence: "一份《宴会通知单(BEO)》+ 销售与客户微信临时改单记录。"
     },
     {
       id: "t3-3", track: "3", trackName: "03 酒店餐饮", term: "餐饮出品衔接",
       hook: "“包厢客人催了三次‘主菜咋还不上’，为什么厨房却说‘我早就划单出菜了啊’？”",
-      plain: "打通前厅点菜催菜与后厨备菜传菜之间的‘信息黑洞’，在婚宴或周末高峰期防止漏菜、上错桌、热菜凉在传菜口。",
-      clarify: "前厅服务员现在怎么催菜？跑去传菜口喊还是看系统？哪类菜（蒸菜/炖菜）或哪个高峰时段最容易卡单？",
-      assume: "我们以为要推翻酒店现有的收银点餐系统，一线会不会其实只需要一个‘超时未出菜提醒 + 特殊忌口高亮校验’的轻看板？",
-      evidence: "去传菜口观察 15 分钟高峰期运作，记录一次‘漏菜或上错桌’的完整经过，看手写划菜单/小票样本。",
-      why: "客人的用餐体验往往就卡在‘催菜没人理’和‘忌口被弄错’这两个最容易忽略的细节上。",
-      hint1: "线索 1：前厅催菜、后厨划单中间出了‘信息黑洞’！",
-      hint2: "线索 2：找跟‘餐饮出品’有关的那一项~",
-      starterOptions: [
-        "把酒店现有昂贵的收银和点菜系统全拆掉，我们三天内重写一套新系统替换它。",
-        "外挂一个轻量传菜口监控看板：拍/读点菜小票后自动倒计时，超时未出菜高亮预警，特殊忌口加粗标红。",
-        "让服务员多长个心眼，每 5 分钟跑去厨房吼一嗓子就行。"
-      ]
+      plain: "打通前厅催菜与后厨出菜的信息黑洞，高亮超时预警和特殊忌口，防止漏菜上错桌。",
+      hint1: "线索：前厅和后厨之间出现‘信息黑洞’了！",
+      hint2: "选带「餐饮出品」的那一项！",
+      bossRole: "👩‍💼 酒店餐饮李领班（语速飞快）：",
+      bossChallenge: "“酒店这套老收银点餐系统几十万买的，老板绝对不让拆掉重写！你不动我们老系统的前提下，怎么搞定‘包厢催菜没人理’和‘客人海鲜过敏忌口看漏’这两件要命事？”",
+      bossAssume: "绝对不能推翻现有收银系统，只能做轻量外挂超时/忌口预警。",
+      bossEvidence: "传菜口高峰期 15 分钟实测记录 + 手写划菜单/小票样本。"
     },
     {
       id: "t3-4", track: "3", trackName: "03 酒店餐饮", term: "住客点评回复",
       hook: "“客人给 3 星差评说‘隔音差、早餐凉’，为什么千篇一律的‘感谢宝贵意见’反而更招骂？”",
-      plain: "不仅用 AI 帮客服快速生成‘有温度、对症下药、不越权乱赔钱’的点评回复，更要把差评里的真硬件问题直接转成工程整改工单！",
-      clarify: "酒店每天大概有多少条新增点评（携程/美团/大众点评）？目前是谁负责回复？哪些投诉绝对不能由 AI 自动发出去？",
-      assume: "我们以为酒店只想省人工打字时间，店长真正担心的会不会是‘AI 乱承认酒店过错引发索赔’，以及‘差评写了十遍隔音差却没人去修’？",
-      evidence: "导出近 1 个月真实中差评样本及现有官方回复，看看差评里有多少是可以直接拆给工程部/餐饮部的整改线索。",
-      why: "只回不改，差评只会越积越多；把差评变成改进工单，才是 AI 给酒店带来的真闭环。",
-      hint1: "线索 1：客人差评 + 回复话术，这题送分啦！",
-      hint2: "线索 2：直接选带‘点评回复’的那个词！",
-      starterOptions: [
-        "接个爬虫自动抓取全网差评，AI 自动生成回复后一秒都不用审核直接发出去！",
-        "AI 根据差评细节生成有温度的草稿（严禁越权承诺赔偿，需客服点确认），同时自动把‘隔音差/水不热’拆成工程整改工单。",
-        "给每个写差评的客人统一回复：‘感谢宝贵意见，祝您生活愉快’。"
-      ]
+      plain: "AI 生成有温度且不越权乱赔钱的回复草稿，并自动把硬件差评拆成工程整改工单！",
+      hint1: "线索：中差评回复话术 + 顺手转整改工单。",
+      hint2: "送分题啦，选带「点评回复」的那个！",
+      bossRole: "👩‍💼 酒店李领班（盯着手机携程后台）：",
+      bossChallenge: "“网上有工具能自动秒回差评，但上次 AI 傻乎乎直接承认‘是我们隔音设计有问题，下次送您免费房’，差点被客人拿着截图索赔！另外光回不修，下周还是被骂，怎么办？”",
+      bossAssume: "不能全自动直接发（怕越权赔付），且差评必须转工程整改单。",
+      bossEvidence: "近 1 个月真实中差评样本 + 酒店回复权限/赔付红线规定。"
     }
   ];
 
-  // ====== 2. 全局状态 ======
-  let currentUser = localStorage.getItem("yl_v2_user") || "";
-  let teamCode = localStorage.getItem("yl_v2_code") || "yonglian2026";
-  let aiProxyUrl = localStorage.getItem("yl_v2_proxy") || DEFAULT_AI_PROXY;
-  let currentStage = 1;
-  let currentTrack = "all";
-  let stage1Mode = "quiz";
-  let filteredCards = [...CARDS];
-  let quizIdx = 0;
-  let quizHintLevel = 0;
-  let flashIdx = 0;
-  let isFlashFlipped = false;
+  const JARGON_LIST = ["RAG", "Agent", "大模型", "LLM", "闭环", "赋能", "生态", "颗粒度", "抓手", "矩阵", "工作流", "Workflow", "Embedding", "向量", "微调", "提示词", "Prompt", "多模态", "链路"];
 
-  // 进度缓存: { cardId: { stage_1_done, stage_2_done, stage_3_done, score } }
-  let myProgress = JSON.parse(localStorage.getItem("yl_v2_myprog") || "{}");
-  let socraticState = { cardId: "t1-1", history: [], round: 0, hintCount: 0, passed: false };
+  // ====== 4. 全局状态 ======
+  let currentUser = localStorage.getItem("yl_v3_user") || "";
+  let spiceMode = localStorage.getItem("yl_v3_spice") || "spicy";
+  let teamCode = localStorage.getItem("yl_v3_code") || "yonglian2026";
+  let myProgress = JSON.parse(localStorage.getItem("yl_v3_prog") || "{}");
 
-  // ====== 3. Supabase 客户端封装 ======
+  let activeCard = CARDS[0];
+  let currentStep = 1; // 1, 2, 3
+  let step1Hints = 0;
+  let step2Hints = 0;
+  let step2Retries = 0;
+  let step2History = [];
+
+  // ====== 5. Supabase 云端同步 ======
   async function sbFetch(path, options = {}) {
     const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
       ...options,
@@ -989,640 +827,487 @@
         ...(options.headers || {})
       }
     });
-    if (!res.ok) {
-      const txt = await res.text();
-      throw new Error(`Supabase ${res.status}: ${txt}`);
-    }
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const ct = res.headers.get("content-type") || "";
     return ct.includes("application/json") ? res.json() : null;
   }
 
-  async function syncProgressToCloud(cardId, updates) {
-    if (!currentUser) return;
-    const prev = myProgress[cardId] || { stage_1_done: false, stage_2_done: false, stage_3_done: false, score: 0 };
-    const next = { ...prev, ...updates };
-    // 计算单卡总分: s1=10, s2=30, s3=40
-    next.score = (next.stage_1_done ? 10 : 0) + (next.stage_2_done ? 30 : 0) + (next.stage_3_done ? 40 : 0);
-    myProgress[cardId] = next;
-    localStorage.setItem("yl_v2_myprog", JSON.stringify(myProgress));
-
-    try {
-      const row = {
-        id: `${currentUser}__${cardId}`,
-        user_id: currentUser,
-        card_id: cardId,
-        stage_1_done: !!next.stage_1_done,
-        stage_2_done: !!next.stage_2_done,
-        stage_3_done: !!next.stage_3_done,
-        score: next.score,
-        feynman_text: next.feynman_text || "",
-        socratic_log: next.socratic_log || [],
-        updated_at: new Date().toISOString()
-      };
-      await sbFetch("fde_progress?on_conflict=id", {
-        method: "POST",
-        headers: { "Prefer": "resolution=merge-duplicates" },
-        body: JSON.stringify(row)
-      });
-      await recalcMyProfileSummary();
-      document.getElementById("syncBadge").textContent = "☁️ 已同步云端";
-    } catch (e) {
-      console.warn("Cloud sync error:", e);
-      document.getElementById("syncBadge").textContent = "⚠️ 本地暂存";
-    }
-  }
-
-  async function recalcMyProfileSummary() {
-    if (!currentUser) return;
-    let totalScore = 0;
-    let completed = 0;
-    Object.values(myProgress).forEach(p => {
-      totalScore += (p.score || 0);
-      if (p.stage_1_done && p.stage_2_done && p.stage_3_done) completed++;
-    });
-    await sbFetch(`fde_profiles?id=eq.${currentUser}`, {
-      method: "PATCH",
-      body: JSON.stringify({
-        total_score: totalScore,
-        completed_cards: completed,
-        last_active_at: new Date().toISOString()
-      })
-    });
-  }
-
-  async function pullMyProgressFromCloud() {
+  async function pullMyProgress() {
     if (!currentUser) return;
     try {
       const rows = await sbFetch(`fde_progress?user_id=eq.${currentUser}&select=*`);
-      if (Array.isArray(rows)) {
-        myProgress = {};
-        rows.forEach(r => {
-          myProgress[r.card_id] = r;
-        });
-        localStorage.setItem("yl_v2_myprog", JSON.stringify(myProgress));
-      }
-      document.getElementById("syncBadge").textContent = "☁️ 云端已连";
-    } catch (e) {
-      document.getElementById("syncBadge").textContent = "⚠️ 离线模式";
+      myProgress = {};
+      (rows || []).forEach(r => myProgress[r.card_id] = r);
+      localStorage.setItem("yl_v3_prog", JSON.stringify(myProgress));
+      document.getElementById("syncStatus").textContent = "☁️ 云端已同步";
+    } catch {
+      document.getElementById("syncStatus").textContent = "⚠️ 本地暂存";
     }
   }
 
-  // 每 30 秒心跳累加专注时长
+  async function saveCardProgress(cardId, updates) {
+    if (!currentUser) return;
+    const prev = myProgress[cardId] || { stage_1_done: false, stage_2_done: false, stage_3_done: false };
+    const next = { ...prev, ...updates };
+    next.score = (next.stage_1_done ? 10 : 0) + (next.stage_2_done ? 30 : 0);
+    myProgress[cardId] = next;
+    localStorage.setItem("yl_v3_prog", JSON.stringify(myProgress));
+
+    try {
+      await sbFetch("fde_progress?on_conflict=id", {
+        method: "POST",
+        headers: { "Prefer": "resolution=merge-duplicates" },
+        body: JSON.stringify({
+          id: `${currentUser}__${cardId}`,
+          user_id: currentUser,
+          card_id: cardId,
+          stage_1_done: !!next.stage_1_done,
+          stage_2_done: !!next.stage_2_done,
+          stage_3_done: !!next.stage_2_done,
+          score: next.score,
+          feynman_text: next.feynman_text || "",
+          updated_at: new Date().toISOString()
+        })
+      });
+      let totalScore = 0, completed = 0;
+      Object.values(myProgress).forEach(p => {
+        totalScore += (p.score || 0);
+        if (p.stage_1_done && p.stage_2_done) completed++;
+      });
+      await sbFetch(`fde_profiles?id=eq.${currentUser}`, {
+        method: "PATCH",
+        body: JSON.stringify({ total_score: totalScore, completed_cards: completed, last_active_at: new Date().toISOString() })
+      });
+      document.getElementById("syncStatus").textContent = "☁️ 已实时存档";
+    } catch {
+      document.getElementById("syncStatus").textContent = "⚠️ 本地暂存";
+    }
+  }
+
+  // 每30秒心跳累加专注时间
   setInterval(async () => {
     if (!currentUser || document.hidden) return;
     try {
-      const rows = await sbFetch(`fde_profiles?id=eq.${currentUser}&select=study_seconds`);
-      if (rows && rows[0]) {
+      const r = await sbFetch(`fde_profiles?id=eq.${currentUser}&select=study_seconds`);
+      if (r && r[0]) {
         await sbFetch(`fde_profiles?id=eq.${currentUser}`, {
           method: "PATCH",
-          body: JSON.stringify({
-            study_seconds: (rows[0].study_seconds || 0) + 30,
-            last_active_at: new Date().toISOString()
-          })
+          body: JSON.stringify({ study_seconds: (r[0].study_seconds || 0) + 30, last_active_at: new Date().toISOString() })
         });
       }
-    } catch (_) {}
+    } catch {}
   }, 30000);
 
-  // ====== 4. 身份与人设系统 ======
-  let modalSelectedRole = currentUser || "yaya";
+  // ====== 6. 身份与开局定位 ======
+  let modalRole = currentUser || "yaya";
+  let modalSpice = spiceMode || "spicy";
+
   function openIdentityModal() {
-    modalSelectedRole = currentUser || "yaya";
-    document.querySelectorAll(".role-btn").forEach(b => b.classList.toggle("selected", b.dataset.uid === modalSelectedRole));
+    modalRole = currentUser || "yaya";
+    modalSpice = spiceMode || "spicy";
+    document.querySelectorAll(".role-card[data-uid]").forEach(el => el.classList.toggle("selected", el.dataset.uid === modalRole));
+    document.querySelectorAll(".role-card[data-spice]").forEach(el => el.classList.toggle("selected", el.dataset.spice === modalSpice));
     document.getElementById("teamCodeInput").value = teamCode;
-    document.getElementById("proxyUrlInput").value = aiProxyUrl;
     document.getElementById("identityModal").classList.remove("hidden");
   }
-  function selectModalRole(uid) {
-    modalSelectedRole = uid;
-    document.querySelectorAll(".role-btn").forEach(b => b.classList.toggle("selected", b.dataset.uid === uid));
+  function pickRole(uid) {
+    modalRole = uid;
+    document.querySelectorAll(".role-card[data-uid]").forEach(el => el.classList.toggle("selected", el.dataset.uid === uid));
+  }
+  function pickSpice(sp) {
+    modalSpice = sp;
+    document.querySelectorAll(".role-card[data-spice]").forEach(el => el.classList.toggle("selected", el.dataset.spice === sp));
   }
   async function confirmIdentity() {
-    currentUser = modalSelectedRole;
+    currentUser = modalRole;
+    spiceMode = modalSpice;
     teamCode = document.getElementById("teamCodeInput").value.trim() || "yonglian2026";
-    aiProxyUrl = document.getElementById("proxyUrlInput").value.trim() || DEFAULT_AI_PROXY;
-    localStorage.setItem("yl_v2_user", currentUser);
-    localStorage.setItem("yl_v2_code", teamCode);
-    localStorage.setItem("yl_v2_proxy", aiProxyUrl);
+    localStorage.setItem("yl_v3_user", currentUser);
+    localStorage.setItem("yl_v3_spice", spiceMode);
+    localStorage.setItem("yl_v3_code", teamCode);
     document.getElementById("identityModal").classList.add("hidden");
-    applyUserPersona();
-    await pullMyProgressFromCloud();
-    renderQuiz();
-    if (currentStage === 4) loadTeamBoard();
-  }
-  function applyUserPersona() {
-    const p = USER_PROFILES[currentUser] || USER_PROFILES.yaya;
-    document.getElementById("currentUserLabel").textContent = p.name;
-    document.getElementById("yingyingGreeting").textContent = p.greeting;
-  }
-  function getNick() {
-    return (USER_PROFILES[currentUser] || USER_PROFILES.yaya).nick;
+    await pullMyProgress();
+    enterBestLevelForUser();
   }
 
-  // ====== 5. 阶段切换 ======
-  function switchStage(stageNum) {
-    currentStage = stageNum;
-    document.querySelectorAll(".stage-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.stage) === stageNum));
-    document.querySelectorAll(".stage-panel").forEach((p, idx) => p.classList.toggle("hidden", idx + 1 !== stageNum));
-    if (stageNum === 4) loadTeamBoard();
+  function getPersona() {
+    const m = MEMBERS[currentUser] || MEMBERS.yaya;
+    return { member: m, tone: m[spiceMode] || m.spicy };
   }
 
-  function trackClass(t) { return t === "1" ? "t1" : t === "2" ? "t2" : "t3"; }
-
-  function filterTrack(track) {
-    currentTrack = track;
-    document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.track === track));
-    filteredCards = track === "all" ? [...CARDS] : CARDS.filter(c => c.track === track);
-    quizIdx = 0;
-    flashIdx = 0;
-    renderQuiz();
-    renderFlash();
+  function updateHUD() {
+    const { member } = getPersona();
+    document.getElementById("hudUserName").textContent = member.name;
+    document.getElementById("hudLaneBadge").textContent = `${member.name}主攻 · ${member.laneTitle}`;
+    const laneCards = CARDS.filter(c => c.track === member.mainTrack);
+    const doneCount = laneCards.filter(c => myProgress[c.id]?.stage_2_done).length;
+    document.getElementById("hudProgressText").textContent = `主防线 ${doneCount} / ${laneCards.length}`;
+    document.getElementById("hudProgressFill").style.width = `${Math.round((doneCount / laneCards.length) * 100)}%`;
   }
 
-  function setStage1Mode(mode) {
-    stage1Mode = mode;
-    document.getElementById("btnModeQuiz").classList.toggle("btn-primary", mode === "quiz");
-    document.getElementById("btnModeFlash").classList.toggle("btn-primary", mode === "flash");
-    document.getElementById("s1-quiz-view").classList.toggle("hidden", mode !== "quiz");
-    document.getElementById("s1-flash-view").classList.toggle("hidden", mode !== "flash");
-    if (mode === "flash") renderFlash();
+  function enterBestLevelForUser() {
+    updateHUD();
+    const { member } = getPersona();
+    const laneCards = CARDS.filter(c => c.track === member.mainTrack);
+    const firstUndone = laneCards.find(c => !myProgress[c.id]?.stage_2_done);
+    loadLevel((firstUndone || laneCards[0]).id);
   }
 
-  // ====== 6. Stage 1A: 痛点猜词挑战 ======
-  function renderQuiz() {
-    const c = filteredCards[quizIdx] || CARDS[0];
-    quizHintLevel = 0;
-    document.getElementById("qTrackTag").textContent = c.trackName;
-    document.getElementById("qTrackTag").className = `section-tag ${trackClass(c.track)}`;
-    const done = myProgress[c.id]?.stage_1_done;
-    document.getElementById("qProgressLabel").textContent = `第 ${quizIdx + 1} / ${filteredCards.length} 题 · ${done ? "✅ 本题已过关 (+10分)" : "答对 +10 分"}`;
-    document.getElementById("qHookText").textContent = c.hook;
-    document.getElementById("qHintBox").classList.add("hidden");
-    document.getElementById("qResultBox").classList.add("hidden");
+  // ====== 7. 单线程 3 步关卡引擎 ======
+  function loadLevel(cardId) {
+    activeCard = CARDS.find(c => c.id === cardId) || CARDS[0];
+    currentStep = 1;
+    step1Hints = 0;
+    step2Hints = 0;
+    step2Retries = 0;
+    step2History = [];
+    renderStepDots();
+    renderStep1();
+    showView(1);
+    updateHUD();
+  }
 
-    // 构造 4 个选项（1 个真答案 + 同赛道优先的 3 个干扰项）
-    const pool = CARDS.filter(x => x.id !== c.id);
-    pool.sort((a, b) => (a.track === c.track ? -1 : 1) - (b.track === c.track ? -1 : 1));
-    const distractors = pool.slice(0, 3);
-    const opts = [c, ...distractors].sort(() => Math.random() - 0.5);
+  function showView(step) {
+    currentStep = step;
+    renderStepDots();
+    [1, 2, 3].forEach(n => document.getElementById(`view-step-${n}`).classList.toggle("hidden", n !== step));
+  }
 
-    const optBox = document.getElementById("qOptions");
+  function renderStepDots() {
+    const box = document.getElementById("stepDots");
+    const labels = ["1 · 听吐槽抓痛点", "2 · 跟老主管对线", "3 · 盖章沉淀"];
+    box.innerHTML = labels.map((lb, idx) => {
+      const n = idx + 1;
+      const cls = n < currentStep ? "step-pill done" : n === currentStep ? "step-pill active" : "step-pill";
+      return `<span class="${cls}">${lb}</span>`;
+    }).join("");
+  }
+
+  function renderStep1() {
+    const { tone } = getPersona();
+    const tag = document.getElementById("s1TrackTag");
+    tag.textContent = activeCard.trackName;
+    tag.style.background = activeCard.track === "1" ? "var(--track1)" : activeCard.track === "2" ? "var(--track2)" : "var(--track3)";
+
+    const sameTrack = CARDS.filter(c => c.track === activeCard.track);
+    const idxInTrack = sameTrack.findIndex(c => c.id === activeCard.id) + 1;
+    document.getElementById("s1LevelLabel").textContent = `第 ${idxInTrack} / ${sameTrack.length} 关`;
+    document.getElementById("s1Hook").textContent = activeCard.hook;
+    document.getElementById("s1BubbleText").textContent = tone.intro;
+    document.getElementById("s1NextBtn").classList.add("hidden");
+
+    const pool = CARDS.filter(x => x.id !== activeCard.id);
+    pool.sort((a, b) => (a.track === activeCard.track ? -1 : 1) - (b.track === activeCard.track ? -1 : 1));
+    const opts = [activeCard, ...pool.slice(0, 3)].sort(() => Math.random() - 0.5);
+
+    const optBox = document.getElementById("s1Options");
     optBox.innerHTML = "";
     opts.forEach(o => {
-      const btn = document.createElement("button");
-      btn.className = "opt-btn";
-      btn.textContent = `${o.term}（${o.trackName}）`;
-      btn.onclick = () => handleQuizChoice(btn, o.id === c.id, c);
-      optBox.appendChild(btn);
+      const b = document.createElement("button");
+      b.className = "opt-btn";
+      b.textContent = o.term;
+      b.onclick = () => onPickStep1(b, o.id === activeCard.id);
+      optBox.appendChild(b);
     });
   }
 
-  function handleQuizChoice(btn, isCorrect, card) {
-    if (isCorrect) {
+  function onPickStep1(btn, isRight) {
+    const { tone } = getPersona();
+    const cardEl = document.getElementById("mainCard");
+    if (isRight) {
       btn.classList.add("correct");
-      document.querySelectorAll("#qOptions .opt-btn").forEach(b => b.disabled = true);
-      document.getElementById("qResultBox").classList.remove("hidden");
-      document.getElementById("qResultTitle").textContent = `🎉 漂亮 ${getNick()}！+10 分到手！这都不糊涂，有 FDE 内味了～`;
-      document.getElementById("qPlainText").innerHTML = `<strong>说人话：</strong>${card.plain}<br><br><strong>💡 为什么重要：</strong>${card.why}`;
-      syncProgressToCloud(card.id, { stage_1_done: true });
+      document.querySelectorAll("#s1Options .opt-btn").forEach(b => b.disabled = true);
+      document.getElementById("s1BubbleText").innerHTML = `<strong>${tone.pass}</strong><br><span class="small">说人话：${activeCard.plain}</span>`;
+      document.getElementById("s1NextBtn").classList.remove("hidden");
+      saveCardProgress(activeCard.id, { stage_1_done: true });
     } else {
       btn.classList.add("wrong");
       btn.disabled = true;
-      showQuizHint(true);
+      cardEl.classList.remove("shake");
+      void cardEl.offsetWidth;
+      cardEl.classList.add("shake");
+      step1Hints = Math.min(2, step1Hints + 1);
+      const hintTxt = step1Hints === 1 ? activeCard.hint1 : activeCard.hint2;
+      document.getElementById("s1BubbleText").innerHTML = `${tone.wrong}<br><strong>👉 ${hintTxt}</strong>`;
     }
   }
 
-  function showQuizHint(autoFromWrong = false) {
-    const c = filteredCards[quizIdx];
-    quizHintLevel = Math.min(2, quizHintLevel + 1);
-    const box = document.getElementById("qHintBox");
-    box.classList.remove("hidden");
-    const prefix = autoFromWrong ? `哎呀 ${getNick()}，选歪啦！(¬_¬ ) 别急着蒙，本小姐给你点线索：` : `哼，就知道 ${getNick()} 会卡壳，拿去：`;
-    box.innerHTML = `<strong>莹莹线索 ${quizHintLevel}：</strong>${prefix}<br>${quizHintLevel === 1 ? c.hint1 : c.hint1 + "<br>" + c.hint2}`;
+  function showStep1Hint() {
+    step1Hints = Math.min(2, step1Hints + 1);
+    const hintTxt = step1Hints === 1 ? activeCard.hint1 : activeCard.hint2;
+    document.getElementById("s1BubbleText").innerHTML = `💡 <strong>${getPersona().tone.nick}拿好线索：</strong>${hintTxt}`;
   }
 
-  function nextQuiz() { quizIdx = (quizIdx + 1) % filteredCards.length; renderQuiz(); }
-  function prevQuiz() { quizIdx = (quizIdx - 1 + filteredCards.length) % filteredCards.length; renderQuiz(); }
-  function jumpToSocraticWithCurrent() {
-    const c = filteredCards[quizIdx];
-    document.getElementById("s2CardSelect").value = c.id;
-    switchStage(2);
-    initSocraticSession();
+  function goStep2() {
+    showView(2);
+    const { tone } = getPersona();
+    document.getElementById("s2TermBadge").textContent = `${activeCard.trackName} · ${activeCard.term}`;
+    document.getElementById("s2BossRole").textContent = activeCard.bossRole;
+    document.getElementById("s2BossLine").textContent = activeCard.bossChallenge;
+    document.getElementById("s2BubbleText").textContent = `${tone.nick}，别慌！点下面红色语音按钮直接说人话回怼他——讲清「一线怎么零打字用起来」+「你明天去找主管要哪份表做证据」，严禁说 AI 黑话！`;
+    document.getElementById("s2Input").value = "";
+    document.getElementById("s2ForcePassBtn").classList.add("hidden");
+    checkJargon();
   }
 
-  // ====== 7. Stage 1B: 翻面闪卡 ======
-  function renderFlash() {
-    const c = filteredCards[flashIdx] || CARDS[0];
-    isFlashFlipped = false;
-    document.getElementById("fTrackTag").textContent = c.trackName;
-    document.getElementById("fTrackTag").className = `section-tag ${trackClass(c.track)}`;
-    document.getElementById("fCounter").textContent = `${flashIdx + 1} / ${filteredCards.length}`;
-    document.getElementById("fTerm").textContent = c.term;
-    document.getElementById("fHook").textContent = c.hook;
-    document.getElementById("fPlain").textContent = c.plain;
-    document.getElementById("fClarify").textContent = c.clarify;
-    document.getElementById("fAssume").textContent = c.assume;
-    document.getElementById("fEvidence").textContent = c.evidence;
-    document.getElementById("fWhy").textContent = c.why;
-    document.getElementById("fBack").classList.add("hidden");
-    document.getElementById("fFlipBtn").textContent = "翻开看人话 + 苏格拉底三问 ↻";
-  }
-  function toggleFlashBack() {
-    isFlashFlipped = !isFlashFlipped;
-    document.getElementById("fBack").classList.toggle("hidden", !isFlashFlipped);
-    document.getElementById("fFlipBtn").textContent = isFlashFlipped ? "收起背面 ↺" : "翻开看人话 + 苏格拉底三问 ↻";
-  }
-  function stepFlash(d) { flashIdx = (flashIdx + d + filteredCards.length) % filteredCards.length; renderFlash(); }
-
-  // ====== 8. 语音识别引擎 (Web Speech API) ======
-  let activeRecognition = null;
-  let activeMicBtnId = null;
-
-  function toggleVoice(textareaId, btnId) {
+  // ====== 8. 语音识别 ======
+  let rec = null;
+  function toggleVoice() {
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    const btn = document.getElementById(btnId);
-    const ta = document.getElementById(textareaId);
-
+    const btn = document.getElementById("s2MicBtn");
+    const ta = document.getElementById("s2Input");
     if (!SpeechRec) {
-      alert("当前浏览器内核（如微信内置浏览器）暂不支持网页直接录音识别。\n\n最简单解法：点右上角「在浏览器中打开」(Safari/Chrome)，或直接点手机键盘上的【🎤 语音输入】一样飞快！");
+      alert("微信内置浏览器不支持直接点网页录音哦～\n\n点右上角「在 Safari/Chrome 打开」，或者直接点手机输入法键盘上的【🎤 语音转文字】一样飞快！");
       return;
     }
-
-    if (activeRecognition && activeMicBtnId === btnId) {
-      activeRecognition.stop();
-      return;
-    }
-    if (activeRecognition) activeRecognition.stop();
-
-    const rec = new SpeechRec();
+    if (rec) { rec.stop(); return; }
+    rec = new SpeechRec();
     rec.lang = "zh-CN";
     rec.continuous = true;
     rec.interimResults = true;
-    const baseText = ta.value ? ta.value + " " : "";
-
-    rec.onstart = () => {
-      activeRecognition = rec;
-      activeMicBtnId = btnId;
-      btn.classList.add("recording");
-      btn.textContent = "🔴 正在听你说…点我停止";
-    };
+    const base = ta.value ? ta.value + " " : "";
+    rec.onstart = () => { btn.classList.add("recording"); btn.textContent = "🔴 正在听你说话…说完点我停止"; };
     rec.onresult = (e) => {
-      let transcript = "";
-      for (let i = 0; i < e.results.length; i++) {
-        transcript += e.results[i][0].transcript;
-      }
-      ta.value = baseText + transcript;
-      if (textareaId === "s3Input") checkJargonLive();
+      let t = "";
+      for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
+      ta.value = base + t;
+      checkJargon();
     };
-    rec.onerror = (e) => {
-      console.warn("Speech error:", e);
-      btn.classList.remove("recording");
-      btn.textContent = "🎙️ 语音口述";
-      activeRecognition = null;
-      if (e.error === "not-allowed") {
-        alert("麦克风权限被拦截啦！请允许本网页使用麦克风，或者直接用手机输入法自带语音按钮~");
-      }
-    };
-    rec.onend = () => {
-      btn.classList.remove("recording");
-      btn.textContent = btnId === "s3MicBtn" ? "🎙️ 语音讲人话" : "🎙️ 语音口述";
-      activeRecognition = null;
-      activeMicBtnId = null;
-    };
+    rec.onerror = () => { btn.classList.remove("recording"); btn.textContent = "🎙️ 按住 / 点击用语音说人话回怼"; rec = null; };
+    rec.onend = () => { btn.classList.remove("recording"); btn.textContent = "🎙️ 按住 / 点击用语音说人话回怼"; rec = null; };
     rec.start();
   }
 
-  // ====== 9. AI 代理调用（含离线兜底） ======
-  async function callYingyingAI(messages, temperature = 0.7) {
-    const resp = await fetch(aiProxyUrl, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "X-Team-Code": teamCode
-      },
-      body: JSON.stringify({ messages, temperature, max_tokens: 700 })
-    });
-    if (!resp.ok) {
-      const errTxt = await resp.text();
-      throw new Error(`AI Proxy ${resp.status}: ${errTxt}`);
+  function checkJargon() {
+    const txt = document.getElementById("s2Input").value;
+    const hits = JARGON_LIST.filter(w => txt.toLowerCase().includes(w.toLowerCase()));
+    const box = document.getElementById("s2JargonAlert");
+    if (hits.length > 0) {
+      box.classList.remove("hidden");
+      box.textContent = `🚨 黑话报警！58岁老主管听不懂【${hits.join("、")}】，快删掉换成大白话！`;
+    } else {
+      box.classList.add("hidden");
     }
-    const data = await resp.json();
-    return data.choices?.[0]?.message?.content || "";
+    return hits;
   }
 
-  // ====== 10. Stage 2: 苏格拉底杠精考官 ======
-  function populateSelects() {
-    ["s2CardSelect", "s3CardSelect"].forEach(id => {
-      const sel = document.getElementById(id);
-      sel.innerHTML = "";
-      CARDS.forEach(c => {
-        const opt = document.createElement("option");
-        opt.value = c.id;
-        opt.textContent = `[${c.trackName}] ${c.term}`;
-        sel.appendChild(opt);
+  function showStep2Hint() {
+    step2Hints++;
+    const msg = step2Hints === 1
+      ? `💡 线索 1：先顺着主管的话说——不让师傅/阿姨打字，让他们发微信语音或拍照片就行！`
+      : `💡 线索 2：再加上找谁要证据——【${activeCard.bossEvidence}】，合起来说一遍稳过！`;
+    document.getElementById("s2BubbleText").innerHTML = msg;
+  }
+
+  async function submitStep2() {
+    const txt = document.getElementById("s2Input").value.trim();
+    const hits = checkJargon();
+    const { tone } = getPersona();
+    if (txt.length < 10) {
+      document.getElementById("s2BubbleText").textContent = `${tone.nick}，才说几个字就想糊弄老主管呀？至少说清怎么让一线省事、要看哪份数据！(¬_¬ )`;
+      return;
+    }
+    if (hits.length > 0) {
+      document.getElementById("s2BubbleText").textContent = `不行！还有黑话（${hits.join("、")}），改成人话再交！(¬_¬ )`;
+      return;
+    }
+
+    const btn = document.getElementById("s2SubmitBtn");
+    btn.disabled = true;
+    btn.textContent = "主管和莹莹审卷中…";
+    step2History.push({ role: "user", content: txt });
+
+    const sys = `你是“莹莹”，正陪着“${tone.nick}”（风格：${spiceMode === "spicy" ? "傲娇毒舌但护短的闺蜜/女友" : "温柔鼓励型学姐"}）在永联黑客松练 FDE 实战。
+当前关卡：【${activeCard.trackName} - ${activeCard.term}】
+老主管刁难：${activeCard.bossChallenge}
+核心隐藏假设：${activeCard.bossAssume}
+核心现场证据：${activeCard.bossEvidence}
+
+用户用语音说了他的回怼方案（可能有口水话/错别字，请自动理解本意）。
+请你严格按以下格式回复，绝对不要多余废话：
+1. 第一行必须只写 PASS 或 RETRY（只要用户讲清了“一线零打字/低门槛做法”或“具体要什么表格/证据/人工兜底”，就给 PASS；如果还在空谈高大上系统或没回应主管的痛点，给 RETRY）。
+2. 第二行开始写给用户的反馈（不超过 75 字，短句聊天感，先吐槽/夸奖再给 1 个具体指点）。
+3. 如果是 PASS，最后一行单独以“作战金句：”开头，把用户的语音提炼成一句 35 字以内、极具 FDE 落地感的作战方案金句。`;
+
+    try {
+      const resp = await fetch(AI_PROXY_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Team-Code": teamCode },
+        body: JSON.stringify({
+          messages: [{ role: "system", content: sys }, ...step2History],
+          temperature: 0.65,
+          max_tokens: 320
+        })
       });
-    });
+      if (!resp.ok) throw new Error("Proxy err");
+      const data = await resp.json();
+      const raw = data.choices?.[0]?.message?.content || "";
+      document.getElementById("s2AiStatus").textContent = "✅ DeepSeek 实时在线";
+
+      const isPass = raw.trim().startsWith("PASS");
+      const lines = raw.trim().split("\n").filter(Boolean);
+      const quoteLine = lines.find(l => l.startsWith("作战金句：")) || "";
+      const summary = quoteLine ? quoteLine.replace("作战金句：", "").trim() : txt.slice(0, 40);
+      const feedback = lines.filter(l => l !== "PASS" && l !== "RETRY" && !l.startsWith("作战金句：")).join(" ");
+
+      if (isPass) {
+        await completeLevel(summary, feedback);
+      } else {
+        step2Retries++;
+        step2History.push({ role: "assistant", content: raw });
+        document.getElementById("s2BubbleText").innerHTML = `${feedback}<br><strong>👉 补一句再点提交就行！</strong>`;
+        if (step2Retries >= 2) {
+          document.getElementById("s2ForcePassBtn").classList.remove("hidden");
+        }
+      }
+    } catch {
+      document.getElementById("s2AiStatus").textContent = "⚡ 离线考官兜底";
+      await completeLevel(txt.slice(0, 45), `漂亮 ${tone.nick}！大白话讲得贼清楚，老主管听完直接点头了！(￣▽￣)／`);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "回怼主管 (+30分) →";
+    }
   }
 
-  function initSocraticSession() {
-    const cid = document.getElementById("s2CardSelect").value || CARDS[0].id;
-    const card = CARDS.find(c => c.id === cid) || CARDS[0];
-    socraticState = { cardId: cid, history: [], round: 0, hintCount: 0, passed: !!myProgress[cid]?.stage_2_done };
-    document.getElementById("s2ScenarioText").textContent = `${card.term} —— ${card.hook}`;
-    document.getElementById("s2QuickPicks").classList.remove("hidden");
-    document.getElementById("s2Input").value = "";
-
-    const optsBox = document.getElementById("s2StarterOpts");
-    optsBox.innerHTML = "";
-    card.starterOptions.forEach(txt => {
-      const b = document.createElement("button");
-      b.className = "opt-btn";
-      b.textContent = txt;
-      b.onclick = () => {
-        document.getElementById("s2Input").value = txt;
-        sendSocraticReply();
-      };
-      optsBox.appendChild(b);
-    });
-
-    const chat = document.getElementById("s2ChatBox");
-    chat.innerHTML = "";
-    appendChatMsg("ai", `来吧 ${getNick()}！别光背概念——面对上面这个永联一线死局，你打算怎么下手？先选一个方案试水，或者直接按下面【🎙️ 语音口述】喷你的想法。记住：本小姐可不会顺着你夸哦！(¬_¬ )`);
+  async function forcePassStep2() {
+    const txt = document.getElementById("s2Input").value.trim() || `${activeCard.plain}`;
+    await completeLevel(txt.slice(0, 45), `好啦不卡着你了 ${getPersona().tone.nick}，先把这条思路记进作战卡，继续下一关保持手感！`);
   }
 
-  function appendChatMsg(role, text) {
-    const chat = document.getElementById("s2ChatBox");
-    const div = document.createElement("div");
-    div.className = `msg ${role === "ai" ? "msg-ai" : "msg-user"}`;
-    div.innerHTML = `<div class="msg-sender">${role === "ai" ? "👩‍💻 莹莹考官" : `🙋 ${USER_PROFILES[currentUser]?.name || "队员"}`}</div><div>${escapeHtml(text).replace(/\n/g, "<br>")}</div>`;
-    chat.appendChild(div);
-    chat.scrollTop = chat.scrollHeight;
+  async function completeLevel(summary, yyComment) {
+    await saveCardProgress(activeCard.id, { stage_1_done: true, stage_2_done: true, feynman_text: summary });
+    updateHUD();
+    showView(3);
+    document.getElementById("s3Title").textContent = `${activeCard.term} · 完美拿下 (+40 分)`;
+    document.getElementById("s3SummaryText").textContent = summary;
+
+    let report = yyComment;
+    try {
+      const profiles = await sbFetch("fde_profiles?select=id,display_name,completed_cards,total_score");
+      const peers = (profiles || []).filter(p => p.id !== currentUser);
+      const peerStr = peers.map(p => `${p.display_name}(${p.completed_cards || 0}关/${p.total_score || 0}分)`).join("、");
+      report += `<br><br>📊 <strong>实时战况播报：</strong>隔壁 ${peerStr}，点战情室还能偷看他们的方案哦！`;
+    } catch {}
+    document.getElementById("s3BattleReport").innerHTML = report;
+  }
+
+  function goNextLevel() {
+    const { member } = getPersona();
+    const laneCards = CARDS.filter(c => c.track === member.mainTrack);
+    const nextInLane = laneCards.find(c => !myProgress[c.id]?.stage_2_done && c.id !== activeCard.id);
+    if (nextInLane) {
+      loadLevel(nextInLane.id);
+      return;
+    }
+    const anyUndone = CARDS.find(c => !myProgress[c.id]?.stage_2_done && c.id !== activeCard.id);
+    if (anyUndone) {
+      alert(`🎉 太猛啦 ${getPersona().tone.nick}！你的主攻防线已经全通！现在带你去支援队友防线～`);
+      loadLevel(anyUndone.id);
+    } else {
+      alert("🏆 全部 11 关居然全通了！！打开战情室准备 17 号上场吃鸡吧！");
+      openWarRoom();
+    }
+  }
+
+  // ====== 9. 战情室抽屉 ======
+  async function openWarRoom() {
+    document.getElementById("warRoomModal").classList.remove("hidden");
+    const lanesBox = document.getElementById("warRoomLanes");
+    lanesBox.innerHTML = "<div class='small'>正在拉取三人三线实时战绩……</div>";
+
+    try {
+      const [profiles, allProg, works] = await Promise.all([
+        sbFetch("fde_profiles?select=*&order=total_score.desc"),
+        sbFetch("fde_progress?select=*"),
+        sbFetch("fde_works?select=*&order=created_at.desc&limit=20")
+      ]);
+
+      lanesBox.innerHTML = "";
+      (profiles || []).forEach(p => {
+        const m = MEMBERS[p.id] || { name: p.display_name, laneTitle: "特训中", mainTrack: "1" };
+        const laneTotal = CARDS.filter(c => c.track === m.mainTrack).length;
+        const laneDone = (allProg || []).filter(x => x.user_id === p.id && x.stage_2_done && CARDS.find(c => c.id === x.card_id)?.track === m.mainTrack).length;
+        const mins = Math.round((p.study_seconds || 0) / 60);
+        const div = document.createElement("div");
+        div.className = `lane-box ${p.id === currentUser ? "me" : ""}`;
+        div.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>${m.name} · ${m.laneTitle}</strong>
+            <span class="badge" style="background:${p.total_score > 0 ? "var(--track1)" : "#888"}">${p.total_score || 0} 分</span>
+          </div>
+          <div class="small" style="margin-top:4px;">主防线：${laneDone} / ${laneTotal} 关 · 累计投入：${mins} 分钟</div>
+        `;
+        lanesBox.appendChild(div);
+      });
+
+      // 全图11关跳转
+      const mapBox = document.getElementById("warRoomMap");
+      mapBox.innerHTML = "";
+      CARDS.forEach(c => {
+        const done = myProgress[c.id]?.stage_2_done;
+        const b = document.createElement("button");
+        b.className = `map-node ${done ? "done" : ""}`;
+        b.textContent = `${done ? "✅" : "⬜"} ${c.term}`;
+        b.onclick = () => { closeWarRoom(); loadLevel(c.id); };
+        mapBox.appendChild(b);
+      });
+
+      // 作战卡偷师
+      const cardsBox = document.getElementById("warRoomCards");
+      const solved = (allProg || []).filter(x => x.feynman_text && x.feynman_text.trim().length > 0);
+      cardsBox.innerHTML = solved.length === 0
+        ? "<div class='small'>还没有人通关沉淀作战卡，快抢一血！</div>"
+        : solved.slice(0, 12).map(x => {
+            const card = CARDS.find(c => c.id === x.card_id);
+            const u = MEMBERS[x.user_id]?.name || x.user_id;
+            return `<div class="lane-box" style="margin:0;">
+              <div class="small"><strong>${u}</strong> · ${card ? card.term : x.card_id}</div>
+              <div style="font-size:13px;font-weight:700;margin-top:2px;">${escapeHtml(x.feynman_text)}</div>
+            </div>`;
+          }).join("");
+
+      // 作品墙
+      const wBox = document.getElementById("warRoomWorks");
+      wBox.innerHTML = (!works || works.length === 0)
+        ? "<div class='small'>还没贴 Demo 或复盘，做完第一版原型贴上来晒晒～</div>"
+        : works.map(w => `<div class="lane-box" style="margin:0;">
+            <div class="small"><strong>${escapeHtml(w.display_name)}</strong> · ${w.work_type}</div>
+            <div style="font-weight:900;font-size:13.5px;">${escapeHtml(w.title)}</div>
+            <div style="font-size:12.5px;">${escapeHtml(w.summary)}</div>
+          </div>`).join("");
+    } catch (e) {
+      lanesBox.innerHTML = `<div class="jargon-alert">加载失败：${escapeHtml(e.message)}</div>`;
+    }
+  }
+
+  function closeWarRoom() { document.getElementById("warRoomModal").classList.add("hidden"); }
+
+  async function submitWork() {
+    const work_type = document.getElementById("workType").value;
+    const title = document.getElementById("workTitle").value.trim();
+    const summary = document.getElementById("workSummary").value.trim();
+    if (!title || !summary) { alert("标题和说明填一下才能贴墙哦！"); return; }
+    await sbFetch("fde_works", {
+      method: "POST",
+      body: JSON.stringify({ user_id: currentUser, display_name: MEMBERS[currentUser].name, work_type, title, summary, link_url: "" })
+    });
+    document.getElementById("workTitle").value = "";
+    document.getElementById("workSummary").value = "";
+    openWarRoom();
   }
 
   function escapeHtml(s) {
     return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
   }
 
-  async function sendSocraticReply() {
-    const inp = document.getElementById("s2Input");
-    const userText = inp.value.trim();
-    if (!userText) return;
-    inp.value = "";
-    document.getElementById("s2QuickPicks").classList.add("hidden");
-    appendChatMsg("user", userText);
-
-    const card = CARDS.find(c => c.id === socraticState.cardId);
-    socraticState.round++;
-    socraticState.history.push({ role: "user", content: userText });
-
-    const btn = document.getElementById("s2SendBtn");
-    btn.disabled = true;
-    btn.textContent = "莹莹正在挑刺…";
-
-    const systemPrompt = `你是“莹莹”，正在训练“${getNick()}”成为一名合格的 FDE（前线部署工程师），目前演练的是永联实业黑客松课题【${card.trackName} - ${card.term}】。
-场景痛点：${card.hook}
-核心业务真相：${card.plain}
-关键澄清点：${card.clarify}
-关键隐藏假设：${card.assume}
-必须寻找的现场证据：${card.evidence}
-
-你的说话风格：
-1. 傲娇、毒舌但极度护短的闺蜜/军师，称呼对方“${getNick()}”，自称“本小姐”或“姐姐”，自然加 1 个颜文字如 (¬_¬ )、(￣▽￣)／、(๑•̀ㅂ•́)و✧。
-2. 绝对不能一味顺着对方夸！用户可能用语音输入，句子可能很啰嗦甚至有错别字，请你先一句话帮他提炼核心意思，然后用苏格拉底追问法狠狠戳他的盲区（依次考察：澄清边界 → 戳破“一线员工会乖乖打字/填表”的天真假设 → 逼他具体说出“向谁要哪份真实表格/截图当证据”）。
-3. 每次回复控制在 140 字以内，结尾只抛 1 个最致命的反问，别啰嗦！
-4. 如果对话已经进行到第 2 轮及以上，且用户确实说清了：① 一线零门槛做法 ② 不盲信假设、要拿什么真实数据/表格验证，请在回复最后一行单独输出：[PASS]`;
-
-    try {
-      const reply = await callYingyingAI([
-        { role: "system", content: systemPrompt },
-        ...socraticState.history
-      ]);
-      document.getElementById("aiEngineStatus").textContent = "✅ DeepSeek 莹莹实时在线";
-      const isPass = reply.includes("[PASS]");
-      const cleanReply = reply.replace(/\[PASS\]/g, "").trim();
-      socraticState.history.push({ role: "assistant", content: cleanReply });
-      appendChatMsg("ai", cleanReply);
-
-      if (isPass && !socraticState.passed) {
-        socraticState.passed = true;
-        appendChatMsg("ai", `🎉 行啊 ${getNick()}，终于没被本小姐问倒！本词【认知压力测试通关 +30 分】已记入战绩榜，快去第 3 关练费曼大白话吧！(๑•̀ㅂ•́)و✧`);
-        await syncProgressToCloud(card.id, { stage_2_done: true, socratic_log: socraticState.history });
-      }
-    } catch (e) {
-      document.getElementById("aiEngineStatus").textContent = "⚡ 已切为本地兜底考官（代理暂不可达）";
-      // 本地兜底剧本，绝不让学习卡死
-      let fallback = "";
-      if (socraticState.round === 1) {
-        fallback = `哼，${getNick()} 你这想法听着挺美，但本小姐问你：${card.assume} 你打算怎么应对？(¬_¬ )`;
-      } else if (socraticState.round === 2) {
-        fallback = `有那么点意思了！那别光嘴上说，明天去现场调研，你准备管主管要哪几份具体表格或记录当证据？(${card.clarify})`;
-      } else {
-        fallback = `算你过关啦 ${getNick()}！逻辑和证据链都摸到门道了～【认知通关 +30 分】本小姐替你记上了！(￣▽￣)／`;
-        socraticState.passed = true;
-        await syncProgressToCloud(card.id, { stage_2_done: true, socratic_log: socraticState.history });
-      }
-      socraticState.history.push({ role: "assistant", content: fallback });
-      appendChatMsg("ai", fallback);
-    } finally {
-      btn.disabled = false;
-      btn.textContent = "发给莹莹拆招 →";
-    }
-  }
-
-  function requestSocraticHint() {
-    const card = CARDS.find(c => c.id === socraticState.cardId);
-    socraticState.hintCount++;
-    if (socraticState.hintCount === 1) {
-      appendChatMsg("ai", `💡 偷偷塞给 ${getNick()} 一张纸条（线索 1）：别从“系统多牛”出发，试着先想——【${card.assume}】`);
-    } else {
-      appendChatMsg("ai", `💡 喂，再送你半颗糖（线索 2）：直接冲着要这个证据去答：【${card.evidence}】，顺便说清一线怎么零打字用起来！`);
-    }
-  }
-
-  // ====== 11. Stage 3: 费曼大白话检验 ======
-  const JARGON_LIST = ["RAG", "Agent", "大模型", "LLM", "闭环", "赋能", "生态", "颗粒度", "抓手", "矩阵", "工作流", "Workflow", "Embedding", "向量", "微调", "提示词", "Prompt", "多模态", "链路"];
-
-  function initFeynmanChallenge() {
-    const cid = document.getElementById("s3CardSelect").value || CARDS[0].id;
-    const card = CARDS.find(c => c.id === cid) || CARDS[0];
-    document.getElementById("s3Prompt").textContent = `针对【${card.term}】，请用 30 秒语音大白话向 58 岁一线主管讲明白：他以前为什么累、你的办法帮他省了啥事？（${card.hook}）`;
-    document.getElementById("s3Input").value = myProgress[cid]?.feynman_text || "";
-    document.getElementById("s3Feedback").classList.add("hidden");
-    checkJargonLive();
-  }
-
-  function checkJargonLive() {
-    const txt = document.getElementById("s3Input").value;
-    const hits = JARGON_LIST.filter(w => txt.toLowerCase().includes(w.toLowerCase()));
-    const alertBox = document.getElementById("s3JargonAlert");
-    if (hits.length > 0) {
-      alertBox.classList.remove("hidden");
-      alertBox.innerHTML = `🚨 <strong>莹莹黑话雷达报警！</strong> ${getNick()}，一线大妈听得懂【${hits.join("、")}】吗？快删掉换成大白话！`;
-      return hits;
-    } else {
-      alertBox.classList.add("hidden");
-      return [];
-    }
-  }
-
-  async function submitFeynman() {
-    const cid = document.getElementById("s3CardSelect").value;
-    const card = CARDS.find(c => c.id === cid);
-    const txt = document.getElementById("s3Input").value.trim();
-    const hits = checkJargonLive();
-    if (txt.length < 12) {
-      alert(`才写这么几个字，糊弄鬼呢 ${getNick()}？至少说清“以前怎么累”和“现在怎么省事”两句话！`);
-      return;
-    }
-    if (hits.length > 0) {
-      alert(`先把标红的黑话（${hits.join("、")}）改成人话，本小姐才收卷！(¬_¬ )`);
-      return;
-    }
-
-    const btn = document.getElementById("s3SubmitBtn");
-    btn.disabled = true;
-    btn.textContent = "莹莹正在帮老主管审卷…";
-    const fb = document.getElementById("s3Feedback");
-    fb.classList.remove("hidden");
-    fb.innerHTML = "正在用 DeepSeek 莹莹考官逐字挑刺……";
-
-    const sys = `你是“莹莹”，正在做【费曼学习法】检验。对方是“${getNick()}”，要求他用“58岁永联一线大妈/主管听得懂的大白话”解释他在【${card.trackName} - ${card.term}】的方案。
-背景真相：${card.plain}
-规则：
-1. 如果对方说得依然像写PPT（空话套话、没讲出具体省了什么力气/时间/避免什么骂），请傲娇毒舌打回，指明哪句大妈听不懂，给出修改提示。
-2. 如果确实说得像邻居家闺女/小伙一样通俗接地气、且直击痛点，请狠狠夸一句并在最后一行输出 [FEYNMAN_PASS]。
-3. 先帮他把语音口水话提炼成一句“路演金句版”，控制在 180 字内。`;
-
-    try {
-      const res = await callYingyingAI([
-        { role: "system", content: sys },
-        { role: "user", content: txt }
-      ]);
-      const pass = res.includes("[FEYNMAN_PASS]");
-      const clean = res.replace(/\[FEYNMAN_PASS\]/g, "").trim();
-      fb.innerHTML = `<strong>👩‍💻 莹莹批改回执：</strong><br><br>${escapeHtml(clean).replace(/\n/g, "<br>")}`;
-      if (pass) {
-        fb.innerHTML += `<div style="margin-top:10px;font-weight:900;color:var(--track1);">✅ 费曼大白话通关！+40 分已同步到三人战绩榜！</div>`;
-        await syncProgressToCloud(cid, { stage_3_done: true, feynman_text: txt });
-      }
-    } catch (e) {
-      fb.innerHTML = `<strong>👩‍💻 莹莹（离线质检模式）：</strong><br><br>漂亮 ${getNick()}！这段话没有任何装逼黑话，一线主管绝对一听就懂！<br>本小姐已帮你把【费曼通关 +40 分】记进战绩榜，并把你的原话存档啦！(￣▽￣)／`;
-      await syncProgressToCloud(cid, { stage_3_done: true, feynman_text: txt });
-    } finally {
-      btn.disabled = false;
-      btn.textContent = "交卷给莹莹打分 (+40 分)";
-    }
-  }
-
-  // ====== 12. Stage 4: 三人战绩榜 & 作品墙 ======
-  async function loadTeamBoard() {
-    const grid = document.getElementById("teamBoardGrid");
-    grid.innerHTML = "<div class='small-note'>正在从 Supabase 拉取三人战绩……</div>";
-    try {
-      const [profiles, allProg, works] = await Promise.all([
-        sbFetch("fde_profiles?select=*&order=total_score.desc"),
-        sbFetch("fde_progress?select=*"),
-        sbFetch("fde_works?select=*&order=created_at.desc&limit=30")
-      ]);
-
-      grid.innerHTML = "";
-      (profiles || []).forEach(p => {
-        const userProgs = (allProg || []).filter(x => x.user_id === p.id);
-        const mins = Math.round((p.study_seconds || 0) / 60);
-        const lastActive = p.last_active_at ? new Date(p.last_active_at).toLocaleString("zh-CN", { month:"numeric", day:"numeric", hour:"2-digit", minute:"2-digit" }) : "暂未上线";
-
-        let dotsHtml = "";
-        CARDS.forEach(c => {
-          const pr = userProgs.find(x => x.card_id === c.id);
-          let cls = "heat-dot";
-          if (pr?.stage_1_done && pr?.stage_2_done && pr?.stage_3_done) cls += " s3";
-          else if (pr?.stage_2_done || pr?.stage_3_done) cls += " s2";
-          else if (pr?.stage_1_done) cls += " s1";
-          dotsHtml += `<span class="${cls}" title="${c.term}"></span>`;
-        });
-
-        const card = document.createElement("div");
-        card.className = `member-card ${p.id === currentUser ? "me" : ""}`;
-        card.innerHTML = `
-          <div class="member-name">
-            <span>${p.display_name} ${p.id === currentUser ? "（我）" : ""}</span>
-            <span class="badge" style="background:${p.total_score > 0 ? "var(--track1)" : "#888"}">${p.total_score > 0 ? "在卷了" : "待上线"}</span>
-          </div>
-          <div class="member-score">${p.total_score || 0} 分</div>
-          <div class="member-meta">全通卡片：${p.completed_cards || 0} / 11 张 · 专注：${mins} 分钟</div>
-          <div class="member-meta">最近活跃：${lastActive}</div>
-          <div class="heatmap-row">${dotsHtml}</div>
-        `;
-        grid.appendChild(card);
-      });
-
-      const wList = document.getElementById("worksList");
-      wList.innerHTML = "";
-      if (!works || works.length === 0) {
-        wList.innerHTML = `<div class="small-note">作品墙还是空的～谁第一个贴上自己的 Demo 或业务拆解？(￣▽￣)／</div>`;
-      } else {
-        works.forEach(w => {
-          const item = document.createElement("div");
-          item.className = "socratic-block";
-          const typeLabel = w.work_type === "demo" ? "🛠️ Demo" : w.work_type === "note" ? "📝 复盘笔记" : "💡 想法";
-          item.innerHTML = `
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
-              <span class="socratic-label">${typeLabel} · ${escapeHtml(w.display_name)}</span>
-              <span class="small-note">${new Date(w.created_at).toLocaleString("zh-CN", { month:"numeric", day:"numeric", hour:"2-digit", minute:"2-digit" })}</span>
-            </div>
-            <div style="font-weight:900;font-size:15px;">${escapeHtml(w.title)}</div>
-            <div style="font-size:13.5px;margin-top:4px;">${escapeHtml(w.summary).replace(/\n/g, "<br>")}</div>
-            ${w.link_url ? `<div style="margin-top:6px;"><a href="${escapeHtml(w.link_url)}" target="_blank" style="color:var(--track3);font-weight:800;">🔗 打开作品链接 →</a></div>` : ""}
-          `;
-          wList.appendChild(item);
-        });
-      }
-    } catch (e) {
-      grid.innerHTML = `<div class="jargon-alert">拉取战绩失败：${escapeHtml(e.message)}</div>`;
-    }
-  }
-
-  async function submitWork() {
-    if (!currentUser) { openIdentityModal(); return; }
-    const work_type = document.getElementById("workType").value;
-    const title = document.getElementById("workTitle").value.trim();
-    const summary = document.getElementById("workSummary").value.trim();
-    const link_url = document.getElementById("workLink").value.trim();
-    if (!title || !summary) {
-      alert("标题和两句话说明得填上才能贴墙呀！");
-      return;
-    }
-    try {
-      await sbFetch("fde_works", {
-        method: "POST",
-        body: JSON.stringify({
-          user_id: currentUser,
-          display_name: USER_PROFILES[currentUser].name,
-          work_type, title, summary, link_url
-        })
-      });
-      document.getElementById("workTitle").value = "";
-      document.getElementById("workSummary").value = "";
-      document.getElementById("workLink").value = "";
-      await loadTeamBoard();
-    } catch (e) {
-      alert("提交失败：" + e.message);
-    }
-  }
-
-  // ====== 13. 启动初始化 ======
+  // ====== 10. 启动 ======
   (async function init() {
-    populateSelects();
-    initSocraticSession();
-    initFeynmanChallenge();
-    renderQuiz();
-    renderFlash();
-    if (!currentUser || !USER_PROFILES[currentUser]) {
+    if (!currentUser || !MEMBERS[currentUser]) {
       openIdentityModal();
+      loadLevel("t1-1");
     } else {
-      applyUserPersona();
-      await pullMyProgressFromCloud();
-      renderQuiz();
+      await pullMyProgress();
+      enterBestLevelForUser();
     }
   })();
 </script>
